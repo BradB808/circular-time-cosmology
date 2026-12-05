@@ -1,0 +1,20 @@
+{
+  "rho_c": 0.41,
+  "k": 1.0,
+  "A_radiation": 4.8609,
+  "A_matter": 2.0,
+  "rho_Lambda_crit": 5.1794746792312125e-05,
+  "rho_Lambda_crit_over_rho_c": 0.0001263286507129564,
+  "subcritical": {
+    "rho_Lambda": 1.5538424037693636e-05,
+    "n_roots": 3,
+    "a_min": 2.218090680724165,
+    "a_max": 19.807996153211914
+  },
+  "supercritical": {
+    "rho_Lambda": 0.00015538424037693637,
+    "n_roots": 1,
+    "H_late": 0.03605922116881521,
+    "H_deSitter": 0.03607968913583057
+  }
+}

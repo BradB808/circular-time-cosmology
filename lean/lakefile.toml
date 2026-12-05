@@ -1,0 +1,15 @@
+name = "CircularTime"
+version = "1.0.0"
+defaultTargets = ["CircularTime"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "CircularTime"
