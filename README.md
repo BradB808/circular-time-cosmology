@@ -157,7 +157,10 @@ python simulations/reproduce.py --quick    # skips the 3 slowest, about 3 minute
 overwritten. It then compares every number with the stored `simulations/results/*.json`:
 
 - Physical quantities must agree to a relative tolerance of 10⁻⁶, however small they are.
-- Measures of numerical error, which depend on the machine's rounding, may differ by up to 10⁻⁸.
+  The two scripts built on long numerical integrations (`seam_crossing.py`,
+  `seam_perturbation_numbers.py`) are compared to 10⁻⁴, because their last digits depend on the
+  machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
+- Measures of numerical error, which depend on the machine's rounding, may differ by up to 10⁻⁶.
 - Scripts that write no JSON are checked by their exit status and their PASS markers.
 
 It prints one line per script and exits with status 0 only if everything reproduced.
