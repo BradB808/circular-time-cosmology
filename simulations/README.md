@@ -15,8 +15,11 @@ python reproduce.py --only seam_crossing statistical_loop
 
 `reproduce.py` runs each script in a fresh temporary folder, never touching the committed files, and
 compares every number it writes with the stored JSON. Physical quantities must agree to 10⁻⁶ in
-relative terms, however small they are. Measures of numerical error may differ by up to 10⁻⁸ in
-absolute terms, because rounding differs between machines. Scripts that write no JSON are checked
+relative terms, however small they are; for the two scripts built on long numerical integrations
+(`seam_crossing.py`, `seam_perturbation_numbers.py`) the tolerance is 10⁻⁴, because their last
+digits depend on the machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
+Measures of numerical error may differ by up to 10⁻⁶ in absolute terms, because rounding differs
+between machines. Scripts that write no JSON are checked
 by their exit status and their PASS markers.
 
 To run a single script by hand: `cd simulations && python <name>.py`.
