@@ -1,0 +1,2192 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\Neff}{N_{\mathrm{eff}}}
+\newcommand{\utop}{u_{\mathrm{top}}}
+\newcommand{\rhotop}{\rho_{\mathrm{top}}}
+\newcommand{\rhoc}{\rho_{c}}
+\newcommand{\aB}{a_{B}}
+\newcommand{\tB}{t_{B}}
+\newcommand{\Ohat}{\hat{\Omega}}
+\newcommand{\Ocheck}{\check{\Omega}}
+\def\UrlBreaks{\do\.\do\_\do\/}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\title{\textbf{Circular time in a conformal-cyclic cosmology:\\
+a well-defined vacuum, what the CMB excludes,\\
+and recurrence without repetition}}
+
+\author{Bradley Brunton}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The question of what preceded the Big Bang regenerates itself on a time that is
+topologically a line; on a time that is topologically a circle it cannot be posed.
+I examine a cosmology in which conformal time is a circle, closed by Penrose's
+conformal crossover, with a loop-quantum-cosmology bounce regularizing the bang,
+and I test it against quantum field theory and against data. On the quantum side,
+the standard objection that fields diverge on spacetimes with closed timelike
+curves does not apply to the exactly conformally flat model. On Minkowski space
+with time periodically identified, the method-of-images vacuum of a free massless
+scalar is a positive quasi-free state on Kay's F-local field algebra; it is
+locally Hadamard; its singularities lie on the winding null geodesics; and its
+renormalized stress is the finite Gott--Li tensor
+$\diag(\pi^{2}/30T^{4},\pi^{2}/90T^{4},\pi^{2}/90T^{4},\pi^{2}/90T^{4})$.
+Positivity is an instance of group averaging and the frequency-shell structure was
+found by Sushkov; what is added is the state on Kay's algebra and its local Hadamard
+property. Transported conformally to the observed aeon, the induced radiation-like
+density is $1.1\times10^{-124}$ of critical. Massive fields give a positive,
+locally Hadamard state on an algebra that is not F-local, and the image stress of a
+scalar heavier than about $2\times10^{7}$~GeV would exceed the critical density. On the cosmological side, a loop-quantum
+correction to the reciprocal hypothesis recovers Penrose and Tod in the classical
+limit, and on the circle the conformal crossover selects the fixed point of the
+aeon map and forces the comoving rescaling $\alpha=1$. With deterministic transfer of perturbations
+around the loop, $\alpha=1$ requires the intra-aeon transfer function to satisfy
+$|T(k)|=1$ mode by mode, which the observed
+acoustic peaks exclude, so exact circular time with deterministic inheritance is
+ruled out. What survives is recurrence without repetition. Because the classical
+crossover is, given the matching conditions, a projection, complete positivity forces any quantum crossover to add
+fluctuations to every mode, so exact deterministic recurrence is inconsistent with
+quantum mechanics as well as with the data. I prove that an endless chain of
+identical aeons, with no first and no last, on which time is a line rather than a
+circle, then has the same perturbation
+statistics in every aeon, $P_{*}=N/(1-|T|^{2})$, reached from any history, while
+without added fluctuations it would carry no perturbations at all; consecutive aeons
+are correlated with coefficient $T(k)$, so each aeon inherits its largest-scale
+pattern and redraws nearly all of its finer structure. This version is consistent
+with the data if the comoving curvature is the variable that crosses and the added
+spectrum is $N=(1-|T|^{2})P_{\mathrm{obs}}$; it predicts $w=-1$ and $r>0$ of unspecified size, but the
+origin and amplitude of $N$ are not derived, and a literal circle survives only under
+a state-level, Deutsch-type standard of consistency. The algebraic and analytic
+steps, 153 theorems in all, are machine-checked in Lean~4 with Mathlib, and every
+computed number is produced by an accompanying script.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+What happened before the Big Bang, and what happened before that? Pursued on a
+time that is topologically a line, the question regenerates itself with every
+answer, since any prior phase invites its own predecessor. If the global time of
+the cosmos is instead a circle, the regress cannot be formulated, for the same
+reason that no point of a circle is the first. The image is that of a Penrose
+staircase, in which every local step leads upward while the sequence as a whole
+closes. Taken literally the staircase is an impossible figure, since a function
+that increases everywhere on a circle cannot exist; the question this paper asks
+is which parts of the picture survive being made precise. The answer reached here is
+that the staircase survives as an endless one rather than a closed one: in the version
+consistent with the data, time is a line of identical aeons with no first and no last
+step, on which the regress is made uniform rather than removed, and only the
+statistics of each step repeat.
+
+Penrose's conformal cyclic cosmology joins an unending sequence of aeons by
+identifying, conformally, the spacelike future infinity of each aeon with the big
+bang of its successor \cite{PenroseCoT,Tod2015}. If every aeon is equivalent to
+every other, the chain admits a more economical global reading in which a single
+aeon's far future is identified with its own big bang, so that conformal time is
+topologically a circle. This reading has been examined philosophically
+\cite{LeBihan2024} and in a loop-quantum-gravity setting
+\cite{ShrietharRathinam2020}. Its closest phenomenological antecedent is the
+periodic time cosmology of Gould and Afshordi \cite{GouldAfshordi2019}, which
+imposes a periodic identification of conformal time on a Friedmann background and
+asks what observational traces the identification leaves. Loop quantum cosmology
+supplies an independent account of a nonsingular bang
+\cite{AshtekarSingh2011,APS2006}.
+
+The first objection to such a cosmology is semiclassical. Classical general
+relativity accommodates closed timelike curves in exact solutions
+\cite{Godel1949}, and the classical initial-value problem on such backgrounds is
+better behaved than intuition suggests \cite{Friedman1990}. The sharper worry is
+that the renormalized stress-energy of a quantum field diverges at the chronology
+horizon of a would-be time machine, as Kim and Thorne found \cite{KimThorne1991}
+and Hawking elevated to the chronology protection conjecture \cite{Hawking1992},
+with Kay, Radzikowski and Wald proving that the Hadamard condition must fail at
+the base of any compactly generated Cauchy horizon \cite{KRW1997}. Quantum fields
+on spacetimes with closed timelike curves have been studied extensively
+\cite{Boulware1992,Politzer1992,FriedmanPapastamatiouSimon1992,Kay1992,Kay1997}. A
+circular-time cosmology differs from a time machine in that chronology is violated
+globally and from the outset rather than developing in a bounded region, so it has
+no Cauchy horizon at all.
+
+\emph{Results.} (1) On Minkowski space with time periodically identified, the
+local model of circular time, the method-of-images vacuum of a free massless
+scalar is a positive, locally Hadamard state on Kay's F-local algebra, with the
+finite Gott--Li stress; transported conformally to the observed aeon its density is
+$1.1\times10^{-124}$ of critical (Theorem~\ref{thm:state}, Sec.~\ref{sec:vacuum}).
+The result is restricted to exactly conformally flat backgrounds; massive fields
+give a positive state on a non-F-local algebra, and the image-stress envelope of
+heavy scalars would exceed critical. (2) A loop-quantum bounce can be glued to the
+conformal crossover, with a corrected reciprocal hypothesis that recovers
+Penrose--Tod in the classical limit; the existence of a physical bounce at the seam
+rests on the contested postulate A1 (Sec.~\ref{sec:seam}). (3) Linear
+perturbations pass the classical crossover with unit transfer functions, and on the
+circle the conformal crossover forces the comoving rescaling $\alpha=1$
+(Sec.~\ref{sec:perturbations}). (4) With deterministic transfer around the loop,
+$\alpha=1$ requires $|T(k)|=1$ mode by mode, which the observed spectrum excludes
+given the computed intra-aeon transfer (Sec.~\ref{sec:data}). (5) What survives is
+recurrence without repetition: because, given the matching postulate A13, the
+crossover is a projection, quantum mechanics forces it to add fluctuations, and an endless chain of identical aeons then
+has the same perturbation statistics in every aeon while no history repeats
+(Theorem~\ref{thm:recurrence}, Sec.~\ref{sec:recurrence}); on that chain time is a
+line rather than a circle, and result (1), which concerns the literal circle, is not
+needed; this version is consistent
+with the data at the price of a regeneration spectrum that is not derived. (6) The
+algebraic and analytic steps of (1) to (5) are machine-checked in Lean~4, with what
+is and is not formalized listed in Sec.~\ref{sec:lean}.
+
+\emph{Relation to prior work.} At the background level the crossover in Friedmann
+variables was worked by Tod \cite{Tod2015}, with explicit power-series solutions
+on both sides by Newman \cite{Newman2014} and by Markwell and Stevens
+\cite{MarkwellStevens2023}, and the current Penrose position is set out by
+Meissner and Penrose \cite{MeissnerPenrose2025}, who hold that the crossover
+remains classical. The quantum-field analysis builds on Kay's principle of
+F-locality and his proof that the massless field on the time-periodic quotient
+admits an F-local algebra \cite{Kay1992,Kay1997}, on the F-local algebras that
+Fewster and Higuchi constructed for massive fields \cite{FewsterHiguchi1996}, on
+Fewster's analysis of two-dimensional cylinders \cite{Fewster1999}, and on
+Sushkov's mode quantization of the same spacetime \cite{Sushkov2003}. The stress
+calculation reproduces Gott and Li \cite{GottLi1998} and continues the multiply
+connected analyses of Hiscock and Konkowski \cite{HiscockKonkowski1982} and Tanaka
+and Hiscock \cite{TanakaHiscock1995}. The perturbation analysis uses the standard
+mode machinery in the form of Baumann \cite{Baumann2009} and the
+loop-quantum-cosmology perturbation equations of Bolliet et al.
+\cite{Bolliet2015}, and it confronts the periodic time cosmology of Gould and
+Afshordi \cite{GouldAfshordi2019}. The loop-quantum background is that of
+Ashtekar and Singh \cite{AshtekarSingh2011} and Ashtekar, Pawlowski and Singh
+\cite{APS2006}, whose improved dynamics fix the critical density
+$\rhoc\approx0.41\,\rho_{\mathrm{Pl}}$, and the isotropic-singularity data count is
+that of Anguige and Tod \cite{AnguigeTod1999}. Two positions are engaged directly:
+Meissner and Penrose hold that the crossover remains classical, which the seam
+construction contradicts at the Planck scale while agreeing at every observable
+scale; and Gould and Afshordi fit the comoving rescaling $\alpha$, which the conformal
+crossover on the circle fixes to unity.
+
+% ============================================================
+\section{Geometry of the identification}
+\label{sec:geometry}
+
+I work in units $\hbar=c=1$, signature $(-,+,+,+)$ for the field theory, and
+$G=1$ (Planck units) for the loop-quantum dynamics, with $\kappa=8\pi G=8\pi$.
+Where a formula is quoted from Tod \cite{Tod2015} it is in the Penrose--Rindler
+signature $(+,-,-,-)$ with Einstein equations $R_{ab}=-\kappa T_{ab}+\Lambda g_{ab}$
+and radiation density absorbing $\kappa$; all background Friedmann quantities are
+signature-independent, and the dictionary is $m_{\mathrm{Tod}}=\kappa A$,
+$\Lambda_{\mathrm{Tod}}=\kappa\rho_{\Lambda}$.
+
+Let the spacetime be spatially flat FLRW written in conformal time,
+\begin{equation}
+g_{\mu\nu}=a^{2}(\eta)\,\eta_{\mu\nu},
+\qquad
+(\eta,\mathbf{x})\sim(\eta+P,\mathbf{x}).
+\end{equation}
+The conformal period $P$ exists only if the conformal time to future infinity is
+finite. Along a Friedmann background with radiation, matter and a cosmological
+constant,
+\begin{equation}
+P=\int_{0}^{\infty}\frac{da}{a^{2}H(a)} ,
+\qquad
+a^{2}H(a)=H_{0}\sqrt{\Omega_{r}+\Omega_{m}a+\Omega_{\Lambda}a^{4}} .
+\end{equation}
+For such a universe, with matter present and $\Lambda\geq0$, a positive
+cosmological constant is necessary and sufficient for $P$ to be finite: the
+integrand is bounded by $(\sqrt{\Omega_{\Lambda}}\,a^{2})^{-1}$ at large $a$ when
+$\Lambda>0$, bounded below by a multiple of $a^{-1/2}$ when $\Lambda=0$, and
+bounded by $\Omega_{r}^{-1/2}$ near the bang. These estimates and the equivalence
+are machine-checked (Sec.~\ref{sec:lean}). (A negative $\Lambda$ recollapses and
+has no future infinity.) More generally any late-time component with $w<-1/3$ gives
+a finite conformal time to future infinity; what singles out $w=-1$ is the
+crossover below. With a finite $P$ future infinity is spacelike, and identifying it
+conformally with the next aeon's bang is Penrose's crossover.
+
+For an illustrative flat aeon with $\Omega_{r}=10^{-4}$, $\Omega_{m}=0.3$ and
+$\Omega_{\Lambda}=0.7$, the script \code{ccc_crossover.py} finds a total
+conformal time of $4.31\,H_{0}^{-1}$ from $a=10^{-3}$ to future infinity, of which
+$1.14\,H_{0}^{-1}$ lies ahead of today, and confirms the de~Sitter approach
+$\hat a\,(\eta_{\infty}-\eta)\to1/(H_{0}\sqrt{\Omega_{\Lambda}})=1.195\,H_{0}^{-1}$;
+with $\Lambda=0$ the same integral grows without bound. Near future infinity a
+de~Sitter aeon has $\hat a\propto(\eta_{\infty}-\eta)^{-1}$, so the reciprocal map
+$\check a=1/\hat a$ is linear in conformal time, the radiation law: the de~Sitter
+future is recycled into a radiation-dominated bang. For a constant equation of state
+the reciprocal is $\check a\propto(\eta_{\infty}-\eta)^{-2/(1+3w)}$, which is linear
+only for $w=-1$; a confirmed $w\neq-1$ would therefore remove the radiation bang.
+DESI DR2 prefers evolving dark energy over a cosmological constant at $3.1\sigma$
+for BAO with the CMB and at $2.8$ to $4.2\sigma$ when supernovae are added
+\cite{DESI2025}; this is the construction's live observational test.
+Figure~\ref{fig:crossover} shows the finite conformal lifetime and the reciprocal
+map.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/ccc_crossover.png}
+\caption{The conformal crossover for an illustrative flat aeon
+($\Omega_{r}=10^{-4}$, $\Omega_{m}=0.3$, $\Omega_{\Lambda}=0.7$), from
+\code{ccc_crossover.py}. Left, a positive cosmological constant makes the conformal
+time to future infinity finite ($4.31\,H_{0}^{-1}$ from $a=10^{-3}$). Right, the
+reciprocal of the de~Sitter future is linear in conformal time, a radiation-like
+bang.}
+\label{fig:crossover}
+\end{figure}
+
+Two remarks fix the physical reading of the circle. First, closure is of conformal
+time, not of proper time. Along a comoving worldline the proper time from a point
+of the aeon to the crossover is $\int a\,d\eta$, and an aeon that ends in a
+de~Sitter phase has $a(\eta)\sim[H_{\Lambda}(\eta_{\infty}-\eta)]^{-1}$, so this
+integral diverges even though $P$ is finite (machine-checked,
+\lean{Geometry.proper_time_diverges}). In the conformal-cyclic aeon no comoving or
+geodesic observer reaches the crossover in finite proper time; Sec.~\ref{sec:flrw}
+contrasts this with a reading in which the scale factor is periodic. Second, the
+observed universe recycles through the crossover, not by recollapse: a spatially
+flat universe with $\Lambda\geq0$ never recollapses, and the observed universe is
+flat to high precision \cite{Planck2018}. Closed models can recollapse. In a
+Planck-scale closed ($k=+1$) loop-quantum toy model with radiation and matter
+amplitudes $4.86$ and $2$ in Planck units (\code{lambda_threshold.py}), a
+subcritical $\Lambda$ still cycles, while above
+$\rho_{\Lambda}^{\mathrm{crit}}/\rhoc\approx1.3\times10^{-4}$ the model bounces once
+and runs away to de~Sitter, its late-time rate matching $\sqrt{\kappa\rho_{\Lambda}/3}$
+to three figures. Below threshold the cycling is robust: a Monte-Carlo over 2000
+realizations with $\rhoc\in[0.35,0.45]\,\rho_{\mathrm{Pl}}$ and the radiation
+amplitude within $\pm10\%$ keeps every realization cycling, with
+$\sigma(a_{\max})/a_{\max}=2.9\times10^{-2}$ (\code{stability_longrun.py}). The toy
+illustrates the loop-quantum dynamics; it is not a model of the observed universe.
+
+The two singularity-removing mechanisms can act at the two ends of a single flat
+aeon. The script \code{joint_aeon.py} evolves a flat loop-quantum aeon with
+radiation, matter and a cosmological constant (with $\rho_{\Lambda}/\rhoc=2.4\times10^{-6}$
+for numerical convenience) from a bounce at $\rho=\rhoc$ with $\ddot a>0$ into a
+de~Sitter future whose late-time rate matches $\sqrt{\kappa\rho_{\Lambda}/3}$ to
+$1.2\times10^{-6}$ over 52 decades of expansion (Fig.~\ref{fig:joint}). On the
+Planck 2018 background \cite{Planck2018} the conformal age today is
+$\eta_{0}=3.1787\,H_{0}^{-1}$ against a total conformal lifetime
+$P=4.3286\,H_{0}^{-1}$ (\code{circular_time_magnitude.py}), so the present epoch
+sits about three quarters of the way through the aeon, with $1.150\,H_{0}^{-1}$
+still ahead.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/joint_aeon.png}
+\caption{A flat loop-quantum aeon carried through both singularity-removing
+mechanisms, from \code{joint_aeon.py}: a bounce at $\rho=\rhoc$ with $\ddot a>0$,
+and a de~Sitter future whose rate matches $\sqrt{\kappa\rho_{\Lambda}/3}$ to
+$1.2\times10^{-6}$ over 52 decades of expansion. The value of $\rho_{\Lambda}$ is
+chosen for numerical convenience.}
+\label{fig:joint}
+\end{figure}
+
+% ============================================================
+\section{The quantum vacuum on the time circle}
+\label{sec:vacuum}
+
+A universe with circular time has closed causal curves through every event, and
+the standard objection is that the renormalized stress of a quantum field should
+diverge, as it does at the chronology horizon of a time machine
+\cite{KimThorne1991,Hawking1992}. The theorem of Kay, Radzikowski and Wald
+\cite{KRW1997} concerns compactly generated Cauchy horizons, which the circular
+quotient does not have, so it makes no statement here. This section asks directly
+whether the natural vacuum on the time circle is a well-defined quantum state.
+
+\subsection{Time-periodic Minkowski space and its field algebra}
+
+On Minkowski space with the identification $(t,\mathbf{x})\sim(t+T,\mathbf{x})$ the
+quotient $M_{T}=S^{1}_{T}\times\mathbb{R}^{3}$ is totally vicious: every event lies
+on a closed timelike curve, and there is neither a chronology horizon nor a Cauchy
+surface. (In the algebraic literature $M_{T}$ is called the spacelike cylinder,
+while ``timelike cylinder'' denotes the globally hyperbolic quotient by a spatial
+translation \cite{Kay1992,FewsterHiguchi1996}; to avoid that clash I call $M_{T}$
+time-periodic Minkowski space.) A test function $f\in C_{0}^{\infty}(M_{T})$ lifts,
+through a smooth partition of unity on the time circle, to
+$\tilde f\in C_{0}^{\infty}(\mathbb{R}^{4})$ with
+$\sum_{n}\tilde f(t+nT,\mathbf{x})=f(t,\mathbf{x})$. Write
+$(\tau_{n}g)(x)=g(x-nTe_{t})$, write $\Delta$ for the advanced-minus-retarded
+fundamental solution of the massless wave equation on Minkowski space, and write
+$W$ for the Minkowski vacuum two-point function, so that $W(f,g)-W(g,f)=i\Delta(f,g)$.
+Kay's field algebra $\mathcal{A}_{T}$ \cite{Kay1992} is generated by symbols
+$\phi(f)$ subject to
+\begin{equation}
+\phi(f)^{*}=\phi(\bar f),\qquad \phi(\Box f)=0,\qquad
+[\phi(f),\phi(g)]=i\Delta_{T}(f,g),\qquad
+\Delta_{T}(f,g)=\sum_{n\in\mathbb{Z}}\Delta(\tilde f,\tau_{n}\tilde g),
+\label{eq:kayalgebra}
+\end{equation}
+the Minkowski commutator wrapped periodically around the time circle. The
+method-of-images, or automorphic, two-point function is
+\begin{equation}
+W_{T}(f,g)=\sum_{n\in\mathbb{Z}}W(\tilde f,\tau_{n}\tilde g),
+\label{eq:WT}
+\end{equation}
+each term the vacuum overlap $\langle\phi(\bar{\tilde f})\Omega,\phi(\tau_{n}\tilde g)\Omega\rangle$.
+The method of images is the standard construction of automorphic fields
+\cite{BanachDowker1979}; Hiscock and Konkowski applied it to the boost-identified
+Misner space \cite{HiscockKonkowski1982}, and Gott and Li used Eq.~\eqref{eq:WT} on
+$M_{T}$ to compute the stress \cite{GottLi1998}. Whether Eq.~\eqref{eq:WT} defines
+a state on $\mathcal{A}_{T}$, and whether that state is locally of Hadamard form,
+are the questions Theorem~\ref{thm:state} settles.
+
+\subsection{The theorem}
+
+\begin{theorem}[The time-periodic vacuum is a locally Hadamard state]
+\label{thm:state}
+Let $\phi$ be the massless scalar field on $M_{T}$.
+\begin{enumerate}
+\item[(a)] \emph{Positivity.} For every complex $f\in C_{0}^{\infty}(M_{T})$,
+\begin{equation}
+W_{T}(\bar f,f)=\frac{1}{8\pi^{2}T}\sum_{m=1}^{\infty}\omega_{m}
+\int_{S^{2}}\big|F(\omega_{m},\omega_{m}\hat{\mathbf{k}})\big|^{2}d\Omega\;\geq\;0,
+\qquad \omega_{m}=\frac{2\pi m}{T},
+\label{eq:shell}
+\end{equation}
+where $F(\omega,\mathbf{k})=\int\tilde f(x)\,e^{i\omega t-i\mathbf{k}\cdot\mathbf{x}}\,d^{4}x$.
+Hence $W_{T}$ is the two-point function of a quasi-free state $\omega_{T}$ on
+$\mathcal{A}_{T}$: the Minkowski vacuum seen only on the frequency shells
+$\omega=\omega_{m}$, which carry the modes that are single-valued around the time
+circle.
+\item[(b)] \emph{Locality and local Hadamard form.} Let $U\subset M_{T}$ be the
+image of a double cone of $\mathbb{R}^{4}$ of time extent less than $T$. On
+$U\times U$ one has $\Delta_{T}=\Delta$, so $\mathcal{A}_{T}$ restricted to $U$ is
+the standard algebra of the globally hyperbolic region $U$, which is Kay's
+F-locality \cite{Kay1992}; and $W_{T}-W$ is smooth on $U\times U$, so $\omega_{T}$
+is locally Hadamard.
+\item[(c)] \emph{Singularity structure.} No event is null-related to any of its
+own images, so $M_{T}$ has no closed null geodesics; for any two events at most two
+images are null-related; and the wave-front set of $W_{T}$ consists of the pairs of
+events joined by a null geodesic of $M_{T}$, possibly winding around the time
+circle, with future-directed covector at the first argument.
+\item[(d)] \emph{Stress tensor.} For every value of the curvature coupling the
+renormalized stress tensor of $\omega_{T}$ is
+\begin{equation*}
+\langle T_{\mu\nu}\rangle=\diag\!\left(\frac{\pi^{2}}{30T^{4}},\frac{\pi^{2}}{90T^{4}},
+\frac{\pi^{2}}{90T^{4}},\frac{\pi^{2}}{90T^{4}}\right),
+\qquad \langle\phi^{2}\rangle=-\frac{1}{12T^{2}} .
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\psi=\phi(\tilde f)\Omega$ in the Minkowski Fock space and let $U(s)$ be
+the unitary implementing $\tau$, so that
+$W(\bar{\tilde f},\tau_{n}\tilde f)=\langle\psi,U(nT)\psi\rangle
+=\int e^{i\omega nT}\rho_{f}(\omega)\,d\omega$ with spectral density
+$\rho_{f}(\omega)=\theta(\omega)\,\omega\,h_{f}(\omega)/16\pi^{3}$,
+$h_{f}(\omega)=\int_{S^{2}}|F(\omega,\omega\hat{\mathbf{k}})|^{2}d\Omega$. Since $F$
+is a Schwartz function, $h_{f}$ is smooth and rapidly decreasing with all its
+derivatives, so the only non-smoothness of $\rho_{f}$ is the kink at $\omega=0$,
+and the image terms behave as $-|\!\int\tilde f|^{2}/(4\pi^{2}n^{2}T^{2})+O(n^{-3})$:
+the series Eq.~\eqref{eq:WT} converges absolutely. Positivity follows at once from
+the positivity of convergent group averaging over the unitary $\mathbb{Z}$-action
+\cite{Giulini2000}: with $c_{n}=\langle\psi,U(nT)\psi\rangle$ absolutely summable,
+$\sum_{n}c_{n}=\lim_{N\to\infty}N^{-1}\|\sum_{k=0}^{N-1}U(kT)\psi\|^{2}\geq0$.
+Poisson summation gives the explicit form,
+$\sum_{n}\int e^{i\omega nT}\rho_{f}\,d\omega=(2\pi/T)\sum_{m}\rho_{f}(2\pi m/T)$,
+which is Eq.~\eqref{eq:shell}; this step is machine-checked in this form (with $n\to-n$, which leaves the sum
+unchanged), for a continuous spectral density whose rescaling satisfies the decay and
+summability hypotheses just established (\lean{State.image_sum_physical},
+\lean{State.image_sum_physical_nonneg}). The antisymmetric part of $W_{T}$ is
+$i\Delta_{T}$, because $W(f,g)-W(g,f)=i\Delta(f,g)$ and the image sum is symmetric
+under $n\to-n$, and $W_{T}$ is a bisolution because each image term is. The form
+$\Delta_{T}$ is degenerate: it vanishes against any time-independent test function,
+whose lift periodizes to a static source against which the time-odd $\Delta$
+integrates to zero. The algebra $\mathcal{A}_{T}$ therefore has a nontrivial center,
+which $\omega_{T}$ annihilates because zero frequency is not among the shells. A
+positive bisolution whose antisymmetric part is the commutator defines a quasi-free
+state on the canonical commutation algebra of a possibly degenerate symplectic form
+\cite{KayWald1991}. Changing the lift changes $F$ only by a function that vanishes at
+the frequencies $2\pi m/T$, since the periodization of the difference is zero, and
+Eq.~\eqref{eq:shell} does not see such a change, so $\omega_{T}$ is well defined.
+
+(b) For $x,y$ in a lifted double cone of time extent less than $T$ the separation
+satisfies $|\Delta t|+|\Delta\mathbf{x}|<T$, and every image separation
+$x-y-nTe_{t}$ with $n\neq0$ is then strictly timelike
+(\lean{State.image_strictly_timelike_sharp}). The double cone maps injectively to
+$M_{T}$, its image $U$ is globally hyperbolic, and the restriction of $\Delta$ to
+it is its own causal propagator. The four-dimensional massless commutator vanishes
+off the light cone (Huygens' principle), so every $n\neq0$ term of $\Delta_{T}$
+vanishes on $U\times U$ and $\Delta_{T}=\Delta$ there
+(\lean{State.image_sum_eq_local_sharp}, with Huygens' principle a stated hypothesis);
+this is Kay's argument, which depends essentially on zero mass
+\cite{Kay1992,FewsterHiguchi1996}. On compact subsets the image separations keep a
+uniform distance from the light cone, so the image terms of $W$,
+$1/4\pi^{2}(|\Delta\mathbf{x}|^{2}-(\Delta t-nT)^{2})$, are bounded by $C/n^{2}$
+uniformly and their derivatives of order $j$ by $C_{j}/n^{2+j}$; the case $j=0$ is
+machine-checked on the subregion $|\Delta t|,|\Delta\mathbf{x}|\leq T/2-\epsilon$
+(\lean{State.image_gap}, \lean{State.wightman_images_uniform_bound}). The image
+remainder therefore converges in $C^{\infty}$, $W_{T}-W$ is smooth, and since on $U$
+the Hadamard parametrix of the massless field is $W$ up to smooth terms,
+$\omega_{T}$ is locally Hadamard.
+
+(c) An event and its $n$-th image are separated by $nTe_{t}$, which is timelike for
+$n\neq0$ (\lean{State.self_image_timelike}). For given events a null-related image
+satisfies $|\Delta t-nT|=|\Delta\mathbf{x}|$, which fixes $n$ to one of two values
+(\lean{State.null_images_at_most_two}). On a compact set of pairs every image with
+$|n|$ large enough is timelike-separated with the bounds of (b), so only finitely
+many image terms can be singular; each is a translate of $W$, whose wave-front set
+is the set of null-related pairs with future-directed covector at the first argument
+\cite{Radzikowski1996}, and the translates of Minkowski null geodesics are the null
+geodesics of $M_{T}$.
+
+(d) Renormalization subtracts the local Hadamard parametrix, the $n=0$ term, whose
+stress vanishes. For a two-point function of $x-x'$ that solves the wave equation,
+the point-split stress operator reduces to $-\partial_{\mu}\partial_{\nu}$ for every
+curvature coupling (\lean{PointSplit.stress_xi_independent}), and applied to each
+image term of the Hadamard function it gives the per-image tensor of
+Eq.~\eqref{eq:perimage} below (\lean{PointSplit.pointsplit_eq_theta},
+\lean{PointSplit.box_inv_Q_eq_zero}). Sec.~\ref{sec:stress} evaluates the sum.
+\end{proof}
+
+\emph{Related work and what is new.} The field on $M_{T}$ has been quantized
+before. Sushkov expanded it in modes with frequencies $\omega_{n}=2\pi n/T$ on the
+shells $|\mathbf{k}|=|\omega_{n}|$ and obtained the same $\langle\phi^{2}\rangle$,
+noting that the method of images agrees \cite{Sushkov2003}; his Fock state is
+positive by construction, but his quantization is on the timelike hypersurfaces
+$x=\mathrm{const}$, so his commutator is not Kay's $\Delta_{T}$. Kay proved the
+F-locality of $\mathcal{A}_{T}$ \cite{Kay1992} and noted that the wrapping fails for
+massive fields \cite{Kay1997}; Fewster and Higuchi constructed different F-local
+algebras for massive fields and left the study of quasi-free Hadamard states on them
+open \cite{FewsterHiguchi1996}. The positivity of the image sum is, as the proof
+shows, an instance of the positivity of group averaging. What Theorem~\ref{thm:state}
+adds is narrow: that the image sum defines a quasi-free state on Kay's algebra, that
+the state is locally Hadamard with the singularity structure (c), and that the
+Gott--Li tensor is its renormalized stress. I am not aware of an earlier statement of
+these facts.
+
+\emph{Positivity is not automatic.} The image part alone, the renormalized two-point
+function with the $n=0$ term removed, is not positive (Fig.~\ref{fig:state}a); it is
+the sum with the Minkowski term that is. The imaginary-time image sum of the thermal
+state is positive by its Kubo--Martin--Schwinger construction, the real-time one by
+group averaging of a unitary action; the analytic continuation $\beta\to iT$ that
+relates their stresses does not by itself carry positivity across.
+
+\emph{Uniqueness.} Theorem~\ref{thm:state} proves existence, not uniqueness, and
+invariance alone does not select $\omega_{T}$. For $c\geq0$,
+$W_{T}(f,g)+c\,(\int f)(\int g)$ is another positive bisolution with the same
+commutator and the same stress but with $\langle\phi^{2}\rangle$ shifted by $c$, and
+adding a positive, time-invariant occupation of the shells gives states that are also
+locally Hadamard but carry a different stress. The value
+$\langle\phi^{2}\rangle=-1/12T^{2}$ refers to $\omega_{T}$. What distinguishes
+$\omega_{T}$ is that only the positive frequencies $\omega_{m}$ enter it: it is the
+quasi-free ground state for the time translations that vanishes on the center.
+Adopting that selection principle is assumption A10.
+
+\emph{The massive field.} For a field of mass $m$ the spectral density is supported
+on $\omega\geq m$ and vanishes like $(\omega^{2}-m^{2})^{1/2}$ there, so the image
+terms fall as $n^{-3/2}$, the group-averaging and Poisson arguments apply, and the
+image sum is again positive: in Eq.~\eqref{eq:shell}, with the shell index renamed
+$j$ since $m$ now denotes the mass, the sum runs over the shells with $\omega_{j}>m$,
+$F$ is evaluated at $(\omega_{j},k_{j}\hat{\mathbf{k}})$, and
+$k_{j}=(\omega_{j}^{2}-m^{2})^{1/2}$ replaces $\omega_{j}$ in the prefactor; the image remainder is again
+smooth near the diagonal, so the state is locally Hadamard. The image-sum algebra,
+however, is not F-local, as Kay observed \cite{Kay1997}. The remainder
+$R=\sum_{n\neq0}\Delta_{m}(\cdot-nTe_{t})$ is an analytic solution of the
+Klein--Gordon equation, odd in $t$, so it vanishes on $t=0$; its time derivative
+there has Taylor coefficients in $r^{2}$ proportional to
+$c_{k}=\sum_{n\geq1}J_{2+k}(n\,mT)/n^{1+k}$, and at every sampled
+$mT\in[0.05,40]$ one of $c_{0},\dots,c_{3}$ exceeds $0.09$ in magnitude
+(\code{vacuum_state_theorem.py}), so $R$ does not vanish on any neighbourhood of a
+point. The wrapped massive algebra is F-local only modulo $C^{\infty}$
+\cite{Kay1997}, and Fewster and Higuchi's F-local algebras for this case are
+different and highly non-unique \cite{FewsterHiguchi1996}.
+
+\emph{Scope.} The theorem uses Huygens' principle and therefore the exact conformal
+flatness of the model. Perturbations that are not conformally flat give the
+commutator tails inside the light cone, so the image algebra is at best F-local
+modulo $C^{\infty}$; generic perturbations of two-dimensional time-periodic
+cylinders admit no F-local algebra at all \cite{Fewster1999}, and while the massless
+compatibility is stable under conformally flat perturbations, non-conformal
+perturbations need a separate analysis \cite{Kay1997}. The theorem therefore answers
+the chronology-protection objection for a free massless scalar on the exactly
+conformally flat model (assumption A11), and not in general.
+
+\emph{Numerical check.} The script \code{vacuum_state_theorem.py} tests the theorem
+on eight complex Gaussian wave packets, four broad-band and four narrow-band with
+carrier frequency midway between the first two shells (Fig.~\ref{fig:state}). The
+directly computed image sum converges to the shell formula Eq.~\eqref{eq:shell} as
+$1/N$, and its Richardson extrapolation agrees with it to $1.3\times10^{-6}$. The
+Gram matrix of the direct image sum is positive definite, with eigenvalues from
+$2.2\times10^{-6}$ to $2.7\times10^{-4}$, while the image part alone has six negative
+eigenvalues, down to $-2.8\times10^{-4}$. At a small timelike separation the image
+part of the massive commutator vanishes as $m^{2}$ when $m\to0$ (fitted exponent
+$2.000$), consistent with the exact massless result, and it is nonzero for $m>0$, with
+resonances near $mT=2\pi k$. For $mT=1$ and $5$ the direct massive image sum agrees
+with the massive shell sum to better than $5\times10^{-5}$ and its Gram matrix is positive. All
+five tests pass.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/vacuum_state_theorem.png}
+\caption{Numerical check of Theorem~\ref{thm:state}, from
+\code{vacuum_state_theorem.py}. (a) Eigenvalues of the Gram matrix of the direct
+image sum $W_{T}(\bar f_{i},f_{j})$ for eight complex wave packets are all positive
+(circles), while the image part alone has negative eigenvalues (crosses). (b) The
+truncated image sum converges to the frequency-shell formula Eq.~\eqref{eq:shell}
+as $1/N$; Richardson extrapolation agrees to $1.3\times10^{-6}$. (c) The image part
+of the massive commutator at $(t,r)=(0.1,0.05)\,T$: it vanishes as $m\to0$, the
+massless F-locality, and is nonzero for $m>0$, with resonances near $mT=2\pi k$.}
+\label{fig:state}
+\end{figure}
+
+\subsection{The stress tensor}
+\label{sec:stress}
+
+The renormalized stress of part (d) is the image sum of the point-split tensor. A
+single image displaced by $s^{\mu}$ contributes, at coincidence,
+\begin{equation}
+\Theta_{\mu\nu}(s)=\frac{1}{2\pi^{2}}\,
+\frac{(s\!\cdot\!s)\,\eta_{\mu\nu}-4\,s_{\mu}s_{\nu}}{(s\!\cdot\!s)^{3}} ,
+\label{eq:perimage}
+\end{equation}
+traceless for any displacement, timelike, spacelike or complex
+(\lean{Vacuum.trace_zero}, \lean{Vacuum.trace_zero_products}). For an
+identification generated by a translation $\chi^{\mu}$ the image sum has the closed
+form
+\begin{equation}
+\langle T^{\mu}{}_{\nu}\rangle
+=\frac{\pi^{2}}{90\,L^{4}}
+\left[\delta^{\mu}{}_{\nu}-\frac{4\,\chi^{\mu}\chi_{\nu}}{\chi\!\cdot\!\chi}\right],
+\qquad (\chi\!\cdot\!\chi)^{2}=L^{4},
+\label{eq:unified}
+\end{equation}
+valid for spacelike and timelike $\chi$ alike (\lean{Vacuum.unified_image_sum}).
+Summing over $s=nT\,e_{t}$, $n\in\mathbb{Z}\setminus\{0\}$, with
+$\zeta(4)=\pi^{4}/90$ and $\zeta(2)=\pi^{2}/6$ gives
+\begin{equation}
+\langle T_{\mu\nu}\rangle
+=\diag\!\left(\frac{\pi^{2}}{30T^{4}},\,
+\frac{\pi^{2}}{90T^{4}},\,\frac{\pi^{2}}{90T^{4}},\,
+\frac{\pi^{2}}{90T^{4}}\right),
+\qquad
+\langle\phi^{2}\rangle=-\frac{1}{12T^{2}}
+\label{eq:cylinder}
+\end{equation}
+(\lean{Vacuum.cylinder_energy_density}, \lean{Vacuum.cylinder_pressure},
+\lean{Vacuum.cylinder_phi_sq}). The tensor is finite everywhere, traceless,
+conserved, and of radiation form with $\rho=\pi^{2}/30T^{4}>0$ and $p=\rho/3$.
+Equation~\eqref{eq:cylinder} reproduces Sec.~VI of Gott and Li \cite{GottLi1998},
+who also show that a geodesic detector registers no particles, so the state carries
+radiation-form stress without being a thermal bath. The symbolic pipeline
+\code{lorentzian_stress.py} derives Eq.~\eqref{eq:cylinder} by point splitting, by a
+mode sum with Poisson resummation, and by analytic continuation from the thermal
+result; it verifies the wave equation, tracelessness and conservation, and a
+brute-force numerical image sum matches the closed form to $3.8\times10^{-14}$.
+
+The same formula passes two benchmarks. With imaginary-time images it gives the
+Stefan--Boltzmann tensor of a free scalar at temperature $1/\beta$,
+$\rho=\pi^{2}/30\beta^{4}$ and $p=\rho/3$, with $\langle\phi^{2}\rangle=+1/12\beta^{2}$;
+with spatial images it gives the conformal-scalar Casimir tensor
+$(\pi^{2}/90a^{4})\,\diag(-1,1,1,-3)$ on a spatial circle
+(\lean{Vacuum.thermal_energy_density}, \lean{Vacuum.casimir_zz} and companions).
+The stress contains only even powers of the image separation and is unchanged by
+the continuation $\beta\to iT$, while $\langle\phi^{2}\rangle$ changes sign.
+
+The finiteness is specific to the absence of a horizon. In Misner space the
+automorphic stress diverges on the chronology horizon \cite{HiscockKonkowski1982},
+where image separations become null, and analogous divergences arise in Grant space
+and cosmic-string spacetimes \cite{Grant1993}; across these examples the divergence
+tracks a compactly generated Cauchy horizon, not the closed timelike curves
+themselves. On $M_{T}$ no event is null-related to its own image, and the stress is
+finite everywhere. Visser's caution that semiclassical theory becomes unreliable
+near a would-be horizon \cite{Visser1997} has no horizon to attach to here, but the
+general caution stands: a semiclassical result is not a quantum-gravity result.
+
+\subsection{The FLRW transport and the magnitude}
+\label{sec:flrw}
+
+\begin{corollary}
+\label{cor:flrw}
+Let $g=a^{2}(\eta)\,\eta_{\mu\nu}$ on the slab $(0,P)\times\mathbb{R}^{3}$ with $a$
+smooth and positive, and identify the conformal (flat) metric with period $P$. For
+the conformally coupled massless scalar, the conformally transported two-point
+function $a(x)^{-1}a(y)^{-1}W_{P}(x,y)$ is positive and locally Hadamard with respect
+to $g$, its commutator is the conformal transport of $\Delta_{P}$, and
+\begin{equation}
+\langle T^{\mu}{}_{\nu}\rangle[g]
+=a^{-4}\,\langle T^{\mu}{}_{\nu}\rangle[\eta]
++\langle T^{\mu}{}_{\nu}\rangle_{A}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The conformally coupled field equation, its commutator and its two-point functions
+transform covariantly under $g=a^{2}\eta$, with a factor $a^{-1}$ at each point and
+smeared fields $\phi_{g}(f)=\phi_{\eta}(a^{3}f)$. Conformal rescalings preserve the
+light cone and null geodesics, so positivity, the support of the commutator (and
+with it the locality of (b), which is stable under conformally flat deformations
+\cite{Kay1997}) and the local Hadamard form carry over from
+Theorem~\ref{thm:state} with $T=P$. The stress splits into the conformally
+transported state part and a local anomaly part
+\cite{BirrellDavies1982,BunchDavies1978}.
+\end{proof}
+
+The corollary admits two physical readings, and they must not be conflated. If $a$
+extends to a smooth, positive, $P$-periodic function, which requires a recollapsing
+model such as the closed toy of Sec.~\ref{sec:geometry} rather than a flat aeon with
+$\Lambda\geq0$, Corollary~\ref{cor:flrw} holds on the whole circle; the proper time
+per circuit $\int_{0}^{P}a\,d\eta$ is then finite and observers do traverse the loop,
+so this is a spacetime with physical closed timelike curves. No model of the observed
+universe in this paper has that form. In the conformal-cyclic aeon that describes the observed
+universe, $a$ diverges at the crossover and only the conformal metric closes. No
+comoving or geodesic observer reaches the crossover in finite proper time
+(Sec.~\ref{sec:geometry}), but null geodesics cross it, and the field theory is
+defined on the conformal circle: its commutator is $\Delta_{P}$, which is nonzero for
+pairs that are spacelike-separated within one aeon but null-related through the
+crossover, such as $x=(0.4P,\mathbf{0})$ and $y=(0.1P,0.7P\,\hat{\mathbf{x}})$.
+Microcausality holds with respect to the causal structure of the closed conformal
+manifold, not that of a single aeon. The vacuum statements hold on the conformal
+circle and transport to the aeon away from the crossover surface.
+
+The anomaly part is a local curvature polynomial, independent of the state and of
+the identification, which gives the Bunch--Davies energy density $H^{4}/960\pi^{2}$
+in de~Sitter space \cite{BunchDavies1978}. The state part carries the identification
+and redshifts exactly like radiation,
+\begin{equation}
+\rhotop(a)=\frac{\pi^{2}}{30\,(aP)^{4}},
+\qquad
+p_{\mathrm{top}}=\frac{\rhotop}{3} ,
+\label{eq:rhotop}
+\end{equation}
+set by the local conformal scale $aP$, the comoving period times the scale factor.
+On the conformal circle every image separation is timelike, so each image term is
+smooth at coincidence and the image sum converges absolutely by the $n^{-4}$ falloff
+of Eq.~\eqref{eq:perimage}.
+
+I evaluate Eq.~\eqref{eq:rhotop} on the Planck 2018 flat $\Lambda$CDM background
+\cite{Planck2018} with \code{circular_time_magnitude.py}. The conformal lifetime of
+the aeon is $P=4.3286\,H_{0}^{-1}$ and the conformal age today is
+$\eta_{0}=3.1787\,H_{0}^{-1}$; the comoving period corresponds today to the length
+$L_{0}=cP=62.83~\mathrm{Gly}=5.945\times10^{26}$~m. The induced density today is
+$\utop=8.33\times10^{-134}~\mathrm{J\,m^{-3}}$, a fraction
+$\utop/u_{\mathrm{crit}}=1.09\times10^{-124}$ of critical and
+$\utop/u_{\gamma}=2.00\times10^{-120}$ of the photon density
+(Table~\ref{tab:magnitude}). Because both $\utop$ and $u_{\gamma}$ scale as $a^{-4}$,
+the second ratio holds at every epoch up to entropy-transfer factors of order
+$g_{*}\sim10^{2}$ (Fig.~\ref{fig:magnitude}). The equivalent extra relativistic
+species is $\Delta\Neff=8.8\times10^{-120}$, and the local anomaly terms are of order
+$H_{0}^{4}/2880\pi^{2}\approx3\times10^{-135}~\mathrm{J\,m^{-3}}$ today.
+
+\begin{table}[t]
+\centering
+\caption{The circular-time vacuum term on the Planck 2018 background
+\cite{Planck2018}, from \code{circular_time_magnitude.py}.}
+\label{tab:magnitude}
+\small
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+Conformal period (aeon lifetime) $P$ & $4.3286\,H_{0}^{-1}$ \\
+Comoving period today $L_{0}=cP$ & $62.83~\mathrm{Gly}=5.945\times10^{26}$~m \\
+Induced density today $\utop$ & $8.33\times10^{-134}~\mathrm{J\,m^{-3}}$ \\
+$\utop/u_{\mathrm{crit}}$ & $1.09\times10^{-124}$ \\
+$\utop/u_{\gamma}$ (every epoch) & $2.00\times10^{-120}$ \\
+Equivalent $\Delta\Neff$ & $8.8\times10^{-120}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/circular_time_magnitude.png}
+\caption{Energy densities as functions of the scale factor for the Planck 2018
+background. The circular-time term (dashed) scales as $(aP)^{-4}$ and tracks the
+radiation density, suppressed by the constant factor
+$\utop/u_{\gamma}\approx2.0\times10^{-120}$. From \code{circular_time_magnitude.py}.}
+\label{fig:magnitude}
+\end{figure}
+
+\subsection{The massive field}
+\label{sec:massive}
+
+A mass breaks conformal invariance, so the massive case is settled only at
+flat-space level, and only in part: the image-sum state is positive and locally
+Hadamard, but its algebra is not F-local. On time-periodic Minkowski space the
+massive image sum uses the closed forms
+$\rho=(m^{4}/4\pi)\sum_{n\geq1}[Y_{1}(z_{n})/z_{n}-3Y_{2}(z_{n})/z_{n}^{2}]$,
+$z_{n}=nmT$, with the $Y_{1}$ branch; the $I_{1}$ branch printed in
+\cite{TanakaHiscock1995} Eq.~(6) for timelike separations blows up per image and is
+rejected. The script \code{massive_cylinder_stress.py} reproduces the massless limit
+to $1.3\times10^{-9}$ and passes four cross-checks: a per-image mode integral
+confirming the $Y_{1}$ branch, the Abramowitz--Stegun branch identity to $10^{-16}$,
+a finite-difference point-splitting of the image sum agreeing with the closed form
+to better than $10^{-7}$, and an $i\epsilon$-Abel sum agreeing with the plain
+absolutely convergent sum to $3\times10^{-12}$. There is no exponential mass
+suppression, unlike the spatial Casimir case whose stress carries a Compton factor
+$e^{-nma}$; the stress oscillates in sign with an envelope growing as $(mT)^{5/2}$
+(measured exponent $2.494$ for $mT\geq100$, analytic prefactor
+$30\zeta(3/2)/4\pi^{7/2}$ matched at the 1 to 4 percent level), and $p/\rho\to0$ like
+$1/(mT)$ (Fig.~\ref{fig:massive}).
+
+At the cosmological period $T=L_{0}/c$ this envelope, extrapolated beyond the largest
+computed $mT\approx900$ through the verified Bessel asymptotics (by 29 orders of
+magnitude in $mT$ for the neutrino and up to 59 for the Planck mass), is negligible
+for light fields: about $10^{-44}$ of critical for a neutrino of mass $0.05$~eV, $10^{-26}$ for
+the electron and $10^{-12.6}$ for the top quark. It grows as $m^{5/2}$, however, and
+reaches the critical density at $m\approx1.9\times10^{7}$~GeV, exceeding it by a
+factor $10^{6.8}$ at $10^{10}$~GeV and $10^{29.5}$ at the Planck mass, with a sign set
+by $mT$ modulo $2\pi$ that cannot be predicted (it is negative at the resonances
+$mT=2\pi k$). Within this construction that is a constraint: either no scalar
+heavier than about $2\times10^{7}$~GeV is present at the cosmological period, or
+masses fade before the period closes, as conformal cyclic cosmology proposes
+\cite{PenroseCoT}, or the flat-space estimate fails on the curved aeon. The
+constraint is recorded as A12.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/massive_cylinder_stress.png}
+\caption{Massive-scalar stress on time-periodic Minkowski space, $|\rho/\rho_{0}|$
+against $mT$, from \code{massive_cylinder_stress.py}. The envelope grows as
+$(mT)^{5/2}$ (fitted and analytic curves shown), with sign-coded points; there is no
+exponential suppression.}
+\label{fig:massive}
+\end{figure}
+
+The scope of the vacuum results is therefore a free, conformally coupled, massless
+scalar on an exactly conformally flat background, for which Theorem~\ref{thm:state}
+and Corollary~\ref{cor:flrw} hold in full. For the conformal-cyclic chain the
+restriction to conformally invariant matter is natural, since the crossover is
+itself formulated for conformally invariant matter \cite{PenroseCoT}; but real matter
+is massive at the epoch where the stress is evaluated, and the heavy-field
+constraint above, together with the interacting and graviton cases, is part of what
+remains open.
+
+% ============================================================
+\section{The CCC--LQC seam junction}
+\label{sec:seam}
+
+This section glues the loop-quantum bounce that regularizes an aeon's bang to the
+conformal crossover that Tod \cite{Tod2015} places at its future. A standing
+objection to any CCC--LQC hybrid is that the conformal crossover requires $a\to0$
+at the bang while the loop-quantum bounce keeps $a\geq\aB>0$. I place the bounce at
+the seam and recover the crossover as the classical limit, so that the crossover
+surface $\Sigma$ survives as the extrapolated locus toward which the bounce
+trajectory tends. The background matching in Friedmann variables has prior art in
+Tod \cite{Tod2015}, Newman \cite{Newman2014} and Markwell and Stevens
+\cite{MarkwellStevens2023}; what is new is the loop-quantum regularization of the
+bang and the corrected reciprocal hypothesis it produces. The script
+\code{seam_crossing.py} tests every prediction below numerically, and the exact
+identities are machine-checked except the conformal-defect and $\rhoc$-scaling
+formulas, which are checked numerically only (Sec.~\ref{sec:lean}).
+
+\subsection{The exact deviation identity and bounce solution}
+
+The effective loop-quantum Friedmann equation in conformal time is
+$(a')^{2}=(\kappa/3)a^{4}\rho_{\mathrm{tot}}(1-\rho_{\mathrm{tot}}/\rhoc)-ka^{2}$,
+with $\rho_{\mathrm{tot}}=Aa^{-4}+\rho_{\Lambda}$ and $\rhoc\approx0.41\,\rho_{\mathrm{Pl}}$.
+Expanding the quantum correction gives the exact identity
+\begin{equation}
+(a')^{2}_{\mathrm{LQC}}-(a')^{2}_{\mathrm{classical}}
+=-\frac{\kappa}{3}\,a^{4}\,\frac{\rho_{\mathrm{tot}}^{2}}{\rhoc},
+\label{eq:deviation}
+\end{equation}
+valid for any spatial curvature and any fluid mix, so the loop-quantum trajectory
+agrees with the classical radiation-plus-$\Lambda$ solution that Tod's reciprocal
+map produces up to corrections of first order in $\rho/\rhoc$. Near the seam, where
+$\rho_{\Lambda}/\rhoc$ is negligible, the flat radiation solution is exact in proper
+time,
+\begin{equation}
+a(t)^{4}=\aB^{4}\!\left[1+(t/\tB)^{2}\right],
+\qquad
+\aB=\left(\frac{A}{\rhoc}\right)^{1/4},
+\qquad
+\tB=\sqrt{\frac{3}{4\kappa\rhoc}}=0.2698~t_{\mathrm{Pl}} ,
+\label{eq:bounce}
+\end{equation}
+equivalently $\rho(t)=\rhoc/(1+(t/\tB)^{2})$, and in conformal time
+\begin{equation}
+\sqrt{\frac{\kappa A}{3}}\,(\tau-\tau_{b})
+=a\,{}_{2}F_{1}\!\left(-\tfrac14,\tfrac12;\tfrac34;(\aB/a)^{4}\right)-C_{4}\aB,
+\qquad
+C_{4}=\frac{\sqrt{\pi}\,\Gamma(3/4)}{\Gamma(1/4)}=0.599070 .
+\label{eq:conformal}
+\end{equation}
+The velocity law is exact, $a'(a)=\sqrt{\kappa A/3}\,\sqrt{1-(\aB/a)^{4}}$. The
+loop-quantum scale factor approaches the classical trajectory from above,
+$a_{\mathrm{LQC}}/a_{\mathrm{cl}}=1+\tfrac16(\rho/\rhoc)+\cdots$, where $\rho/\rhoc$
+is the density on the extrapolated classical trajectory and $a_{\mathrm{cl}}$ is the
+classical solution whose bang is displaced by $\delta\tau=C_{4}\aB\sqrt{3/(\kappa A)}$
+before the bounce; the exact all-orders relation is
+$a_{\mathrm{LQC}}/a_{\mathrm{cl}}={}_{2}F_{1}(-\tfrac14,\tfrac12;\tfrac34;(\aB/a_{\mathrm{LQC}})^{4})^{-1}$.
+
+\subsection{The corrected reciprocal hypothesis and the aeon map}
+
+Tod's reciprocal map $\check a=-c_{1}^{-2}/\hat a$ carries the previous aeon's
+de~Sitter future into the present aeon's radiation bang; since only $a^{2}$ enters
+the metric, the sign is a gauge reflection, and I compare with the
+everywhere-positive loop-quantum $a$ in the reflection gauge. On the past-side
+overlap the reciprocal hypothesis holds in the corrected form
+\begin{equation}
+\Ohat\Ocheck=-\left(1+\frac{\rho_{\mathrm{check}}}{6\rhoc}+\cdots\right),
+\label{eq:reciprocal}
+\end{equation}
+the correction being $O(\rho/\rhoc)$ and vanishing as $\rhoc\to\infty$, which
+recovers Penrose's $\Ohat\Ocheck=-1$. Substituting the reciprocal map into Tod's
+Friedmann equation gives the general-$c_{1}$ aeon map
+\begin{equation}
+m_{\mathrm{check}}=\Lambda_{\mathrm{hat}}\,c_{1}^{-4},
+\qquad
+\Lambda_{\mathrm{check}}=m_{\mathrm{hat}}\,c_{1}^{4},
+\qquad
+m_{\mathrm{check}}\Lambda_{\mathrm{check}}=m_{\mathrm{hat}}\Lambda_{\mathrm{hat}},
+\label{eq:aeonmap}
+\end{equation}
+with the fixed point $m_{\mathrm{check}}=m_{\mathrm{hat}}$,
+$\Lambda_{\mathrm{check}}=\Lambda_{\mathrm{hat}}$ if and only if
+$c_{1}=(\Lambda_{\mathrm{hat}}/m_{\mathrm{hat}})^{1/4}$, cross-checked against Markwell
+and Stevens \cite{MarkwellStevens2023} Eq.~(12). The bare map is Tod's for every
+$\rhoc$: $\rhoc$ enters the dynamics only through the correction term of
+Eq.~\eqref{eq:deviation}, which vanishes in both asymptotic regimes that define the
+map, so requiring the check aeon to be a loop-quantum solution imposes no new
+equation on $c_{1}$.
+
+Loop quantum cosmology does add one inequality: the check aeon has a de~Sitter
+future, and so an expanding cosmology to cross, only if
+$\Lambda_{\mathrm{check}}=m_{\mathrm{hat}}c_{1}^{4}<\kappa\rhoc$. This bounds
+Penrose's residual freedom from above, with a margin of about $4\times10^{122}$ at
+the observed fixed point, where $\rho_{\Lambda}/\rhoc=2.8\times10^{-123}$. It also
+fixes the bounce epoch, which is an output rather than a freedom, and it shifts the
+fixed point at relative order $\rho_{\Lambda}/\rhoc$ when expressed through the
+late-time rate $H_{\infty}^{2}=(\kappa/3)\rho_{\Lambda}(1-\rho_{\Lambda}/\rhoc)$,
+that is $\Lambda_{\mathrm{eff}}=\Lambda(1-\rho_{\Lambda}/\rhoc)$. That the quantum
+regime is set by the same $\rhoc$ in the check aeon's frame is assumption A2.
+
+\subsection{Seam thickness}
+
+The seam is the region where the loop-quantum and classical descriptions deviate
+fractionally by more than a tolerance $\epsilon$. From the leading law
+$\Delta a/a=\tfrac16\rho/\rhoc$ it is $a<a_{\epsilon}=\aB(6\epsilon)^{-1/4}$, with
+$a_{\epsilon}/\aB=2.02$, $6.39$ and $20.2$ at $\epsilon=10^{-2}$, $10^{-4}$ and
+$10^{-6}$, between about $0.7$ and $3$ e-folds. In proper time the seam is
+Planck-scale, with half-width $\Delta t_{\epsilon}=\tB\sqrt{1/(6\epsilon)-1}$, for
+example $3.5\,t_{\mathrm{Pl}}$ at $\epsilon=10^{-3}$ and $110\,t_{\mathrm{Pl}}$ at
+$\epsilon=10^{-6}$. The super-inflation band of loop quantum cosmology,
+$\rho>\rhoc/2$, where $\dot H>0$, occupies exactly $|t|<\tB$, $a<2^{1/4}\aB$. The
+incoming conformal image of the previous aeon and the outgoing new aeon are both
+asymptotically linear radiation solutions, and their extrapolated zeros are
+separated by a conformal defect
+\begin{equation}
+\Delta\tau_{\mathrm{defect}}=2\,\delta\tau,
+\qquad
+\delta\tau=C_{4}\aB\sqrt{\frac{3}{\kappa A}},
+\end{equation}
+with the bounce at the midpoint by time symmetry. Tod's surface $\Sigma$ is
+pre-empted by the bounce, which occurs $\delta\tau$ before it in conformal time, and
+$\Sigma$ survives only as an extrapolated locus. All seam measures scale as positive
+powers of $1/\rhoc$, $\aB\propto\rhoc^{-1/4}$, $\tB\propto\rhoc^{-1/2}$ and
+$\delta\tau\propto\rhoc^{-1/4}$, so the seam collapses to Tod's surface as
+$\rhoc\to\infty$.
+
+\subsection{The proposition}
+
+\begin{proposition}[Background CCC--LQC junction]
+\label{prop:seam}
+Let the previous aeon $(\hat M,\hat g)$ be a flat FLRW cosmology with radiation
+$m_{\mathrm{hat}}>0$ and $\Lambda_{\mathrm{hat}}>0$, conformally completed at a
+spacelike future infinity $\Sigma$. Impose the reciprocal hypothesis with bridging
+gauge $\Ohat=c_{1}\hat R$, $c_{1}>0$, and let the check aeon's physical metric obey
+effective loop quantum cosmology with critical density $\rhoc$ in its own frame,
+with $0<m_{\mathrm{hat}}c_{1}^{4}=\Lambda_{\mathrm{check}}<\kappa\rhoc$. Require the
+contracting branch of the check-aeon solution to be asymptotic to the conformal image
+of the hat aeon. Then
+\begin{enumerate}
+\item[(i)] there is exactly one check-aeon trajectory, the
+$(m_{\mathrm{check}},\Lambda_{\mathrm{check}})=(\Lambda_{\mathrm{hat}}c_{1}^{-4},m_{\mathrm{hat}}c_{1}^{4})$
+solution of Eq.~\eqref{eq:bounce}, with its bounce $\delta\tau$ before $\Sigma$;
+\item[(ii)] outside the seam the two descriptions agree to
+$\Delta a/a=\tfrac16\rho_{\mathrm{check}}/\rhoc+O((\rho/\rhoc)^{2})$, equivalently the
+reciprocal hypothesis holds in the corrected form Eq.~\eqref{eq:reciprocal} on the
+past-side overlap;
+\item[(iii)] the outgoing aeon is asymptotically the classical radiation-plus-$\Lambda$
+FLRW cosmology, with the bare map Eq.~\eqref{eq:aeonmap} for every $\rhoc$ and the
+fixed point shifted at $O(\rho_{\Lambda}/\rhoc)$ when expressed through the late-time
+rate;
+\item[(iv)] as $\rhoc\to\infty$ every seam measure vanishes, $\Ohat\Ocheck\to-1$,
+and the construction converges to Tod's matching.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Sketch]
+(i) The check-aeon solution is Eq.~\eqref{eq:bounce} up to a time shift, which the
+matching of its contracting asymptote to the conformal image fixes. The first-order
+constraint alone does not give uniqueness, since it also admits the static solution
+$a\equiv\aB$ at its turning point; the second-order (Raychaudhuri) equation, which
+gives $\ddot a>0$ there, excludes it. (ii) and (iii) follow from the all-orders
+relation after Eq.~\eqref{eq:conformal} and from the vanishing of the correction term
+of Eq.~\eqref{eq:deviation} in both asymptotic regimes. (iv) follows from the
+scalings of $\aB$, $\tB$ and $\delta\tau$.
+\end{proof}
+
+The numerical test (\code{seam_crossing.py}) passes 61 of 61 predictions. Selected
+measured against predicted values are the bounce amplitude (relative error
+$1.2\times10^{-13}$), the offset $\delta\tau$ ($3.6\times10^{-7}$), the conformal
+defect equal to $2\delta\tau$ with the bounce at the midpoint ($6\times10^{-12}$),
+the corrected reciprocal law, with exponent $1.0011$ and coefficient $0.16662$
+against $1/6$ when measured through the aeon map, the aeon map itself (to
+$6\times10^{-16}$), the inequality (the branch $c_{1}=0.85$ is forbidden), and the
+$\Lambda$ renormalization, measured as $0.99000000$ at $\rho_{\Lambda}=0.01\rhoc$
+against $1-\rho_{\Lambda}/\rhoc$. Table~\ref{tab:seam} collects the principal pairs,
+and Fig.~\ref{fig:seam} shows the crossing.
+
+\begin{table}[t]
+\centering
+\caption{Selected seam predictions against measured values, from
+\code{seam_crossing.py}; the full table is in \code{results/seam_crossing.json}.}
+\label{tab:seam}
+\small
+\begin{tabular}{lll}
+\toprule
+Quantity & Predicted & Measured \\
+\midrule
+Bounce amplitude $\aB$ & $(A/\rhoc)^{1/4}$ & rel.\ err.\ $1.2\times10^{-13}$ \\
+Bounce time $\tB$ & $0.269786\,t_{\mathrm{Pl}}$ & $0.2697855$ ($2.5\times10^{-7}$) \\
+Conformal offset $\delta\tau$ & $C_{4}\aB\sqrt{3/\kappa A}$ & rel.\ err.\ $3.6\times10^{-7}$ \\
+Reciprocal law exponent (via aeon map) & $1$ & $1.0011$ \\
+Reciprocal law exponent (pure radiation) & $1$ & $1.0000$ \\
+Reciprocal coefficient & $1/6=0.16667$ & $0.16662$ \\
+Future-side decay exponent & $1/4$ & $0.25002$ \\
+Aeon-map recovery & Tod fixed point & $\leq6\times10^{-16}$ \\
+$\Lambda$ renormalization & $1-\rho_{\Lambda}/\rhoc=0.99$ & $0.99000000$ \\
+$\rhoc$-scaling of $\aB,\tB,\delta\tau$ & $-\tfrac14,-\tfrac12,-\tfrac14$ & $-0.2500,-0.5000,-0.2500$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/seam_crossing.png}
+\caption{The CCC--LQC seam crossing, from \code{seam_crossing.py}. The loop-quantum
+bounce replaces the classical isotropic singularity at $\Sigma$; the incoming
+conformal image of the previous aeon and the outgoing aeon are asymptotically linear
+radiation solutions whose extrapolated zeros are separated by $2\delta\tau$, with the
+bounce at the midpoint. The other panels show the past-side $\tfrac16$ deviation law
+(exponent $1.0000$ for pure radiation and $1.0011$ through the aeon map), the
+future-side $(\rho/\rhoc)^{1/4}$ decay, and the $\rhoc$-scaling of the seam
+measures.}
+\label{fig:seam}
+\end{figure}
+
+Two hypotheses of the proposition are physical postulates: that effective loop
+quantum cosmology applies to a radiation fluid (A5), since the
+Ashtekar--Pawlowski--Singh derivation is for a massless scalar; and that shear
+vanishes at the seam (A6), since a shear component scaling as $a^{-6}$ would dominate
+there and change every quantitative seam formula at order unity. As a proxy, the
+script \code{anisotropy_bounce.py} adds a stiff $a^{-6}$ term to the isotropic
+loop-quantum equation; this is not Bianchi-I loop quantum cosmology
+\cite{AshtekarWilsonEwing2009}. In the flat seam the bounce stays at
+$\rho_{\mathrm{tot}}=\rhoc$ for every amplitude of the stiff term, while the
+radiation share at the bounce falls, to $0.36\,\rhoc$ at the largest amplitude
+tested. Two further caveats are structural. $\Sigma$ is never attained, since the
+minimum of $\Ocheck$ is $c_{1}\aB>0$, so Penrose's $\Sigma$-local machinery becomes a
+statement about asymptotic data, partly compensated by Eq.~\eqref{eq:reciprocal}.
+And inside the overlap both descriptions exist and differ at $O(\rho/\rhoc)$, so any
+handoff surface there yields the same composite spacetime up to $O(\epsilon)$, but
+there is no canonical handoff surface. The most exposed postulate, that the quantum
+regime $\rho\sim\rhoc$ is read in the check aeon's frame while the same region is
+low-curvature de~Sitter in the hat frame, is A1, discussed in Sec.~\ref{sec:scope}.
+
+% ============================================================
+\section{Perturbation transfer and the derivation of $\alpha$}
+\label{sec:perturbations}
+
+I now carry linear perturbations across the crossover. The background matching is
+worked in Friedmann variables by Tod \cite{Tod2015}, Newman \cite{Newman2014} and
+Markwell and Stevens \cite{MarkwellStevens2023}, and the periodic time cosmology of
+Gould and Afshordi \cite{GouldAfshordi2019} imposes a power-spectrum consistency
+condition with a freeze-through assumed rather than derived. I am not aware of a
+published derivation of scalar and tensor transfer functions for planar modes across
+a Penrose crossover; Meissner and Penrose treat a different perturbation sector,
+discussed below. The tensor and scalar transfer functions are unity at the classical
+level, and the loop-quantum seam adds only a Planck-suppressed correction. The mode
+machinery is standard \cite{Baumann2009}.
+
+\subsection{The classical crossover}
+
+Write the tensor perturbation as
+$ds^{2}=a^{2}[d\eta^{2}-(\delta_{ij}+h_{ij})dx^{i}dx^{j}]$, so $h_{ij}$ is the
+perturbation of the conformal 3-metric, of conformal weight zero, and is the same
+function in the hat, check and bridging frames. On the hat (de~Sitter) side,
+$a''/a=2/\tilde\eta^{2}$ and the strain has a frozen branch
+$h_{f}=\cos(k\tilde\eta)+k\tilde\eta\sin(k\tilde\eta)\to1$ and a decaying branch
+$h_{d}=\sin(k\tilde\eta)-k\tilde\eta\cos(k\tilde\eta)\sim(k\tilde\eta)^{3}/3\to0$ as
+$\tilde\eta\to0^{-}$, with Frobenius indices $\{0,3\}$ and no logarithm, so the strain
+and its derivative extend continuously from the hat side. Every comoving mode is
+super-horizon at $\Sigma$, and the Bunch--Davies mode (A14) arrives with data
+$(h,h')=(h_{\infty},0)$; any admixture of the decaying branch contributes $(0,0)$. On
+the check (radiation) side $a''/a=0$, the branches are the regular $j_{0}(k\eta)$,
+of index $0$, and the singular $y_{0}(k\eta)$, of index $-1$, and finiteness selects
+the regular branch. Matching $h$ and $h'$ in the shared bridging conformal time,
+rather than $h$ and the canonical momentum $a^{2}h'$, is a postulate (A13), motivated
+by the conformal invariance of $h$ across the smooth bridging metric, by Tod's
+free-data map, and by the loop-quantum regularization whose classical limit
+reproduces it. It gives
+\begin{equation}
+h_{\mathrm{check}}(\eta)=h_{\infty}\,j_{0}(k\eta),
+\qquad
+T_{h}(k)=1\ \text{for every }k .
+\label{eq:Th}
+\end{equation}
+The mode functions, the hat-side data at $\Sigma$ and the Frobenius exponents are
+machine-checked; the matching argument itself is not (Sec.~\ref{sec:lean}). The
+matching is a projection, not an invertible map: the decaying branch arrives at
+$\Sigma$ with $(h,h')=(0,0)$ although its canonical momentum $\hat a^{2}h'$ stays
+finite, so the classical crossover does not transmit the information that branch
+carries. This matters in Sec.~\ref{sec:survives}.
+
+The scalar sector follows from Tod's free-data map. Perturbing the future-infinity
+3-metric as $\hat a_{ij}=\bar a^{2}e^{2\zeta(x)}\delta_{ij}$, his Eq.~(28),
+$\check a_{ij}=2H\phi_{1}^{2}\hat a_{ij}$, is multiplication by a constant, and by
+Anguige and Tod \cite{AnguigeTod1999} the 3-metric is the only free datum of a
+radiation isotropic bang, so the new aeon's scalar initial data is
+$\check a_{ij}=\mathrm{const}\times\bar a^{2}(1+2\zeta)\delta_{ij}$, giving
+$\zeta_{\mathrm{check}}=\zeta_{\mathrm{hat}}$ and $T_{\zeta}(k)=1$ with no comoving
+rescaling. This derives the freeze-through that Gould and Afshordi assumed. The first
+correction from Tod's Eqs.~(29)--(30),
+$\check b_{ij}=4\partial_{i}\partial_{j}\zeta-2\delta_{ij}\nabla^{2}\zeta$, is
+deterministic radiation-era evolution rather than a transfer term, and its
+trace-free part is a small initial anisotropic stress of order $k^{2}\zeta$. The
+decaying-mode tensor data $c_{ij}$ in Tod's expansion cannot enter a perfect-fluid
+bang \cite{AnguigeTod1999}.
+
+Meissner and Penrose \cite{MeissnerPenrose2025} analyse gravitational waves at the
+crossover through their Eq.~(87), $F''+(k^{2}-8/\tilde\eta^{2})F=0$, with Frobenius
+exponents $(1\pm\sqrt{33})/2$ and exponent difference $\sqrt{33}$, whereas the planar
+transverse-traceless problem has exponent difference 3 in every power-law-rescaled
+variable. The difference is invariant under $F=\tilde\eta^{p}\times(\text{solution})$,
+so no rescaling relates the two equations. Their spherical-wave variable with an
+imposed radial profile describes a different perturbation sector, and their
+conclusion that gravitational waves become metric-dominant at the crossover follows
+from the singular branch of their equation; in the planar sector both strain
+branches are regular at future infinity. A first-principles reconciliation is left
+open.
+
+\subsection{The loop-quantum seam}
+
+On the exact bounce background Eq.~\eqref{eq:bounce} the tensor potential is
+\begin{equation}
+\frac{a''}{a}=\frac{2\kappa}{3}\,\frac{a^{2}\rho^{2}}{\rhoc}
+=\frac{\aB^{2}}{2\tB^{2}}\left[1+(t/\tB)^{2}\right]^{-3/2},
+\end{equation}
+a smooth bump of Planck width that vanishes as $\rhoc\to\infty$. Since a constant
+strain solves $(a^{2}h')'=-k^{2}a^{2}h$ at $k=0$, the frozen mode passes exactly at
+$k=0$, and at order $k^{2}$ the regular incoming branch emerges as
+\begin{equation}
+T_{\mathrm{seam}}(k)=1-c_{2}\,(k\,\delta\tau)^{2}+O(k^{4}),
+\qquad c_{2}=3.19 ,
+\end{equation}
+with a decaying admixture $B=-4.07\,(k\delta\tau)^{3}$, finite unlike the classical
+bang. The script \code{seam_perturbation_numbers.py} integrates the order-$k^{2}$ mode
+equation through the exact bounce and finds $c_{2}=3.1928$ and the decaying
+coefficient $-6.9921$ in units $\aB=\tB=1$, matching the values of
+Appendix~\ref{app:seam}. The value of $c_{2}$ refers to asymptotic matching of the
+radiation branches and depends on the handoff prescription if the matching is done
+within a few $\delta\tau$ of the seam, while the leading $T_{h}=1$ is fixed by the
+regular-singular structure at $\Sigma$ and does not depend on the prescription. On
+the Planck 2018 background the same script gives $\aB=2.5\times10^{-32}$ and a
+comoving $\delta\tau=6.9\times10^{-27}$~Mpc, so the correction is
+$3.75\times10^{-55}$ at the CMB pivot $k=0.05~\mathrm{Mpc}^{-1}$ and
+$1.5\times10^{-50}$ at $k=10~\mathrm{Mpc}^{-1}$; it reaches one percent only at
+$k=8.2\times10^{24}~\mathrm{Mpc}^{-1}$, a factor 36 below the comoving Planck
+wavenumber $2\pi\aB/\ell_{\mathrm{Pl}}$ at the bounce. No observable mode is
+affected. The scalar order-$(k\delta\tau)^{2}$ seam coefficient is blocked, since the
+fluid Mukhanov--Sasaki variable is singular at the bounce where $H=0$ and the
+dressed-metric scalar equation is derived for scalar-field matter. What is derivable
+is the $k\to0$ limit, where each long-wavelength patch is an exact loop-quantum
+radiation cosmology with a conserved amplitude through the bounce, so
+$T_{\zeta,\mathrm{seam}}(k\to0)=1$.
+
+\subsection{The derivation of $\alpha$}
+
+Gould and Afshordi \cite{GouldAfshordi2019} match the bang 3-metric to the
+future-infinity 3-metric up to a comoving rescaling $\alpha$ per lap,
+$g_{ij}(\alpha x)|_{\mathrm{bang}}\propto g_{ij}(x)|_{\infty}$, and estimate
+$\alpha\approx0.007$ from the spectral slope at the pivot. Periodicity alone does not
+fix $\alpha$: their periodic-time model is itself a circle with $\alpha$ free. The
+conformal crossover does. Tod's crossover (A4), $\check g_{ab}=\Ohat^{-4}\hat g_{ab}$,
+and the free-data map act pointwise in comoving coordinates, so the crossover itself
+rescales no comoving scale, and the aeon map Eq.~\eqref{eq:aeonmap} gives
+$m_{\mathrm{check}}=\Lambda_{\mathrm{hat}}c_{1}^{-4}$. Recurrence of the physical
+$\Lambda$ fixes $c_{1}=(\Lambda/m)^{1/4}$, so $m_{\mathrm{check}}=m_{\mathrm{hat}}$ in
+the bridging coordinates, and an identification twisted by a dilation
+$(\mathbf{x},\eta,a)\to(\lambda\mathbf{x},\lambda\eta,a/\lambda)$, which leaves
+$\Lambda$ invariant and rescales $m\to m/\lambda^{4}$, maps the check aeon
+isometrically onto the hat aeon only if $\lambda^{4}=1$. Hence
+\begin{equation}
+\alpha=1 .
+\label{eq:alpha}
+\end{equation}
+The final algebraic step is machine-checked (\lean{Seam.alpha_eq_one}). An open chain
+of aeons behaves differently: through its free constant $c_{1}$, Tod's map admits a
+tower in which $m\to m/\lambda^{4}$ and $\Lambda\to\Lambda\lambda^{4}$ from lap to lap,
+preserving only the invariant $m\Lambda$ (\lean{Seam.aeonMap_drift}), and $\alpha$ is
+then not fixed; but such a chain has a drifting physical $\Lambda$, so its aeons are
+not identical. The endless chain of Sec.~\ref{sec:recurrence} is not of this kind: A3
+excludes the drift. That the physical $\Lambda$, the seam mass and the constants that enter the
+transfer function are common to all aeons is assumption A3, needed for the endless
+chain of Sec.~\ref{sec:recurrence}.
+
+\subsection{Scheme dependence}
+
+The perturbation results rest on the dressed-metric mode equation on the effective
+loop-quantum background in the sharply peaked limit \cite{Bolliet2015}. The
+deformed-algebra scheme replaces $k^{2}$ by $\varsigma k^{2}$ with $\varsigma=1-2\rho/\rhoc$,
+which changes sign at $\rho=\rhoc/2$, so $c_{2}$ is scheme-dependent at order unity.
+The $(k\delta\tau)^{2}$ scaling, the conclusion that no observable mode is affected,
+and the classical-crossover result $T_{h}=T_{\zeta}=1$ are robust, being set by the
+dimensional analysis of a Planck-width seam and by the regular-singular structure at
+$\Sigma$. This is assumption A8.
+
+% ============================================================
+\section{Confrontation with data}
+\label{sec:data}
+
+Gould and Afshordi \cite{GouldAfshordi2019} impose that the bang 3-metric equal the
+future-infinity 3-metric up to a comoving rescaling $\alpha$ and up to the linear
+transfer that the intervening evolution applies, giving in Fourier space the
+consistency condition $P(\alpha^{-1}k)=P(k)|T(k)|^{2}$, with general solution
+$P(k)=F(\ln k)\prod_{n\geq1}|T(\alpha^{n}k)|^{2}$, $F$ periodic in $\ln k$. They
+estimate $\alpha\approx0.007$, scan $10^{-4}<\alpha<0.1$, and find $\alpha=0.0113$ at
+best fit (mean $0.0104\pm0.0028$) when the dark-energy equation of state is free;
+$\alpha=1$ lies far outside the range they consider. Sec.~\ref{sec:perturbations}
+derives both the freeze-through and $\alpha=1$. With $\alpha=1$ and
+$T_{\mathrm{crossover}}=1$ their condition degenerates to
+\begin{equation}
+P(k)\left[1-|T(k)|^{2}\right]=0
+\quad\Longrightarrow\quad
+|T(k)|=1\ \text{on the support of }P(k),
+\label{eq:condition}
+\end{equation}
+mode by mode, which, as Gould and Afshordi already noted, would require the
+evolution of the spectrum to be periodic or to reverse itself. Here $T(k)$ is the transfer, from the bang
+to $\Sigma$, of the scalar datum that crosses, the conformal factor $\zeta$ of Tod's
+free data; Gould and Afshordi approximate it by the present-day $\Lambda$CDM transfer.
+The derived crossover transfer multiplies it in the loop and cannot rescue the
+condition. The exclusion below needs only $|T(k)|\neq1$, which holds whichever
+curvature variable crosses: for the comoving curvature $\mathcal{R}$ the intra-aeon
+transfer is the matter transfer function, below unity above the equality scale, while
+the curvature on uniform-density slices, which at late times is
+$\zeta_{\rho}=\mathcal{R}+\Delta_{m}/3$ with $\Delta_{m}$ the comoving matter density
+contrast, inherits the growth of $\Delta_{m}$, and its transfer exceeds unity on
+sub-horizon scales. The
+logical steps of this section, from the reduction to Eq.~\eqref{eq:condition} to the
+tensor corollary below, are machine-checked with the measured facts entering as
+explicit hypotheses (Sec.~\ref{sec:lean}).
+
+The observed universe violates Eq.~\eqref{eq:condition}. Planck measures the
+primordial spectrum, the object required to recur, as nonzero with amplitude
+$A_{s}\approx2\times10^{-9}$ from $k\sim10^{-4}$ to about $0.2~\mathrm{Mpc}^{-1}$
+\cite{Planck2018}. Over that range the intra-aeon transfer $|T(k)|$ departs from unity
+at order one above the equality scale near $0.01~\mathrm{Mpc}^{-1}$ for either
+curvature variable, through the radiation-era decay of the potentials, acoustic
+processing and Silk damping for the comoving curvature and through the growth of the
+density contrast for the uniform-density curvature, so $P(k)[1-|T(k)|^{2}]=0$ fails across
+more than a decade of $k$ at full measurement significance. This is not a
+finite-$\sigma$ tension of the kind Gould and Afshordi report for a fitted $\alpha$
+($5.1\sigma$ for their minimal model, $1.8\sigma$ with a $w$CDM extension, which
+favours $w=-1.0245\pm0.0047$, best fit $-1.0248$); it is a structural exclusion. The
+crossover cannot compensate: that would require $|T_{\mathrm{cross}}(k)|^{2}=|T(k)|^{-2}$,
+a factor that departs from unity at order one at the equality scale and by orders of
+magnitude toward smaller scales (an amplification for the comoving curvature, a
+suppression for the uniform-density curvature), whereas the derived crossover transfer departs from
+unity by $4\times10^{-55}$ at the pivot. Dark-energy extensions do not change this:
+they modify $T(k)$ but do not remove its order-one departure from unity at the
+acoustic scales, which for the comoving curvature is set by baryon--photon physics
+and Silk damping rather than by the late-time history.
+
+There is a tensor corollary. With an intra-aeon tensor transfer $|T_{h}(k)|<1$ for
+every re-entering mode, the same condition forces $P_{h}(k)=0$ at all observable
+scales: the deterministic circle predicts no primordial gravitational waves, $r=0$,
+consistent with the current bound $r<0.036$ \cite{BICEPKeck2021}; a primordial B-mode
+detection would exclude it independently. Iterating the map without closure gives
+$P_{n}(k)=P_{0}(k)|T(k)|^{2n}$ after $n$ laps, which fades where $|T(k)|<1$ and grows where
+$|T(k)|>1$; an inherited spectrum is not stationary, and a steady state needs power
+to be regenerated or removed.
+
+Exact circular time with deterministic inheritance is therefore ruled out, within
+the reciprocal crossover (A4) and linear transfer, with the matching A13 entering the
+tensor corollary. What survives
+is the subject of the next section.
+
+% ============================================================
+\section{Recurrence without repetition}
+\label{sec:recurrence}
+\label{sec:survives}
+
+The exclusion of Sec.~\ref{sec:data} is an exclusion of exact repetition: every
+realization of the perturbations returning unchanged after one circuit. The idea
+that motivates circular time asks for less, a time with no first and no last
+moment. There are two global readings of it. One is the circle itself. The other is
+its universal cover, an endless chain of aeons labelled by $n\in\mathbb{Z}$, each
+joined to the next by the crossover: the helix whose turns are the aeons, or in the
+staircase image an endless spiral staircase whose flights all look alike and which
+has neither a bottom nor a top step. On the chain time is a line, not a circle, and
+every aeon has a predecessor, so the regress of the introduction is not removed but
+made uniform: what recurs is the law of the perturbations, not their history. With
+the physical $\Lambda$, the seam mass and every constant that enters the transfer
+function common to all aeons (A3), every aeon has the same background and the same
+$T(k)$, and the argument of Sec.~\ref{sec:perturbations} gives $\alpha=1$ for the
+chain as for the circle. This section shows that such a chain is forced to repeat
+its perturbations statistically and is forbidden to repeat them exactly, and that
+this version survives the confrontation with data at a stated price.
+
+\subsection{The aeon channel}
+
+Per comoving mode, the scalar datum that crosses, Tod's $\zeta$ of
+Sec.~\ref{sec:data}, is taken to be the comoving curvature $\mathcal{R}$
+(assumption A15). For pressureless matter and $\Lambda$, $\mathcal{R}$ is conserved
+on all linear scales: in the synchronous gauge comoving with the matter, the metric
+perturbation $\eta_{\mathrm{s}}$ of Ref.~\cite{MaBertschinger1995}, which there
+equals $\mathcal{R}$ up to sign, obeys $k^{2}\eta_{\mathrm{s}}'=4\pi
+Ga^{2}(\rho+p)\theta$ with $\theta=0$, so $\mathcal{R}$ at $\Sigma$ is $T_{m}(k)$ times its value
+at the bang, with $T_{m}$ the matter transfer function. The choice is decisive: the
+uniform-density curvature has a transfer above unity on sub-horizon scales
+(Sec.~\ref{sec:data}), and part (c) of the theorem below would then leave an endless
+chain with no perturbations on the scales where that transfer exceeds unity, which
+include the acoustic scales. One lap of the chain is
+\begin{equation}
+\mathcal{R}_{n+1}(k)=T(k)\,\mathcal{R}_{n}(k)+\xi_{n}(k),
+\qquad
+T=T_{\mathrm{seam}}\,T_{m},
+\label{eq:lap}
+\end{equation}
+where $T_{\mathrm{seam}}$ is here the scalar seam transfer, unity as $k\to0$ and not
+derived beyond that limit (Sec.~\ref{sec:perturbations}), $\xi_{n}$ is the
+fluctuation the crossover adds, of power $N(k)$, uncorrelated
+with the perturbations of earlier aeons (assumption A16). The powers obey
+$P_{n+1}=|T|^{2}P_{n}+N$. On the Planck 2018 background the Eisenstein--Hu fit
+\cite{EisensteinHu1998} gives $T_{m}=0.985$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$,
+$0.68$ at $10^{-2}$, $0.19$ at the pivot $0.05$ and $0.031$ at
+$0.2~\mathrm{Mpc}^{-1}$; it is below unity at every $k>0$, and the acoustic
+oscillations modulate its decline without reversing it
+(\code{statistical_loop.py}). On large scales what matters below is the small
+departure $1-|T|^{2}$, which the fit was not calibrated to reproduce; the large-scale
+values quoted in this section (the fresh fraction at $10^{-3}~\mathrm{Mpc}^{-1}$, the
+memory times, the $k^{2}$ coefficient and the quadrupole-scale figures) are those of
+the fit and should be confirmed with a Boltzmann code, while the values at and above
+the pivot are insensitive to this. The lap is linear only on scales that remain
+linear up to $\Sigma$: the dimensionless linear matter power $\Delta_{m}^{2}(k)$
+there reaches $0.1$ at $k=0.027~\mathrm{Mpc}^{-1}$ and unity at
+$0.09~\mathrm{Mpc}^{-1}$. From $0.1~\mathrm{Mpc}^{-1}$ on the linear $|T|^{2}$ is
+below $10^{-2}$, so the stationary spectrum there is set by $N$ provided the
+nonlinear inheritance is comparably small; that is not computed here, since
+nonlinear structure and its remnants at $\Sigma$ need not pass the crossover with the
+linear transfer. The correlation statements below apply only to the linear scales.
+
+In the quantum description the covariance matrix $V$ of the mode's phase-space
+variables obeys $V\mapsto KVK^{\mathsf T}+Y$, with $K$ the one-lap map of those
+variables and $Y$ the covariance of the added noise. Given the matching A13 the classical crossover is a
+projection, derived for the tensor data in Sec.~\ref{sec:perturbations} and, for the
+scalar datum, a consequence of the 3-metric being the only free datum of a
+perfect-fluid isotropic bang \cite{AnguigeTod1999}; so the loop map has rank one,
+$K=uw^{\mathsf T}$ for real vectors $u$ and $w$, and $\lambda=w^{\mathsf T}u$ plays the role of $T$. The noise is
+then not optional. Complete positivity of a bosonic linear channel requires
+$Y+\tfrac{i}{2}(J-KJK^{\mathsf T})\geq0$, with $J$ the symplectic form
+\cite{HolevoWerner2001}, which
+for one mode, with vacuum covariance $\tfrac12\mathbb{1}$, is $Y\geq0$ together with
+$\sqrt{\det Y}\geq\tfrac12|1-\det K|$. For a projection $\det K=0$, so
+$\det Y\geq\tfrac14$, and a positive semidefinite $Y$ with positive determinant is
+positive definite: the added noise is strictly positive in every quadrature, and in
+particular $N(k)>0$ for every mode (\lean{Recurrence.hw_projection},
+\lean{Recurrence.noise_every_quadrature}). No linear crossover realizing the
+projection can be noiseless, whatever $T$ is, so exact deterministic recurrence is
+inconsistent with quantum mechanics before it is inconsistent with the data. Two
+limits on this statement. First, it rests on the projection: for the tensor data that
+is the matching A13, and for the scalar datum the perfect-fluid result of Anguige and
+Tod; a crossover that also transmitted the decaying-branch data, for instance one
+matched through the canonical momentum, could be symplectic and need no noise, and
+then only the data exclusion of Sec.~\ref{sec:data} would remain, with its transfer
+re-derived for that matching. Second, the bound fixes no magnitude, not even a floor
+in the $\mathcal{R}$ quadrature, since $\det Y\geq\tfrac14$ can be met with the noise
+squeezed out of that quadrature. By dimensional analysis rather than calculation,
+unsqueezed vacuum-level noise at the seam would be of the order of the tensor seam's
+departure from unit transfer, $4\times10^{-55}$ at the pivot (Sec.~\ref{sec:perturbations}),
+some 46 orders below the observed $A_{s}\approx2\times10^{-9}$. The fluctuations that
+sustain the observed spectrum would have to be a strongly excited regeneration.
+
+\subsection{The theorem}
+
+\begin{theorem}[Endless chains repeat statistically, not exactly]
+\label{thm:recurrence}
+Let the power $P_{n}(k)\geq0$ of a mode in aeon $n\in\mathbb{Z}$ obey
+$P_{n+1}=t\,P_{n}+N$ with $t=|T(k)|^{2}$ and $N\geq0$ the same in every aeon, and let
+it be bounded in $n$, as it must be if every aeon is a perturbed Friedmann aeon.
+\begin{itemize}
+\item[(a)] If $t<1$, then $P_{n}=P_{*}=N/(1-t)$ for every $n$: every aeon has the same
+spectrum, fixed by $T$ and $N$ alone, whatever any earlier aeon held. For a chain
+started at any aeon $m$ with any $P_{m}$, the deviation from $P_{*}$ decays as
+$t^{\,n-m}$.
+\item[(b)] If $t=1$, then $N=0$ and $P_{n}$ is constant: exact deterministic
+recurrence, which a projection crossover forbids.
+\item[(c)] If $t>1$, then $N=0$ and $P_{n}=0$.
+\item[(d)] If the states rather than the realizations repeat after $L\geq1$ aeons,
+$P_{n+L}=P_{n}$, then $P_{n}=P_{*}$ for $t<1$, $N=0=P_{n}$ for $t>1$, and $N=0$ for
+$t=1$. For the
+covariance with $|\lambda|<1$, every bounded endless sequence $V_{n}$ equals the
+unique fixed point $V_{*}=Y+KYK^{\mathsf T}/(1-\lambda^{2})$.
+\item[(e)] If $Y$ is positive definite, the channel leaves exactly one state invariant
+when $|\lambda|<1$, the Gaussian state of covariance $V_{*}$, and none when
+$|\lambda|\geq1$.
+\end{itemize}
+In particular an endless chain with deterministic inheritance, $N=0$, carries no
+perturbations in any mode with $|T(k)|\neq1$.
+\end{theorem}
+
+\emph{Proof.} Write $P_{n}-P_{*}=t^{\,n-m}(P_{m}-P_{*})$ for $m\leq n$. For $t<1$
+boundedness and $m\to-\infty$ force $P_{n}=P_{*}$. For $t>1$ the same identity run
+forward forces $P_{m}=P_{*}=N/(1-t)\leq0$, hence $N=0=P_{m}$. For $t=1$,
+$P_{n+j}=P_{n}+jN$ is bounded only if $N=0$, and on a cycle of $L$ aeons
+$(t^{L}-1)(P_{n}-P_{*})=0$. For the covariance, $K^{2}=\lambda K$, and since every
+$D_{n}=V_{n}-V_{*}$ is itself of the form $KD_{n-1}K^{\mathsf T}$, $D_{n+1}=\lambda^{2}D_{n}$,
+and the scalar argument applies entry by entry. For (e), an invariant state's
+characteristic function obeys $\chi(z)=\chi(K^{\mathsf T}z)\,e^{-z^{\mathsf T}Yz/2}$;
+iterating, $(K^{\mathsf T})^{m}z=\lambda^{m-1}(u^{\mathsf T}z)\,w$, which tends to zero
+for $|\lambda|<1$, leaving the Gaussian of covariance $V_{*}$, while for
+$|\lambda|\geq1$ the exponents sum to infinity wherever $u^{\mathsf T}z\neq0$, since
+$w^{\mathsf T}Yw>0$, so $\chi$ vanishes on a dense set, contradicting $\chi(0)=1$ and
+continuity. $\square$
+
+Every step of the proof is machine-checked (Table~\ref{tab:leanrec}), with the action
+of the channel on characteristic functions entering as a hypothesis; that the
+invariant Gaussian is a physical state, which follows from the complete-positivity
+condition since $KJK^{\mathsf T}=0$ for rank-one $K$, is not formalized. The theorem
+is elementary, and its content is physical. It extends the exclusion of Sec.~\ref{sec:data} from the
+circle to every endless chain of identical aeons: with deterministic inheritance an
+aeon without a first predecessor can have no structure. It shows what replaces exact
+repetition: a unique stationary spectrum, reached from any history, in which the
+statistics recur exactly while the realizations do not. Part (e) also shows that
+Deutsch's existence theorem for fixed points \cite{Deutsch1991}, which is
+finite-dimensional, does not carry over to a field mode: for $|\lambda|\geq1$ there is no
+self-consistent state at all. The memory of earlier aeons decays in about
+$1/(1-|T|^{2})$ aeons, 33 at $k=10^{-3}~\mathrm{Mpc}^{-1}$ and about 1200 at the
+quadrupole scale ($\ell=2$, $k=1.4\times10^{-4}~\mathrm{Mpc}^{-1}$), so a chain that
+began many such memory times ago is observationally indistinguishable from an
+endless one.
+
+\begin{corollary}[What repeats and what does not]
+\label{cor:repeat}
+In the stationary chain, on scales that remain linear up to $\Sigma$ and for a
+crossover that maps comoving points to themselves,
+$\langle\mathcal{R}_{n+m}\mathcal{R}_{n}^{*}\rangle=T^{m}P_{*}$: consecutive aeons
+are correlated with coefficient $T(k)$, which is real, a fraction $1-|T(k)|^{2}=N/P_{*}$ of each
+aeon's power is new, and the primordial field of an aeon is correlated with the
+late-time linear field $T\mathcal{R}_{n}$ of its predecessor with coefficient $|T(k)|$.
+\end{corollary}
+
+The fresh fraction is $3\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ ($\ell\approx14$),
+$54\%$ at $10^{-2}$ ($\ell\approx140$), $96\%$ at the pivot and above $99.9\%$ at
+$0.2~\mathrm{Mpc}^{-1}$. Each aeon therefore inherits its largest-scale pattern
+almost unchanged and redraws nearly all of its finer structure.
+Figure~\ref{fig:recurrence} shows three consecutive aeons of an illustrative field
+evolved by Eq.~\eqref{eq:lap}: the large features persist, the details do not. The
+lap correlation is not itself observable, since only one aeon is seen, and the
+correlation with the predecessor's late-time linear field carries no independent
+information where it is near unity; relics produced by the previous aeon's nonlinear
+structure, such as the Hawking points of Ref.~\cite{An2020}, belong to $\xi_{n}$, and
+the model does not fix their correlation with our field.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/statistical_loop.png}
+\caption{Recurrence without repetition. (a) The intra-aeon transfer $T_{m}(k)$ of the
+comoving curvature (Eisenstein--Hu fit with and without the acoustic features) and
+the fresh fraction $1-|T|^{2}=N/P_{*}$ of each aeon's power (labelled
+$N/P_{\mathrm{obs}}$, the same under Eq.~\eqref{eq:Nreq}), both in linear theory,
+which holds up to $\Sigma$ only for $k\lesssim0.03$ to $0.09~\mathrm{Mpc}^{-1}$;
+$k_{H,\min}$ marks the wavenumber of the largest comoving Hubble radius and
+$k_{\mathrm{eq}}$ the equality scale.
+(b)--(d) Three consecutive aeons of an illustrative two-dimensional Gaussian field
+in a 3000~Mpc box, carried from aeon to aeon by Eq.~\eqref{eq:lap} with the same
+$T(k)$; the field is scale invariant and the fresh power is $1-T^{2}$ of the
+total. The large-scale pattern recurs and the small-scale detail is new in every
+aeon. An illustration, not a test (\code{statistical_loop.py}).}
+\label{fig:recurrence}
+\end{figure}
+
+\subsection{What the data require of the fluctuations}
+
+The stationary spectrum equals the observed one if and only if
+\begin{equation}
+N(k)=\bigl[1-|T(k)|^{2}\bigr]\,P_{\mathrm{obs}}(k)
+\label{eq:Nreq}
+\end{equation}
+(\lean{Recurrence.required_noise}), so the regeneration has to supply more than
+$96\%$ of the observed power at the pivot and above, and to fall away on large
+scales exactly as the aeon's transfer approaches unity. There $1-|T|^{2}$ tends to
+$4.48\,(k/k_{\mathrm{eq}})^{2}$, with $k_{\mathrm{eq}}=0.0104~\mathrm{Mpc}^{-1}$ the
+equality wavenumber, only for $k\lesssim10^{-4}~\mathrm{Mpc}^{-1}$; across
+$10^{-4}$ to $10^{-2}~\mathrm{Mpc}^{-1}$ its local exponent falls from 1.97 to
+0.74. With a smooth, scale-invariant $N$ the stationary spectrum would instead be enhanced
+by $1/(1-|T|^{2})$,
+by a factor 33 at $k=10^{-3}~\mathrm{Mpc}^{-1}$ and about 1200 at the quadrupole
+scale against $1.04$ at the pivot, which the low multipoles exclude. The crossover
+must be almost silent exactly where the aeon transmits almost everything.
+
+Eq.~\eqref{eq:Nreq} is not an explanation. If the crossover acted as a passive
+attenuator, adding noise in proportion to the power the aeon loses, $N=(1-|T|^{2})E$
+for an environment spectrum $E$, the stationary spectrum would be $E$ whatever $T$
+is (\lean{Recurrence.attenuator_fixed_point}); but nothing here derives that
+structure, the loss occurs in the radiation era while the regeneration acts at or
+before the crossover, and
+$E$ would simply be the primordial spectrum under another name. What the version
+does not explain is therefore what inflation is introduced to explain: the amplitude
+$A_{s}$, the tilt $n_{s}=0.965$ \cite{Planck2018X}, adiabaticity and near-Gaussianity
+of the regenerated fluctuations. Two structural facts constrain a mechanism. The
+regular-branch selection at the bang puts any regenerated curvature into the growing
+mode, so the acoustic phases come out coherent, as observed. And causality permits
+the large-angle correlations without supplying them: an aeon lasts
+$\eta_{\infty}=19.3$~Gpc of conformal time against $\eta_{0}=14.1$~Gpc to date and
+$\eta_{*}=0.28$~Gpc at last scattering, so any two points of our last-scattering
+sphere share a causal past in the previous aeon, made of its epochs at and before
+conformal time $\eta_{\infty}+\eta_{*}-\chi_{*}=5.7$~Gpc (redshift 6.1 and higher in
+that aeon), where $\chi_{*}=\eta_{0}-\eta_{*}$ is the comoving radius of that sphere. A
+regeneration confined to the Planck-thin seam would have a white spectrum on
+observable scales and a strongly blue $P_{*}$; $N$ must come from processes extended
+over the previous aeon, where Penrose's proposals \cite{MeissnerPenrose2025} would
+enter as sources of $\xi_{n}$, subject to the caveat of A16 that structure seeded by
+the previous aeon's own perturbations need not be uncorrelated with them.
+
+On the very largest scales, $k<k_{H,\min}=1.97\times10^{-4}~\mathrm{Mpc}^{-1}$
+($\ell\lesssim3$), modes never enter the Hubble radius, $1-|T|^{2}$ is tiny and
+$P_{*}$ is a ratio of two small quantities: the denominator is known here only from
+the extrapolated fit, and nothing here computes the numerator. The quadrupole-scale
+values quoted in this section ($k=1.4\times10^{-4}~\mathrm{Mpc}^{-1}$, inside this
+regime) indicate the scaling of the fit, not a computed property of the model. The observed
+CMB has its best-known large-angle anomalies there \cite{Planck2018VII}; the model
+makes no prediction for them, which is a gap, not a success.
+
+\subsection{The circle and the endless chain}
+
+On a literal one-aeon circle, aeon $n+1$ is aeon $n$, and what is required depends on
+the standard of single-valuedness. The standard used for the vacuum in
+Sec.~\ref{sec:vacuum}, a two-point function single-valued around the loop on Kay's
+algebra, would require the lap correlation $T(k)$ of Corollary~\ref{cor:repeat} to
+equal unity; it keeps only perturbations on which the one-lap map acts trivially,
+and the exclusion of Sec.~\ref{sec:data} returns. The weaker, state-level standard of
+Deutsch \cite{Deutsch1991}, that only the one-time state return, gives $P_{*}$, the
+chain's stationary state read at one time; but a circular universe has no
+chronology-respecting region to supply fresh noise, so A16 is then an additional
+assumption about degrees of freedom that are themselves on the loop. A single-valued
+classical realization with a source $\xi$, $\mathcal{R}=T\mathcal{R}+\xi$, gives
+$\mathcal{R}=\xi/(1-T)$ and power $N/(1-T)^{2}$ (\lean{Recurrence.single_valued_circle}),
+consistent only if $\xi$ is itself conserved around the loop, so that its amplitude is
+a free datum; for a cycle of $L$ aeons it gives
+$N(1+T^{L})/[(1-T^{2})(1-T^{L})]$ (\lean{Recurrence.periodic_classical_variance}). These differ from $P_{*}$ by
+$(1+T^{L})/(1-T^{L})$, a factor of about $4.9\times10^{3}$ at the quadrupole scale for $L=1$. The
+literal circle therefore survives only under the weaker standard, and what it
+predicts on the largest scales depends on the prescription by orders of magnitude.
+The endless chain has none of these ambiguities. It contains no closed timelike
+curves, raises no chronology-protection question and does not need
+Theorem~\ref{thm:state}, since each aeon carries the ordinary vacuum.
+
+This is the version of the idea that survives: an endless chain of aeons with no
+first and no last, in which the law of the perturbations recurs exactly while no
+history ever repeats. It is consistent with the data considered here. It predicts
+$w=-1$, a tensor-to-scalar ratio $r>0$ of unspecified size (the projection argument
+applies equally to the tensor data), statistics identical in every aeon, and
+phase-coherent (growing-mode) initial perturbations. It does not predict $A_{s}$, $n_{s}$
+or $N(k)$, and it rests on A3, A13, A15 and A16. Under A3 and A16 it coincides with
+a Penrose-style chain whose perturbations are regenerated in every aeon, and the
+distinction between a circle read at the state level and an open chain disappears at
+the level of observables; the other literal-circle prescriptions differ from it on the
+largest scales. The observational record of the specific CCC relics is itself
+unsettled: concentric low-variance circles in the CMB were not confirmed
+\cite{WehusEriksen2011,MossScottZibin2011}, and the claimed Hawking points
+\cite{An2020} have been disputed \cite{JowScott2020}.
+
+% ============================================================
+\section{Global consistency}
+\label{sec:consistency}
+
+\emph{What exact periodicity requires.} The conditions for exact circular time are
+nested, not independent. Closing conformal time into a circle requires a finite
+conformal period, which needs $\Lambda>0$ (Sec.~\ref{sec:geometry}), and on the
+exactly conformally flat model the free massless vacuum on that circle is a
+well-defined, locally Hadamard state with finite stress (Sec.~\ref{sec:vacuum}). On
+the circle the conformal crossover requires the background to be a fixed point of the
+aeon map, which fixes $c_{1}$ and forces $\alpha=1$ (Secs.~\ref{sec:seam} and
+\ref{sec:perturbations}). On the
+circle every classical field is also single-valued, so with deterministic transfer
+the perturbations must satisfy $|T(k)|=1$, which the data exclude
+(Sec.~\ref{sec:data}). The third condition is a consequence of the first two, not a
+separate level that can fail on its own: the data exclude exact circular time with
+deterministic inheritance, and what remains is recurrence without repetition
+(Sec.~\ref{sec:recurrence}).
+
+\emph{Novikov self-consistency.} On a spacetime with closed timelike curves an
+admissible classical field must be single-valued around every loop, and the histories
+that occur are those that are globally self-consistent \cite{Friedman1990}. For the
+linear quantum vacuum the requirement is met by construction: the image-sum two-point
+function is single-valued under $\eta\to\eta+P$, and by Theorem~\ref{thm:state} it is
+a well-defined state. It is one self-consistent solution, not necessarily the only
+one (A10). For an inherited perturbation spectrum with deterministic transfer,
+single-valuedness is the condition $|T(k)|=1$ that the data violate. With a noisy
+crossover, single-valuedness of the one-time state gives the fixed point of
+Sec.~\ref{sec:recurrence}, while single-valuedness of the two-point function, the
+standard the vacuum meets, cannot be met unless $|T(k)|=1$; on the endless chain the
+question does not arise.
+Whether nonlinear excited matter admits self-consistent states on the circle is
+open.
+
+\emph{Entropy.} At the crossover the metrics are related by
+$\check g=\Ohat^{-4}\hat g$; write $\varpi=\Ohat^{2}$, so $\check g=\varpi^{-2}\hat g$.
+A comoving 3-volume element then scales as $\varpi^{-3}$ and a coarse-grained entropy
+density as $\varpi^{+3}$, so the coarse-grained entropy in a fixed comoving cell is
+invariant under the rescaling, while the de~Sitter dilution before the surface drives
+the coarse-grained entropy per horizon toward the Gibbons--Hawking value. On a
+circle, however, the comoving coarse-grained entropy must return to its value after
+one circuit, and on the endless chain of identical aeons (A3) it must take the same
+value in every aeon, since an entropy that grew from aeon to aeon would be unbounded
+below toward the past; in either version whatever entropy an aeon produces must be
+removed before the crossover by a non-invertible process. The derived crossover is non-invertible for
+perturbations (Sec.~\ref{sec:perturbations}), and Penrose's information-loss reading
+of conformal cyclic cosmology supplies such a process for black holes
+\cite{PenroseCoT}; whether these suffice for the full entropy budget is not derived
+here, and is assumption A7.
+
+\emph{Arrow of time.} In the conformal-cyclic aeon no comoving or geodesic observer
+reaches the crossover in finite proper time (Sec.~\ref{sec:geometry}), so no observer
+completes the loop and no reversal is experienced. The thermodynamic arrow is set
+anew each aeon by a low-Weyl bang, which the reciprocal map produces for the
+homogeneous background \cite{Tod2015}; that the perturbative Weyl curvature at the
+crossover is small enough for this reset is assumed (A9), and in the surviving
+version it depends on the regenerated spectrum.
+
+% ============================================================
+\section{Predictions, assumptions and open problems}
+\label{sec:scope}
+
+\emph{Predictions.} The construction's distinctive positive statements are not
+observable: a radiation-like vacuum term at $10^{-124}$ of critical (on the literal
+circle only; the endless chain carries the ordinary vacuum), a nonsingular
+bang that caps the density at $\rhoc$, and a low-Weyl start at each crossover. Its
+sharp statements are requirements and exclusions. The dark energy must be a
+cosmological constant, $w=-1$, since otherwise the reciprocal map does not produce a
+radiation bang; DESI DR2 prefers evolving dark energy at $2.8\sigma$ to $4.2\sigma$
+depending on the data combination ($3.1\sigma$ for BAO with the CMB) \cite{DESI2025},
+which makes this the model's live test. Exact circular time with deterministic inheritance requires $|T(k)|=1$ and
+$r=0$, and is excluded. On the literal circle, no scalar heavier than about
+$2\times10^{7}$~GeV may be
+present at the cosmological period unless masses fade or the flat-space estimate
+fails. The surviving version, recurrence without repetition, predicts statistics
+identical in every aeon (not testable with one aeon), phase-coherent (growing-mode)
+initial perturbations and
+$r>0$ of unspecified size, and requires the regeneration spectrum of
+Eq.~\eqref{eq:Nreq}; it does not predict $A_{s}$ or $n_{s}$.
+
+\emph{Named assumptions.} A10 to A12 concern the vacuum on the literal circle and are
+not needed by the endless chain; the surviving version rests on A3, A13, A15 and A16,
+with A1 to A9 and A14 common to both.
+\begin{itemize}
+\item[A1.] The quantum regime $\rho\sim\rhoc$ is read in the check aeon's frame,
+while the same region is low-curvature de~Sitter in the hat frame. This is contested
+\cite{MeissnerPenrose2025} and is the most exposed assumption.
+\item[A2.] The same $\rhoc$ sets the quantum regime in the check aeon's frame.
+\item[A3.] For the endless chain: the physical $\Lambda$, the seam mass $m$ and every
+constant that enters the transfer function (the baryon and dark-matter densities,
+$\Neff$, the neutrino masses) are common to all aeons.
+\item[A4.] The reciprocal hypothesis $\Ohat\Ocheck=-1$ for the classical crossover
+\cite{PenroseCoT,Tod2015}.
+\item[A5.] Effective loop quantum cosmology applies to a radiation fluid at the seam.
+\item[A6.] Shear vanishes at the seam; only a stiff-term proxy is tested.
+\item[A7.] Entropy produced in an aeon is removed before the crossover by
+non-invertible processes.
+\item[A8.] Loop-quantum scheme independence (dressed metric against deformed
+algebra), argued robust for the conclusions but not proven.
+\item[A9.] The Weyl curvature hypothesis at $\Sigma$: the perturbative Weyl curvature
+at the crossover is small against the background curvature.
+\item[A10.] The selection principle for the vacuum: the quasi-free ground state for
+the time translations that vanishes on the center, which is $\omega_{T}$.
+\item[A11.] The quantum field is free, massless and conformally coupled, and the
+background is exactly conformally flat; this is the scope of
+Theorem~\ref{thm:state}.
+\item[A12.] No scalar heavier than about $2\times10^{7}$~GeV is present at the
+cosmological period, or masses fade before the period closes, or the flat-space
+estimate fails on the curved aeon (Sec.~\ref{sec:massive}).
+\item[A13.] Perturbations are matched through $h$ and $h'$ at the crossover, rather
+than $h$ and $a^{2}h'$.
+\item[A14.] Spatial flatness, and the Bunch--Davies tensor state in the hat aeon.
+\item[A15.] The scalar datum that crosses is the comoving curvature $\mathcal{R}$,
+whose intra-aeon transfer is the matter transfer function; were it the
+uniform-density curvature, no endless chain could carry perturbations on the scales
+where its transfer exceeds unity, which include the acoustic scales
+(Theorem~\ref{thm:recurrence}(c)).
+\item[A16.] The fluctuation added at each crossover is uncorrelated with the incoming
+perturbations and with those of all earlier aeons. This holds for vacuum noise; it is not automatic for regeneration by
+structure that the previous aeon's own perturbations seeded.
+\end{itemize}
+
+\emph{The frame-dependence objection.} Assumption A1 is where the construction
+departs from Penrose's own reading. The density $\rho_{\mathrm{check}}/\rhoc$ that
+triggers the bounce is defined with respect to the check aeon's physical metric. The
+same region, read in the hat aeon's physical frame, is low-curvature de~Sitter with
+$\rho_{\mathrm{hat}}\to\rho_{\Lambda}\approx3\times10^{-123}\rhoc$. Effective loop
+quantum cosmology is not conformally invariant, so the statement that quantum
+geometry applies in each aeon's own physical frame is a postulate. Meissner and
+Penrose hold that the crossover remains classical \cite{MeissnerPenrose2025}, and I
+do not claim to settle the question. At the observable level the two pictures agree:
+the classical-crossover transfer $T_{h}=T_{\zeta}=1$ is the answer Meissner and Penrose
+would endorse, and the seam adds only the unobservable $(k\delta\tau)^{2}$
+corrections. The idea of reading the loop-quantum bounce as the microstructure of
+the crossover is due to Shriethar and Rathinam \cite{ShrietharRathinam2020}.
+
+\emph{What would falsify each piece.} A confirmed $w\neq-1$ removes the radiation
+bang and with it the crossover. A primordial B-mode detection independently excludes
+the deterministic exact circle through $r=0$; it does not test the surviving version,
+which predicts $r>0$ of unspecified size. Beyond $w\neq-1$, the surviving version has at
+present no observational falsifier: its other statements concern the unobservable
+sequence of aeons or depend on the undetermined $N(k)$. It becomes testable once a
+regeneration mechanism is specified, through that mechanism's $A_{s}$, $n_{s}$,
+non-Gaussianity and largest-scale spectrum; a mechanism confined to the seam already
+fails Eq.~\eqref{eq:Nreq} (Sec.~\ref{sec:recurrence}). A heavy scalar at the cosmological
+period conflicts with A12. A proof that effective loop quantum cosmology cannot be
+read in the check frame, against A1, or that inhomogeneous shear necessarily diverges
+at the bounce, against A6, would remove the loop-quantum seam and leave Tod's
+classical crossover, with the observable statements above unchanged.
+
+\emph{Open problems.} The massive vacuum sector: the image-sum state is positive and
+locally Hadamard but its algebra is not F-local, and whether an F-local algebra of
+Fewster and Higuchi carries a Hadamard state with finite stress is not known. The
+interacting and graviton cases, which would decide whether the vacuum result survives
+away from free conformal fields, and the behaviour of interacting fields, for which
+unitarity fails on spacetimes with closed timelike curves
+\cite{FriedmanPapastamatiouSimon1992}. A controlled inhomogeneous formulation of
+effective loop quantum cosmology at the seam, which would settle whether Tod's tensor
+data $c_{ij}$ can be carried through a regularized bang. The scalar seam coefficient.
+A reconciliation of the Meissner--Penrose spherical-wave equation with the planar
+sector. And, for the version that survives, a mechanism for the regeneration spectrum of
+Eq.~\eqref{eq:Nreq}, extended over the previous aeon, adiabatic and nearly Gaussian,
+and its confrontation with the large-scale CMB.
+
+% ============================================================
+\section{Machine-checked mathematics}
+\label{sec:lean}
+
+The algebraic and analytic steps of the paper's arguments are formalized in
+Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib2020} (Lean v4.35.0,
+Mathlib tag v4.35.0), in the project \code{lean/} that accompanies the paper.
+The formalization has eight modules, \code{Geometry}, \code{VacuumStress},
+\code{PointSplit}, \code{StateTheorem}, \code{Seam}, \code{Perturbations}, \code{Data}
+and \code{Recurrence}. It builds without errors, contains no \code{sorry}, and declares no
+axioms of its own. An axiom audit (\texttt{\#print axioms}) of all 153 theorems in
+the project, recorded in \code{AXIOM_AUDIT.txt}, shows that every one depends only
+on Lean's three standard axioms: propositional extensionality, choice and quotient
+soundness. Tables~\ref{tab:lean} and~\ref{tab:leanrec} map the results of the paper to
+the declarations that check them; what is not formalized is listed after them.
+
+\begin{table}[p]
+\centering
+\caption{Steps of the paper and the Lean declarations that machine-check them
+(prefix \code{CircularTime.} omitted). A row checks the stated step, not the
+whole argument around it; physical inputs enter as explicit hypotheses or as
+definitions taken from the paper, never as axioms.}
+\label{tab:lean}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+Step & Lean declarations \\
+\midrule
+Sec.~\ref{sec:geometry}: for $\Omega_{m}>0$, $\Omega_{\Lambda}\geq0$, finite conformal time to future infinity iff $\Omega_{\Lambda}>0$; radiation regularizes the bang end &
+\lean{Geometry.a2H_eq}, \lean{Geometry.tail_integrable_iff}, \lean{Geometry.conformal_period_tail_finite}, \lean{Geometry.conformal_period_tail_infinite}, \lean{Geometry.conformal_period_head_finite} \\
+de~Sitter future; reciprocal map linear in conformal time, $\rho a^{4}$ constant; comoving proper time to the loop diverges &
+\lean{Geometry.deSitter_conformal}, \lean{Geometry.reciprocal_linear}, \lean{Geometry.linear_scale_is_radiation}, \lean{Geometry.proper_time_diverges} \\
+Theorem~\ref{thm:state}(a), analytic step: $\sum_{n}\int\rho\,e^{-i\omega nT}d\omega=(2\pi/T)\sum_{m}\rho(2\pi m/T)\geq0$ by Poisson summation &
+\lean{State.image_sum_physical}, \lean{State.image_sum_physical_nonneg}, \lean{State.image_term_rescale}, \lean{State.image_sum_eq_shell_sum}, \lean{State.image_sum_nonneg} \\
+Theorem~\ref{thm:state}(b), causal geometry: images strictly timelike in double cones of time extent below $T$; image commutator vanishes given Huygens' principle; uniform light-cone gap; uniform $C/n^{2}$ bound on the Wightman image terms &
+\lean{State.image_strictly_timelike_sharp}, \lean{State.image_strictly_timelike}, \lean{State.image_terms_vanish_sharp}, \lean{State.image_sum_eq_local_sharp}, \lean{State.image_terms_vanish}, \lean{State.image_sum_eq_local}, \lean{State.image_gap}, \lean{State.image_gap_far}, \lean{State.wightman_images_uniform_bound}, \lean{State.wightman_images_summable} \\
+Theorem~\ref{thm:state}(c), geometry: no event null-related to its own image; at most two null-related images &
+\lean{State.self_image_timelike}, \lean{State.null_images_at_most_two} \\
+Theorem~\ref{thm:state}(d) and Eq.~\eqref{eq:perimage}: point-split second derivatives of the Hadamard term give the per-image tensor; $\Box(1/Q)=0$ off the light cone; independence of $\xi$ &
+\lean{PointSplit.inner_deriv}, \lean{PointSplit.outer_deriv}, \lean{PointSplit.pointsplit_eq_theta}, \lean{PointSplit.box_inv_Q_eq_zero}, \lean{PointSplit.stress_xi_independent} \\
+Eq.~\eqref{eq:perimage} traceless (real and complex displacements); Eqs.~\eqref{eq:unified} and~\eqref{eq:cylinder}; thermal and Casimir benchmarks &
+\lean{Vacuum.trace_zero}, \lean{Vacuum.trace_zero_products}, \lean{Vacuum.zeta4_int}, \lean{Vacuum.zeta2_int}, \lean{Vacuum.unified_image_sum}, \lean{Vacuum.unified_phi_sq}, \lean{Vacuum.cylinder_energy_density}, \lean{Vacuum.cylinder_pressure}, \lean{Vacuum.cylinder_phi_sq}, \lean{Vacuum.cylinder_radiation_form}, \lean{Vacuum.thermal_energy_density}, \lean{Vacuum.thermal_pressure}, \lean{Vacuum.thermal_phi_sq}, \lean{Vacuum.casimir_energy_density}, \lean{Vacuum.casimir_zz}, \lean{Vacuum.casimir_xx} \\
+Eq.~\eqref{eq:deviation}; the exact bounce Eq.~\eqref{eq:bounce} solves effective LQC; velocity law &
+\lean{Seam.deviation_identity}, \lean{Seam.bounce_density}, \lean{Seam.hasDerivAt_yB}, \lean{Seam.bounce_friedmann}, \lean{Seam.hasDerivAt_bounce_scale}, \lean{Seam.velocity_law} \\
+Eq.~\eqref{eq:conformal}: coefficient identity and chain-rule step of the ${}_{2}F_{1}$ primitive; coefficients $-\tfrac16$, $-\tfrac{3}{56}$ of $F$; deviation-law coefficient arithmetic $\tfrac16$, $\tfrac{41}{504}$, $-\tfrac{5}{168}$; $C_{4}=-\tfrac14B(-\tfrac14,\tfrac12)$ &
+\lean{Seam.poch_ratio}, \lean{Seam.primitive_coeff}, \lean{Seam.hasDerivAt_primitive}, \lean{Seam.F_coeff_one}, \lean{Seam.F_coeff_two}, \lean{Seam.inverse_series}, \lean{Seam.deviation_law_classical}, \lean{Seam.C4_eq_neg_quarter_beta} \\
+Super-inflation band; $2H^{2}+\dot H=(2\kappa/3)\rho^{2}/\rhoc$ on the bounce (the seam potential is $a^{2}$ times this); seam half-width &
+\lean{Seam.HB_eq}, \lean{Seam.bounce_Hdot}, \lean{Seam.superinflation_iff}, \lean{Seam.Hdot_general}, \lean{Seam.seam_potential}, \lean{Seam.seam_halfwidth} \\
+Eq.~\eqref{eq:aeonmap} from the reciprocal substitution; invariant $m\Lambda$; fixed point; the drifting tower allowed without A3; inequality $\rho_{\Lambda}<\rhoc$ &
+\lean{Seam.aeonMap_from_reciprocal}, \lean{Seam.aeonMap_invariant}, \lean{Seam.aeonMap_fixed_iff}, \lean{Seam.aeonMap_fixed_iff_rpow}, \lean{Seam.aeonMap_drift}, \lean{Seam.dilation_free_without_A3}, \lean{Seam.late_time_rate_pos_iff} \\
+Eq.~\eqref{eq:alpha}: the final algebraic step, $\lambda^{4}=1$ with $\lambda>0$ forces $\lambda=1$ &
+\lean{Seam.alpha_eq_one} \\
+Ingredients of $T_{h}=1$: the mode functions solve their equations; hat-side data $(1,0)$ and $(0,0)$ at $\Sigma$; the regular branch tends to 1 &
+\lean{Perturbations.frozen_solves}, \lean{Perturbations.frozen_solves_deriv}, \lean{Perturbations.decaying_solves}, \lean{Perturbations.j0_solves}, \lean{Perturbations.frozen_data_at_zero}, \lean{Perturbations.decaying_data_at_zero}, \lean{Perturbations.frozen_tendsto_one}, \lean{Perturbations.j0_tendsto_one} \\
+Frobenius exponents $\{0,3\}$, $\{0,-1\}$, $\tfrac12(1\pm\sqrt{33})$, $\{2,-1\}$; $\sqrt{33}$ against 3 &
+\lean{Perturbations.frobenius_deSitter}, \lean{Perturbations.frobenius_radiation}, \lean{Perturbations.frobenius_MP}, \lean{Perturbations.frobenius_TT}, \lean{Perturbations.sqrt33_ne_three} \\
+Sec.~\ref{sec:data}, logic: reduction to Eq.~\eqref{eq:condition}; structural exclusion; no compensation; fading of inherited power; $P_{h}=0$ &
+\lean{Data.GA_condition_alpha_one}, \lean{Data.unit_transfer_on_support}, \lean{Data.exact_selfSimilarity_excluded}, \lean{Data.crossover_cannot_rescue}, \lean{Data.compensation_requires_amplification}, \lean{Data.inherited_spectrum_fades}, \lean{Data.tensor_corollary} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Continuation of Table~\ref{tab:lean}: the steps of Sec.~\ref{sec:recurrence}
+and the declarations of the module \code{Recurrence} that check them. The physical
+premises (A3, A13, A15, A16, the Holevo--Werner condition and the action of the
+channel on characteristic functions) enter as hypotheses.}
+\label{tab:leanrec}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+Step & Lean declarations \\
+\midrule
+Theorem~\ref{thm:recurrence}(a)--(d), scalar steps: fixed point, closed form and convergence; bounded endless chains for $t<1$, $t=1$, $t>1$; deterministic chains carry nothing; cycles of $L$ aeons; $t=1$ with $N>0$ is unbounded &
+\lean{Recurrence.fixed_point_iff}, \lean{Recurrence.iterate_closed_form}, \lean{Recurrence.iterate_tendsto}, \lean{Recurrence.eternal_eq_fixed}, \lean{Recurrence.eternal_contracting}, \lean{Recurrence.eternal_unit}, \lean{Recurrence.eternal_amplifying}, \lean{Recurrence.eternal_deterministic_trivial}, \lean{Recurrence.periodic_loop}, \lean{Recurrence.periodic_loop_unit}, \lean{Recurrence.quantum_excludes_exact} \\
+Theorem~\ref{thm:recurrence}(d),(e): $K^{2}=\lambda K$; the fixed covariance, its uniqueness, bounded endless covariance sequences; for $|\lambda|<1$ the Gaussian of covariance $V_{*}$ solves the invariance equation and no other continuous normalized solution does; none for $|\lambda|\geq1$ &
+\lean{Recurrence.outer_mul_outer}, \lean{Recurrence.rank_one_fixed_point}, \lean{Recurrence.rank_one_fixed_point_unique}, \lean{Recurrence.rank_one_eternal}, \lean{Recurrence.fixed_state_exists}, \lean{Recurrence.fixed_state_unique}, \lean{Recurrence.no_fixed_state} \\
+The noise is compulsory: $\det K=0$ gives $\det Y\geq\tfrac14$, and then the noise is positive in every quadrature &
+\lean{Recurrence.hw_projection}, \lean{Recurrence.noise_every_quadrature} \\
+Corollary~\ref{cor:repeat}, Eq.~\eqref{eq:Nreq} and the literal circle of Sec.~\ref{sec:recurrence}: lap variance; covariance $T^{m}P$; correlations $T$ and $|T|$; fresh fraction; required and attenuator spectra; single-valued circles &
+\lean{Recurrence.lap_variance}, \lean{Recurrence.lap_covariance}, \lean{Recurrence.lap_correlation}, \lean{Recurrence.imprint_correlation}, \lean{Recurrence.fresh_fraction}, \lean{Recurrence.stationary_ge_fresh}, \lean{Recurrence.required_noise}, \lean{Recurrence.attenuator_fixed_point}, \lean{Recurrence.single_valued_circle}, \lean{Recurrence.periodic_classical_variance} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lean checks mathematics, not physics, and it checks the steps listed in
+Tables~\ref{tab:lean} and~\ref{tab:leanrec}, not the arguments around them. Not formalized are: in
+Theorem~\ref{thm:state}, the identification of $\rho$ with the spectral density
+of $\phi(f)\Omega$ and the regularity of that density, independence of the lift,
+the group-averaging identity, the degeneracy of $\Delta_{T}$ and its center, the
+construction of a quasi-free state from a positive two-point function,
+Huygens' principle (a stated hypothesis of \lean{State.image_sum_eq_local_sharp}), the
+bounds on derivatives of the image remainder and the comparison with the Hadamard
+parametrix that make the state locally Hadamard, the wave-front-set calculus of
+part (c), the massive-field positivity and the Taylor-coefficient argument against
+F-locality, and the point-split renormalization prescription itself, whose
+differentiation is checked; Corollary~\ref{cor:flrw} and the conformal transport
+behind the $10^{-124}$ estimate; the power-series analysis behind the
+${}_{2}F_{1}$ primitive (convergence, termwise differentiation, the binomial series
+for $(1-x)^{-1/2}$, and Gauss's theorem behind
+$C_{4}={}_{2}F_{1}(-\tfrac14,\tfrac12;\tfrac34;1)$); the physics of the dilation
+behind $\alpha=1$, that it rescales $m$ by $\lambda^{-4}$ and that $\alpha=\lambda$;
+the matching and regular-singular-point theory that selects the regular branch for
+$T_{h}=1$; the complete-positivity condition of Holevo and Werner and its reduction to
+the scalar inequality, a hypothesis of \lean{Recurrence.hw_projection}, and the action
+of the channel on characteristic functions, a hypothesis of the invariant-state
+theorems, together with the properties assumed of an invariant state's
+characteristic function (continuity, $\chi(0)=1$, $|\chi|\leq1$) and the fact that the
+invariant Gaussian is a physical state, $V_{*}+\tfrac{i}{2}J\geq0$, which follows from
+the complete-positivity condition since $KJK^{\mathsf T}=0$ for rank-one $K$; the
+identification of $t$ and $N$ with $\lambda^{2}$ and the noise $Y$ of the covariance
+model, including $N>0$ from the positivity of $Y$; the mode-by-mode action of the lap
+(linear scales, a crossover mapping comoving points to themselves); the physical
+premises A3, A13, A15 and A16 of
+Theorem~\ref{thm:recurrence}, whose formal statements are elementary properties of a
+linear Gaussian model of the laps; the conformal-defect and $\rhoc$-scaling formulas of the
+seam, checked numerically; the case $\Lambda<0$, which recollapses and has no future infinity;
+every floating-point number, which comes from the scripts; and every physical
+modelling input, from effective loop quantum cosmology to the measured CMB transfer
+function, which enters the Lean statements as an explicit hypothesis or a
+definition. A Lean proof certifies that its conclusion follows from its hypotheses;
+it does not certify the hypotheses. The project builds with \code{lake exe cache
+get} followed by \code{lake build}, and the audit is regenerated with
+\code{lake env lean Audit.lean}.
+
+The Lean statement \lean{Seam.C4_eq_neg_quarter_beta}, which follows from
+$\Gamma(x+1)=x\Gamma(x)$ and $\Gamma(\tfrac12)=\sqrt{\pi}$, fixes the sign of the
+Beta-function form of the seam constant: $C_{4}=-\tfrac14B(-\tfrac14,\tfrac12)
+=\sqrt{\pi}\,\Gamma(\tfrac34)/\Gamma(\tfrac14)$.
+
+% ============================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+Circular time is a cosmology whose conformal time is a circle, closed by Penrose's
+conformal crossover, with a loop-quantum bounce at the bang. On the quantum side the
+construction passes the test usually expected to rule it out. On the exactly
+conformally flat model the method-of-images vacuum of a free massless scalar is a
+positive, locally Hadamard state on Kay's F-local algebra, its singularities lie on
+the winding null geodesics, and its stress is the finite Gott--Li tensor,
+$1.1\times10^{-124}$ of critical when transported to the observed aeon. The result is
+narrow: Sushkov had the mode structure, Kay the locality, and group averaging gives
+the positivity; and it is restricted to a free massless scalar on conformally flat
+backgrounds. Massive fields lose F-locality, and the image-stress envelope of heavy
+scalars would exceed critical.
+
+On the cosmological side the loop-quantum bounce can be glued to the conformal
+crossover, with a corrected reciprocal hypothesis that recovers Penrose and Tod in
+the classical limit, given the contested postulate A1. Linear perturbations cross
+with unit transfer, and on the circle the conformal crossover forces $\alpha=1$. With deterministic inheritance
+around the loop that requires $|T(k)|=1$ mode by mode, which the observed acoustic
+peaks exclude. Exact circular time with deterministic inheritance is therefore ruled
+out by current data.
+
+What survives is recurrence without repetition. Given the matching conditions the
+crossover is a projection, so quantum mechanics forces it to add fluctuations to
+every mode, and exact deterministic recurrence is excluded twice over. An endless
+chain of identical aeons, with no first and no last, then has a unique stationary
+spectrum, $P_{*}=N/(1-|T|^{2})$, the same in every aeon and reached from any history,
+while each aeon inherits its largest-scale pattern and redraws nearly all of its
+finer structure; without the added fluctuations it would carry no perturbations at
+all. This version is consistent with the data if the comoving curvature is the
+variable that crosses and the regeneration spectrum is $N=(1-|T|^{2})P_{\mathrm{obs}}$,
+which supplies more than half of the observed power at $k=10^{-2}~\mathrm{Mpc}^{-1}$
+and more than $96\%$ at the pivot and above, and must fall away as $1-|T|^{2}$ on the
+largest scales; nothing here derives it. Time is then a line of aeons rather than a
+circle, and the vacuum result above, which concerns the literal circle, is not needed
+on it: the circle survives only in the sameness of the statistics from aeon to aeon,
+and literally only under
+a state-level standard of consistency weaker than the one the vacuum satisfies. In
+every version the dark energy must be a cosmological constant, which the current
+preference for evolving dark energy is testing.
+
+The algebraic and analytic steps behind these statements are machine-checked in Lean,
+the physics behind them is stated as named assumptions, and every computed number is
+reproduced by an accompanying script. The next calculations are definite: a
+mechanism for the regeneration spectrum $N(k)$, extended over the previous aeon, and
+its confrontation with the large-scale CMB; a Hadamard state for massive fields on an F-local algebra; the interacting and
+graviton cases; and an inhomogeneous treatment of the loop-quantum seam.
+
+% ============================================================
+\appendix
+
+\section{The point-split, bounce and seam algebra}
+\label{app:seam}
+
+\emph{The vacuum stress.} For the conformally coupled massless scalar the per-image
+contribution follows from the symmetrized two-point function
+$\tfrac12G^{(1)}=1/(4\pi^{2}\,u\!\cdot\!u)$, $u^{\mu}=x^{\mu}-x'^{\mu}-s^{\mu}$. For a
+two-point function of $x-x'$ that solves the wave equation away from its light cone,
+the improved point-split operator reduces to $-\partial_{\mu}\partial_{\nu}$ for every
+curvature coupling, and $-\partial_{\mu}\partial_{\nu}(4\pi^{2}u\!\cdot\!u)^{-1}$ at
+$u=-s$ gives Eq.~\eqref{eq:perimage}
+(\lean{PointSplit.outer_deriv}, \lean{PointSplit.pointsplit_eq_theta}), together with
+$\langle\phi^{2}\rangle_{s}=1/4\pi^{2}(s\!\cdot\!s)$. Summing over $s=n\chi$ produces
+$2\zeta(4)=\pi^{4}/45$ for the stress and $2\zeta(2)=\pi^{2}/3$ for
+$\langle\phi^{2}\rangle$. For $\chi=Te_{t}$, $\chi\!\cdot\!\chi=-T^{2}$, giving
+Eq.~\eqref{eq:cylinder}; for a spacelike shift the same formula gives the Casimir
+tensor, and for imaginary-time images $s^{0}=-in\beta$ the Stefan--Boltzmann tensor.
+The three cases share one code path (\code{lorentzian_stress.py}).
+
+\emph{The bounce.} Setting $y=a^{4}$ in the flat radiation loop-quantum equation gives
+$\dot y^{2}=(16\kappa A/3)(y-A/\rhoc)$, whence $y=\aB^{4}[1+(t/\tB)^{2}]$ with
+$\aB=(A/\rhoc)^{1/4}$ and $\tB=\sqrt{3/(4\kappa\rhoc)}$ (\lean{Seam.bounce_friedmann}).
+The conformal-time form Eq.~\eqref{eq:conformal} follows from
+$\sqrt{\kappa A/3}\,(\tau-\tau_{b})=\int_{\aB}^{a}(1-(\aB/s)^{4})^{-1/2}ds$, whose
+primitive is $s\,{}_{2}F_{1}(-\tfrac14,\tfrac12;\tfrac34;(\aB/s)^{4})$ (coefficient
+identity and chain rule in \lean{Seam.primitive_coeff} and
+\lean{Seam.hasDerivAt_primitive}), with the constant
+$C_{4}=-\tfrac14B(-\tfrac14,\tfrac12)=\sqrt{\pi}\,\Gamma(\tfrac34)/\Gamma(\tfrac14)$
+from the regularized Beta integral, matching direct quadrature to $10^{-11}$.
+Expanding for $a\gg\aB$,
+\begin{equation}
+\sqrt{\frac{\kappa A}{3}}\,(\tau-\tau_{b})
+=a-C_{4}\aB-\frac{\aB^{4}}{6a^{3}}-\frac{3\aB^{8}}{56a^{7}}+O(a^{-11}),
+\end{equation}
+and inverting the series gives
+$a_{\mathrm{LQC}}=a_{\mathrm{cl}}[1+\tfrac16(\rho/\rhoc)-\tfrac{5}{168}(\rho/\rhoc)^{2}+\cdots]$
+with $\rho/\rhoc=(\aB/a_{\mathrm{cl}})^{4}$ on the extrapolated classical trajectory;
+in terms of the loop-quantum density the second coefficient is $+41/504$ (coefficient
+arithmetic in \lean{Seam.inverse_series} and \lean{Seam.deviation_law_classical}). The
+aeon map Eq.~\eqref{eq:aeonmap} follows from substituting $\check a=-c_{1}^{-2}/\hat a$
+into Tod's Friedmann equation $(dR/d\tau)^{2}=m/3-kR^{2}+(\Lambda/3)R^{4}$
+(\lean{Seam.aeonMap_from_reciprocal}, flat case).
+
+\emph{The tensor seam.} In units $\aB=\tB=1$ the conformal offset is
+$\delta\tau=2C_{4}=1.19814$ (the defect is $2\delta\tau$), and the background integral
+$G_{\infty}=\int_{0}^{\infty}(1+t^{2})^{-3/4}dt=\pi/(2C_{4})=2.62206$ is dimensionless;
+both are confirmed by quadrature to $10^{-10}$ in \code{seam_perturbation_numbers.py}.
+Writing $h=1+k^{2}h_{1}+O(k^{4})$, the mode equation gives $(a^{2}h_{1}')'=-a^{2}$;
+integrating it through the exact bounce from the regular incoming branch and reading
+off the outgoing regular and decaying amplitudes gives $(1-A)/k^{2}=4.5834$ and a
+decaying coefficient $b=-6.9921$, extrapolated in the integration range as
+$L^{-1/2}$. Hence $c_{2}=(1-A)/(k\,\delta\tau)^{2}=4.5834/(2C_{4})^{2}=3.1928$ and
+$B=b\,k^{3}=-4.07\,(k\delta\tau)^{3}$.
+
+\emph{The massive field.} The closed forms of Sec.~\ref{sec:massive} follow from the
+timelike-image sum of the massive Hadamard function
+$G^{(1)}=mY_{1}(m\tau)/(4\pi\tau)$ over $n\geq1$. The large-$z$ asymptotics
+$Y_{\nu}(z)\sim\sqrt{2/\pi z}\,\sin(z-\nu\pi/2-\pi/4)$ give an oscillatory sum whose
+envelope at the resonances $mT=2\pi k$ grows as $(mT)^{5/2}$ with prefactor
+$30\zeta(3/2)/4\pi^{7/2}$. The absence of a Compton factor distinguishes this from the
+spatial case, whose image separations are spacelike and whose modified Bessel
+functions decay as $e^{-nma}$.
+
+\section{Reproducibility}
+\label{app:verification}
+
+Every computed number in the paper is produced by the scripts below, run with Python
+3.15, NumPy 2.5, SciPy 1.18 and SymPy 1.14; their stored outputs are in
+\code{results/} and the figures in \code{figures/}. The Lean project \code{lean/}
+builds with \code{lake exe cache get} and \code{lake build}, and \code{Audit.lean}
+regenerates its axiom audit.
+\begin{itemize}
+\item \code{lqc_core.py}: the effective loop-quantum Friedmann system and its
+fourth-order symplectic integrator, used by the toy-model scripts.
+\item \code{validate_single_cycle.py}, \code{stability_longrun.py},
+\code{lambda_threshold.py} (Sec.~\ref{sec:geometry}): the closed toy model, with the
+maximum scale factor of a cycle agreeing between the symplectic integrator, an
+adaptive Runge--Kutta integration and the analytic turning point; $10^{4}$ cycles
+with a peak-to-peak drift of $7.6\times10^{-8}$ in $a_{\max}$; the Monte-Carlo; and
+the $\Lambda$ threshold.
+\item \code{ccc_crossover.py}, \code{joint_aeon.py}, \code{circular_time_magnitude.py}
+(Secs.~\ref{sec:geometry} and \ref{sec:flrw}).
+\item \code{vacuum_state_theorem.py} (Theorem~\ref{thm:state}: five tests),
+\code{lorentzian_stress.py}, \code{verify_conformal_Tmunu_formula.py} and
+\code{thermal_stress.py} (Sec.~\ref{sec:vacuum}).
+\item \code{massive_cylinder_stress.py}, \code{verify_massive_cylinder.py}
+(Sec.~\ref{sec:massive}).
+\item \code{seam_crossing.py} (Sec.~\ref{sec:seam}, 61 of 61 predictions) and
+\code{anisotropy_bounce.py} (Sec.~\ref{sec:seam}).
+\item \code{seam_perturbation_numbers.py} (Secs.~\ref{sec:seam} and
+\ref{sec:perturbations}, and Appendix~\ref{app:seam}).
+\item \code{statistical_loop.py} (Sec.~\ref{sec:recurrence},
+Fig.~\ref{fig:recurrence}): the Eisenstein--Hu transfer function, the growth factor
+and nonlinear scale, the conformal times and causal overlap, Monte-Carlo chains of
+aeons, the literal-circle variances, and the quantum fixed-point check.
+\end{itemize}
+
+\section*{AI-use statement}
+
+The derivations, scripts, Lean proofs and text of this paper were developed with
+extensive use of an AI system (Claude, Anthropic), which also carried out internal
+review passes; these are not independent peer review. Statements described as
+machine-checked correspond to the Lean declarations of Tables~\ref{tab:lean}
+and~\ref{tab:leanrec};
+Theorem~\ref{thm:state}, Corollary~\ref{cor:flrw} and Proposition~\ref{prop:seam} are
+not formalized as stated; the mathematical steps of Theorem~\ref{thm:recurrence} and
+Corollary~\ref{cor:repeat} are, and their physical premises are not. The author takes full responsibility for the content.
+
+% ============================================================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{PenroseCoT} R.~Penrose, \emph{Cycles of Time: An Extraordinary New View
+of the Universe} (The Bodley Head, London, 2010), ISBN 978-0-224-08036-1.
+
+\bibitem{Tod2015} P.~Tod, ``The equations of Conformal Cyclic Cosmology,''
+Gen.\ Relativ.\ Gravit.\ \textbf{47}, 17 (2015),
+doi:10.1007/s10714-015-1859-7, arXiv:1309.7248.
+
+\bibitem{LeBihan2024} B.~Le~Bihan, ``The Great Loop: From Conformal Cyclic
+Cosmology to Aeon Monism,'' J.\ Gen.\ Philos.\ Sci.\ \textbf{57}, 219 (2026),
+doi:10.1007/s10838-024-09678-5.
+
+\bibitem{ShrietharRathinam2020} N.~Shriethar and C.~Rathinam, ``Conformal Cyclic
+Evolution of the Universe: a Loop Quantum Gravity Perspective,'' Int.\ J.\ Theor.\
+Phys.\ \textbf{59}, 3995 (2020), doi:10.1007/s10773-020-04651-6.
+
+\bibitem{GouldAfshordi2019} E.~Gould and N.~Afshordi, ``Does History Repeat
+Itself? Periodic Time Cosmology,'' JCAP \textbf{09}, 058 (2019),
+doi:10.1088/1475-7516/2019/09/058, arXiv:1903.09694.
+
+\bibitem{AshtekarSingh2011} A.~Ashtekar and P.~Singh, ``Loop quantum cosmology:
+a status report,'' Class.\ Quantum Grav.\ \textbf{28}, 213001 (2011),
+doi:10.1088/0264-9381/28/21/213001, arXiv:1108.0893.
+
+\bibitem{APS2006} A.~Ashtekar, T.~Pawlowski, and P.~Singh, ``Quantum Nature of
+the Big Bang: Improved dynamics,'' Phys.\ Rev.\ D \textbf{74}, 084003 (2006),
+doi:10.1103/PhysRevD.74.084003, arXiv:gr-qc/0607039.
+
+\bibitem{KRW1997} B.~S.~Kay, M.~J.~Radzikowski, and R.~M.~Wald, ``Quantum field
+theory on spacetimes with a compactly generated Cauchy horizon,'' Commun.\
+Math.\ Phys.\ \textbf{183}, 533 (1997), doi:10.1007/s002200050042,
+arXiv:gr-qc/9603012.
+
+\bibitem{GottLi1998} J.~R.~Gott~III and L.-X.~Li, ``Can the Universe create
+itself?'' Phys.\ Rev.\ D \textbf{58}, 023501 (1998),
+doi:10.1103/PhysRevD.58.023501, arXiv:astro-ph/9712344.
+
+\bibitem{HiscockKonkowski1982} W.~A.~Hiscock and D.~A.~Konkowski, ``Quantum
+vacuum energy in Taub-NUT (Newman-Unti-Tamburino)-type cosmologies,'' Phys.\
+Rev.\ D \textbf{26}, 1225 (1982), doi:10.1103/PhysRevD.26.1225.
+
+\bibitem{TanakaHiscock1995} T.~Tanaka and W.~A.~Hiscock, ``Massive scalar field
+in multiply connected flat spacetimes,'' Phys.\ Rev.\ D \textbf{52}, 4503
+(1995), doi:10.1103/PhysRevD.52.4503, arXiv:gr-qc/9504021.
+
+\bibitem{KimThorne1991} S.-W.~Kim and K.~S.~Thorne, ``Do vacuum fluctuations
+prevent the creation of closed timelike curves?'' Phys.\ Rev.\ D \textbf{43},
+3929 (1991), doi:10.1103/PhysRevD.43.3929.
+
+\bibitem{Hawking1992} S.~W.~Hawking, ``Chronology protection conjecture,''
+Phys.\ Rev.\ D \textbf{46}, 603 (1992), doi:10.1103/PhysRevD.46.603.
+
+\bibitem{FewsterHiguchi1996} C.~J.~Fewster and A.~Higuchi, ``Quantum field
+theory on certain non-globally hyperbolic spacetimes,'' Class.\ Quantum Grav.\
+\textbf{13}, 51 (1996), doi:10.1088/0264-9381/13/1/006, arXiv:gr-qc/9508051.
+
+\bibitem{Radzikowski1996} M.~J.~Radzikowski, ``Micro-local approach to the
+Hadamard condition in quantum field theory on curved space-time,'' Commun.\
+Math.\ Phys.\ \textbf{179}, 529 (1996), doi:10.1007/BF02100096.
+
+\bibitem{KayWald1991} B.~S.~Kay and R.~M.~Wald, ``Theorems on the uniqueness and
+thermal properties of stationary, nonsingular, quasifree states on spacetimes
+with a bifurcate Killing horizon,'' Phys.\ Rep.\ \textbf{207}, 49 (1991),
+doi:10.1016/0370-1573(91)90015-E.
+
+\bibitem{Kay1992} B.~S.~Kay, ``The principle of locality and quantum field
+theory on (non globally hyperbolic) curved spacetimes,'' Rev.\ Math.\ Phys.\
+\textbf{4} (spec01), 167 (1992), doi:10.1142/S0129055X92000194.
+
+\bibitem{BanachDowker1979} R.~Banach and J.~S.~Dowker, ``Automorphic field
+theory - some mathematical issues,'' J.\ Phys.\ A: Math.\ Gen.\ \textbf{12},
+2527 (1979), doi:10.1088/0305-4470/12/12/031.
+
+\bibitem{BirrellDavies1982} N.~D.~Birrell and P.~C.~W.~Davies, \emph{Quantum
+Fields in Curved Space} (Cambridge University Press, Cambridge, 1982),
+doi:10.1017/CBO9780511622632.
+
+\bibitem{BunchDavies1978} T.~S.~Bunch and P.~C.~W.~Davies, ``Quantum field
+theory in de Sitter space: renormalization by point-splitting,'' Proc.\ R.\
+Soc.\ Lond.\ A \textbf{360}, 117 (1978), doi:10.1098/rspa.1978.0060.
+
+\bibitem{Godel1949} K.~G\"odel, ``An Example of a New Type of Cosmological
+Solutions of Einstein's Field Equations of Gravitation,'' Rev.\ Mod.\ Phys.\
+\textbf{21}, 447 (1949), doi:10.1103/RevModPhys.21.447.
+
+\bibitem{Friedman1990} J.~Friedman, M.~S.~Morris, I.~D.~Novikov,
+F.~Echeverria, G.~Klinkhammer, K.~S.~Thorne, and U.~Yurtsever, ``Cauchy problem
+in spacetimes with closed timelike curves,'' Phys.\ Rev.\ D \textbf{42}, 1915
+(1990), doi:10.1103/PhysRevD.42.1915.
+
+\bibitem{Newman2014} E.~T.~Newman, ``A fundamental solution to the CCC
+equations,'' Gen.\ Relativ.\ Gravit.\ \textbf{46}, 1717 (2014),
+doi:10.1007/s10714-014-1717-z, arXiv:1309.7271.
+
+\bibitem{MarkwellStevens2023} O.~Markwell and C.~Stevens, ``Toward fixing a
+framework for conformal cyclic cosmology,'' Gen.\ Relativ.\ Gravit.\ \textbf{55},
+93 (2023), doi:10.1007/s10714-023-03142-3, arXiv:2212.06914.
+
+\bibitem{MeissnerPenrose2025} K.~A.~Meissner and R.~Penrose, ``The Physics of
+Conformal Cyclic Cosmology,'' arXiv:2503.24263 (2025).
+
+\bibitem{AnguigeTod1999} K.~Anguige and K.~P.~Tod, ``Isotropic Cosmological
+Singularities I. Polytropic Perfect Fluid Spacetimes,'' Ann.\ Phys.\ \textbf{276},
+257 (1999), doi:10.1006/aphy.1999.5946, arXiv:gr-qc/9903008;
+K.~Anguige and K.~P.~Tod, ``Isotropic Cosmological Singularities II.
+The Einstein-Vlasov System,'' Ann.\ Phys.\ \textbf{276}, 294 (1999),
+doi:10.1006/aphy.1999.5947.
+
+\bibitem{Baumann2009} D.~Baumann, ``TASI Lectures on Inflation,''
+arXiv:0907.5424 (2009).
+
+\bibitem{Bolliet2015} B.~Bolliet, J.~Grain, C.~Stahl, L.~Linsefors, and
+A.~Barrau, ``Comparison of primordial tensor power spectra from the deformed
+algebra and dressed metric approaches in loop quantum cosmology,'' Phys.\ Rev.\
+D \textbf{91}, 084035 (2015), doi:10.1103/PhysRevD.91.084035, arXiv:1502.02431.
+
+\bibitem{Planck2018} N.~Aghanim \emph{et al.} (Planck Collaboration), ``Planck
+2018 results. VI. Cosmological parameters,'' Astron.\ Astrophys.\ \textbf{641},
+A6 (2020), doi:10.1051/0004-6361/201833910, arXiv:1807.06209.
+
+\bibitem{Planck2018X} Y.~Akrami \emph{et al.} (Planck Collaboration), ``Planck 2018
+results. X. Constraints on inflation,'' Astron.\ Astrophys.\ \textbf{641}, A10 (2020),
+doi:10.1051/0004-6361/201833887, arXiv:1807.06211.
+
+\bibitem{Planck2018VII} Y.~Akrami \emph{et al.} (Planck Collaboration), ``Planck 2018
+results. VII. Isotropy and statistics of the CMB,'' Astron.\ Astrophys.\ \textbf{641},
+A7 (2020), doi:10.1051/0004-6361/201935201, arXiv:1906.02552.
+
+\bibitem{EisensteinHu1998} D.~J.~Eisenstein and W.~Hu, ``Baryonic features in the matter
+transfer function,'' Astrophys.\ J.\ \textbf{496}, 605 (1998), doi:10.1086/305424,
+arXiv:astro-ph/9709112.
+
+\bibitem{MaBertschinger1995} C.-P.~Ma and E.~Bertschinger, ``Cosmological perturbation
+theory in the synchronous and conformal Newtonian gauges,'' Astrophys.\ J.\
+\textbf{455}, 7 (1995), doi:10.1086/176550, arXiv:astro-ph/9506072.
+
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, ``The Lean 4 theorem prover and
+programming language,'' in \emph{Automated Deduction -- CADE 28}, Lect.\ Notes
+Comput.\ Sci.\ \textbf{12699}, 625 (Springer, Cham, 2021),
+doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{Mathlib2020} The mathlib Community, ``The Lean mathematical library,''
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs} (CPP 2020), 367 (2020), doi:10.1145/3372885.3373824.
+
+
+\bibitem{Kay1997} B.~S.~Kay, ``Quantum fields in curved spacetime: non global
+hyperbolicity and locality,'' arXiv:gr-qc/9704075 (1997).
+
+\bibitem{Fewster1999} C.~J.~Fewster, ``Bisolutions to the Klein--Gordon equation and
+quantum field theory on two-dimensional cylinder spacetimes,'' Class.\ Quantum Grav.\
+\textbf{16}, 769 (1999), doi:10.1088/0264-9381/16/3/010, arXiv:gr-qc/9804012.
+
+\bibitem{Sushkov2003} S.~V.~Sushkov, ``Completeness principle and quantum field theory
+on nonglobally hyperbolic spacetimes,'' Grav.\ Cosmol.\ \textbf{9}, 249 (2003),
+arXiv:gr-qc/9903046.
+
+\bibitem{Giulini2000} D.~Giulini, ``Group averaging and refined algebraic
+quantization,'' Nucl.\ Phys.\ B Proc.\ Suppl.\ \textbf{88}, 385 (2000),
+doi:10.1016/S0920-5632(00)00808-2, arXiv:gr-qc/0003040.
+
+\bibitem{Deutsch1991} D.~Deutsch, ``Quantum mechanics near closed timelike lines,''
+Phys.\ Rev.\ D \textbf{44}, 3197 (1991), doi:10.1103/PhysRevD.44.3197.
+
+\bibitem{HolevoWerner2001} A.~S.~Holevo and R.~F.~Werner, ``Evaluating capacities of
+bosonic Gaussian channels,'' Phys.\ Rev.\ A \textbf{63}, 032312 (2001),
+doi:10.1103/PhysRevA.63.032312.
+
+\bibitem{Boulware1992} D.~G.~Boulware, ``Quantum field theory in spaces with closed
+timelike curves,'' Phys.\ Rev.\ D \textbf{46}, 4421 (1992), doi:10.1103/PhysRevD.46.4421.
+
+\bibitem{Politzer1992} H.~D.~Politzer, ``Simple quantum systems in spacetimes with
+closed timelike curves,'' Phys.\ Rev.\ D \textbf{46}, 4470 (1992),
+doi:10.1103/PhysRevD.46.4470.
+
+\bibitem{FriedmanPapastamatiouSimon1992} J.~L.~Friedman, N.~J.~Papastamatiou, and
+J.~Z.~Simon, ``Failure of unitarity for interacting fields on spacetimes with closed
+timelike curves,'' Phys.\ Rev.\ D \textbf{46}, 4456 (1992), doi:10.1103/PhysRevD.46.4456.
+
+\bibitem{Visser1997} M.~Visser, ``The reliability horizon for semi-classical quantum
+gravity: metric fluctuations are often more important than back-reaction,'' Phys.\
+Lett.\ B \textbf{415}, 8 (1997), doi:10.1016/S0370-2693(97)01226-4.
+
+\bibitem{Grant1993} J.~D.~E.~Grant, ``Cosmic strings and chronology protection,''
+Phys.\ Rev.\ D \textbf{47}, 2388 (1993), doi:10.1103/PhysRevD.47.2388.
+
+\bibitem{WehusEriksen2011} I.~K.~Wehus and H.~K.~Eriksen, ``A search for concentric
+circles in the 7 year Wilkinson Microwave Anisotropy Probe temperature sky maps,''
+Astrophys.\ J.\ Lett.\ \textbf{733}, L29 (2011), doi:10.1088/2041-8205/733/2/L29.
+
+\bibitem{MossScottZibin2011} A.~Moss, D.~Scott, and J.~P.~Zibin, ``No evidence for
+anomalously low variance circles on the sky,'' JCAP \textbf{04}, 033 (2011),
+doi:10.1088/1475-7516/2011/04/033.
+
+\bibitem{An2020} D.~An, K.~A.~Meissner, P.~Nurowski, and R.~Penrose, ``Apparent
+evidence for Hawking points in the CMB sky,'' Mon.\ Not.\ R.\ Astron.\ Soc.\
+\textbf{495}, 3403 (2020), doi:10.1093/mnras/staa1343, arXiv:1808.01740.
+
+\bibitem{JowScott2020} D.~L.~Jow and D.~Scott, ``Re-evaluating evidence for Hawking
+points in the CMB,'' JCAP \textbf{03}, 021 (2020), doi:10.1088/1475-7516/2020/03/021,
+arXiv:1909.09672.
+
+\bibitem{BICEPKeck2021} P.~A.~R.~Ade \emph{et al.} (BICEP/Keck Collaboration),
+``Improved constraints on primordial gravitational waves using Planck, WMAP, and
+BICEP/Keck observations through the 2018 observing season,'' Phys.\ Rev.\ Lett.\
+\textbf{127}, 151301 (2021), doi:10.1103/PhysRevLett.127.151301.
+
+\bibitem{DESI2025} M.~Abdul-Karim \emph{et al.} (DESI Collaboration), ``DESI DR2
+results II: measurements of baryon acoustic oscillations and cosmological
+constraints,'' Phys.\ Rev.\ D \textbf{112}, 083515 (2025), doi:10.1103/tr6y-kpc6,
+arXiv:2503.14738.
+
+\bibitem{AshtekarWilsonEwing2009} A.~Ashtekar and E.~Wilson-Ewing, ``Loop quantum
+cosmology of Bianchi type I models,'' Phys.\ Rev.\ D \textbf{79}, 083535 (2009),
+doi:10.1103/PhysRevD.79.083535.
+
+\end{thebibliography}
+
+\end{document}

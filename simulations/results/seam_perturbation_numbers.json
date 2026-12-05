@@ -1,0 +1,50 @@
+{
+  "C4": 0.5990701173677959,
+  "delta_tau_units_aB_tB": 1.1981402347356043,
+  "delta_tau_predicted_2C4": 1.1981402347355918,
+  "G_inf": 2.622057554292126,
+  "G_inf_predicted_pi_over_2C4": 2.6220575542921205,
+  "okk": {
+    "L": [
+      1000.0,
+      4000.0,
+      16000.0,
+      64000.0,
+      256000.0
+    ],
+    "one_minus_A_over_k2": [
+      4.365012598211763,
+      4.47356822433467,
+      4.528346173424865,
+      4.555858747972479,
+      4.569616898502545
+    ],
+    "b": [
+      -6.823498676967574,
+      -6.907826034468599,
+      -6.949989560060203,
+      -6.97107096016407,
+      -6.98159784078598
+    ],
+    "one_minus_A_over_k2_extrapolated": 4.583373185776354,
+    "b_extrapolated": -6.992138540837916,
+    "c2": 3.192786766819724,
+    "B_coefficient_of_(k dtau)^3": -4.065248211179358
+  },
+  "physical": {
+    "Omega_r": 9.219937282534799e-05,
+    "a_B": 2.469316369220473e-32,
+    "t_B_in_t_Pl": 0.2697856051672141,
+    "delta_tau_comoving_Mpc": 6.85660345488468e-27,
+    "correction_at_pivot_0.05_per_Mpc": 3.752562979742939e-55,
+    "k_at_one_percent_per_Mpc": 8.162177019788601e+24,
+    "comoving_Planck_wavenumber_2pi_aB_over_lPl_per_Mpc": 2.9620832555786876e+26,
+    "ratio_kPlanck_over_k1pct": 36.290357932661024,
+    "correction_at_k_10_per_Mpc": 1.5010251918971758e-50,
+    "rho_Lambda_over_rho_c": 2.7607101882331783e-123
+  },
+  "checks": {
+    "delta_tau_equals_2C4": true,
+    "G_inf_equals_pi_over_2C4": true
+  }
+}

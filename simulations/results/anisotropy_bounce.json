@@ -1,0 +1,118 @@
+{
+  "rho_c": 0.41,
+  "k": 1.0,
+  "A_radiation": 4.8609,
+  "closed_model_bounce": [
+    {
+      "S": 0.0,
+      "a_bounce": 1.8991179513005414,
+      "rho_total_over_rhoc": 0.9114336827708376,
+      "rho_rad_over_rhoc": 0.9114336827708375,
+      "n_tp": 2
+    },
+    {
+      "S": 0.5,
+      "a_bounce": 1.9116707210905064,
+      "rho_total_over_rhoc": 0.9127157651784992,
+      "rho_rad_over_rhoc": 0.8877291391982833,
+      "n_tp": 2
+    },
+    {
+      "S": 2.0,
+      "a_bounce": 1.9462278943258604,
+      "rho_total_over_rhoc": 0.9160988710134481,
+      "rho_rad_over_rhoc": 0.8263386357561473,
+      "n_tp": 2
+    },
+    {
+      "S": 10.0,
+      "a_bounce": 2.083319932576902,
+      "rho_total_over_rhoc": 0.9276928235081282,
+      "rho_rad_over_rhoc": 0.6293742258442521,
+      "n_tp": 2
+    },
+    {
+      "S": 50.0,
+      "a_bounce": 2.4225004929424543,
+      "rho_total_over_rhoc": 0.947649344551962,
+      "rho_rad_over_rhoc": 0.3442526829362421,
+      "n_tp": 2
+    }
+  ],
+  "flat_seam_bounce": [
+    {
+      "S": 0.0,
+      "a_bounce": 1.855595059311488,
+      "rho_total_over_rhoc": 1.0,
+      "rho_rad_over_rhoc": 1.0,
+      "rho_shear_over_rhoc": 0.0
+    },
+    {
+      "S": 0.5,
+      "a_bounce": 1.8691054754477896,
+      "rho_total_over_rhoc": 1.0,
+      "rho_rad_over_rhoc": 0.9713988635957521,
+      "rho_shear_over_rhoc": 0.028601136404247895
+    },
+    {
+      "S": 2.0,
+      "a_bounce": 1.9060385579347605,
+      "rho_total_over_rhoc": 1.0,
+      "rho_rad_over_rhoc": 0.898268359564333,
+      "rho_shear_over_rhoc": 0.10173164043566699
+    },
+    {
+      "S": 10.0,
+      "a_bounce": 2.049964950030824,
+      "rho_total_over_rhoc": 0.9999999999999998,
+      "rho_rad_over_rhoc": 0.6713470540335628,
+      "rho_shear_over_rhoc": 0.3286529459664369
+    },
+    {
+      "S": 50.0,
+      "a_bounce": 2.3979468068264094,
+      "rho_total_over_rhoc": 1.0000000000000004,
+      "rho_rad_over_rhoc": 0.3585705769443239,
+      "rho_shear_over_rhoc": 0.6414294230556764
+    }
+  ],
+  "model_note": "isotropic LQC Friedmann equation with an added stiff (w=1, a^-6) term standing in for homogeneous shear; not Bianchi-I LQC proper (Ashtekar & Wilson-Ewing 2009)",
+  "bounce_density_vs_shear": [
+    {
+      "shear": 0.0,
+      "a_bounce": 1.8991179513005414,
+      "rho_bounce": 0.3736878099360434,
+      "rho_bounce_over_rho_c": 0.9114336827708376,
+      "n_turning": 2
+    },
+    {
+      "shear": 0.5,
+      "a_bounce": 1.9116707210905064,
+      "rho_bounce": 0.37421346372318465,
+      "rho_bounce_over_rho_c": 0.9127157651784992,
+      "n_turning": 2
+    },
+    {
+      "shear": 2.0,
+      "a_bounce": 1.9462278943258604,
+      "rho_bounce": 0.3756005371155137,
+      "rho_bounce_over_rho_c": 0.9160988710134481,
+      "n_turning": 2
+    },
+    {
+      "shear": 10.0,
+      "a_bounce": 2.083319932576902,
+      "rho_bounce": 0.3803540576383325,
+      "rho_bounce_over_rho_c": 0.9276928235081282,
+      "n_turning": 2
+    },
+    {
+      "shear": 50.0,
+      "a_bounce": 2.4225004929424543,
+      "rho_bounce": 0.38853623126630443,
+      "rho_bounce_over_rho_c": 0.947649344551962,
+      "n_turning": 2
+    }
+  ],
+  "max_shear_for_cycle": 1000.0
+}

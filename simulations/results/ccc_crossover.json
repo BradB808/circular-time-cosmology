@@ -1,0 +1,18 @@
+{
+  "Omega_r": 0.0001,
+  "Omega_m": 0.3,
+  "Omega_L": 0.7,
+  "eta_inf_finite": 1.4901905693132562,
+  "H_Lambda": 2.421632979355242,
+  "units_note": "code units: G=1, H(a) = sqrt(8pi/3 * rho); H0_code = H(a=1)",
+  "H0_code": 2.894549734866157,
+  "eta_total_from_a0_in_H0inv": 4.313430717305733,
+  "eta_remaining_from_today_in_H0inv": 1.140711772333653,
+  "inv_HL_in_H0inv": 1.1952883692708993,
+  "deSitter_product_ahat_times_deta": 0.41294449180589793,
+  "deSitter_predicted_inv_HL": 0.41294449180579346,
+  "crossover_slope": 2.4216329794493587,
+  "crossover_predicted_HL": 2.421632979355242,
+  "near_bang_power_p": 1.0000000000211708,
+  "interpretation": "a_check \u221d (eta_inf-eta)^1 => next aeon emerges radiation-dominated"
+}

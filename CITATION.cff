@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Circular time in a conformal-cyclic cosmology: a well-defined vacuum, what the CMB excludes, and recurrence without repetition"
+authors:
+  - family-names: "Brunton"
+    given-names: "Bradley"
+type: software
+version: "1.0"
+date-released: "2026-12-05"
+repository-code: "https://github.com/BradB808/circular-time-cosmology"
+license: MIT
+keywords:
+  - conformal cyclic cosmology
+  - loop quantum cosmology
+  - closed timelike curves
+  - quantum field theory in curved spacetime
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Circular time in a conformal-cyclic cosmology: a well-defined vacuum, what the CMB excludes, and recurrence without repetition"
+  authors:
+    - family-names: "Brunton"
+      given-names: "Bradley"
+  year: 2026
+  url: "https://github.com/BradB808/circular-time-cosmology"
