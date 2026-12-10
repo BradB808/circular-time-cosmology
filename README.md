@@ -8,10 +8,10 @@ Bradley Brunton, 2026
 [![Simulations](https://github.com/BradB808/circular-time-cosmology/actions/workflows/simulations.yml/badge.svg)](https://github.com/BradB808/circular-time-cosmology/actions/workflows/simulations.yml)
 [![Paper](https://github.com/BradB808/circular-time-cosmology/actions/workflows/paper.yml/badge.svg)](https://github.com/BradB808/circular-time-cosmology/actions/workflows/paper.yml)
 
-- **The paper:** [`paper/circular_time.pdf`](paper/circular_time.pdf) (35 pages), with its LaTeX source.
-- **Machine-checked mathematics:** 153 theorems in Lean 4 with Mathlib, every one depending only on
+- **The paper:** [`paper/circular_time.pdf`](paper/circular_time.pdf) (44 pages), with its LaTeX source.
+- **Machine-checked mathematics:** 202 theorems in Lean 4 with Mathlib, every one depending only on
   Lean's three standard axioms ([`lean/`](lean/)).
-- **Reproducible numbers:** every computed number in the paper comes from one of 17 Python scripts,
+- **Reproducible numbers:** every computed number in the paper comes from one of 20 Python scripts,
   and one command re-runs them all and compares the output with the stored results ([`simulations/`](simulations/)).
 
 This repository exists so that anyone can check the paper independently: rebuild the proofs, re-run
@@ -40,25 +40,46 @@ The construction uses three established ingredients:
    that quantum fields diverge on them. For the simplest kind of field, on the exactly circular model,
    they do not. There is a well-behaved vacuum state, and its energy is finite: about 10⁻¹²⁴ of the
    critical density when carried over to our universe.
-2. **An exact copy of the universe on every loop is ruled out by the CMB.** If each loop had to repeat
-   the last one exactly, the universe's ripples would have to come back unchanged. But the universe's
-   own evolution wears them down, by different amounts on different scales, so an exact copy cannot
-   come back. The measured CMB rules this version out outright, not just as a statistical tension.
-3. **What survives is "recurrence without repetition."** Picture an endless spiral staircase whose
+2. **Each universe is a stretched copy of the last, not a same-size copy.** The hand-over passes on
+   the light that reaches the old universe's far future. Matter turning into light and particles
+   annihilating add to that light, so for the next universe to be identical, its map is the old one
+   magnified by a factor λ (λ⁴ is the ratio of the light at the far future to the light at the
+   bang). An earlier version of this paper said λ = 1; that is true only if nothing turns into light.
+   For our universe λ is at least about 10, and on average at least 66,000 once its black holes
+   evaporate (in that case the hand-over is far from smooth).
+3. **An exact copy of the universe on every loop is ruled out.** The CMB rules it out for any stretch,
+   and when the inherited pattern fades on small scales it is ruled out even without data: a universe
+   that only inherits would have no ripples at all.
+4. **What survives is "recurrence without repetition."** Picture an endless spiral staircase whose
    flights all look alike, with no bottom step and no top step: an endless chain of universes. The
-   paper proves that if this chain has no beginning, every universe must have the same statistics:
-   the same laws and the same overall pattern of ripples, but never the same details. It is like
-   shuffling the same deck forever, where every deal follows the same odds but no hand repeats. The
-   largest-scale patterns carry over almost unchanged (about 97% is inherited at the scale of
-   multipole ℓ ≈ 14 on the sky), while at the scales of the CMB acoustic peaks and below more than
-   96% is new in every universe.
-4. **Quantum mechanics forbids exact copies anyway.** The hand-over from one universe to the next
-   throws information away, and quantum mechanics then forces it to add fresh randomness. Without that
-   fresh randomness, an endless chain would be perfectly smooth, with no galaxies at all.
-5. **What is still missing.** Nobody, including this paper, has explained where the fresh randomness
-   comes from or why its strength is the observed 2 × 10⁻⁹. That is the same gap that inflation fills in
-   standard cosmology. The one sharp test today is that dark energy must be exactly constant
-   (w = −1); current DESI data lean the other way at about 3σ.
+   paper proves that if this chain has no beginning, every universe has the same statistics, the
+   same laws and the same overall pattern of ripples, but never the same details. The data require
+   fresh randomness in every hand-over, and where the hand-over throws information away, quantum
+   mechanics requires it too. What crosses is the pattern in the light. If the old universe's matter
+   simply fades away, that light smears itself out on its way to the far future and almost nothing of
+   the old ripples survives on the scales we observe (about 14% of the power at multipole ℓ ≈ 14,
+   against the 97% an earlier version claimed); if the matter turns into light instead, the old
+   lumps are amplified.
+5. **Entropy does not need to be destroyed.** The heat crosses unchanged, but each universe's map is
+   stretched, so the heat per unit of each universe's own map is the same every time. A fixed patch
+   gains entropy every cycle, and going back in time its entropy shrinks toward zero without ever
+   going negative. This replaces an assumption the earlier version needed (that entropy is somehow
+   removed).
+6. **None of the candidate sources inside the model supplies the fresh randomness.** Each one
+   examined is too faint (by 62 to 113 powers of ten), has the wrong shape, or is far too lumpy. And a universe with black holes
+   hands on a wildly lumpy start unless something smooths it.
+7. **Inflation after every bounce does both jobs.** A short burst of inflation at the start of each
+   universe stretches away what was inherited and supplies new quantum ripples with the observed
+   properties. It predicts the tilt and the gravitational-wave signal of the inflation model used
+   (for the simplest, Starobinsky's, n_s ≈ 0.962–0.965 and r ≈ 0.003–0.004) and predicts that no
+   relics of the previous universe (such as "Hawking points") are visible. The price: the inflaton
+   field must start each universe displaced by about 5.5 reduced Planck masses, and nothing in the
+   model explains why. A quantum effect at the bounce (the trace anomaly) looked as if it might push it
+   there, but on the symmetric bounce its push on the way out is undone on the way in.
+8. **Dark energy.** The hand-over needs only that dark energy settle to a positive constant in the
+   far future. "Exactly constant forever" is needed only by the version without inflation, which
+   cannot supply its own randomness anyway. Current DESI and DES data lean toward evolving dark energy
+   at about 2–3σ, which tests that version, not the hand-over itself.
 
 ## Main results, technically
 
@@ -66,41 +87,50 @@ The construction uses three established ingredients:
 |---|---|---|
 | 1 | **Theorem 1.** On Minkowski space with time periodically identified, the method-of-images vacuum of a free massless scalar is a positive quasi-free state on Kay's F-local algebra; it is locally Hadamard, its singularities lie on the winding null geodesics, and its renormalized stress is the Gott–Li tensor diag(π²/30T⁴, π²/90T⁴, π²/90T⁴, π²/90T⁴). Transported to the observed aeon: 1.1 × 10⁻¹²⁴ of critical. Massive fields: positive and locally Hadamard, but the algebra is not F-local, and the image stress of a scalar heavier than about 2 × 10⁷ GeV would exceed the critical density. | Sec. 3 |
 | 2 | **CCC–LQC seam (Proposition 1).** A loop-quantum bounce glued to the conformal crossover, with a corrected reciprocal hypothesis that recovers Penrose and Tod in the classical limit; conformal defect δτ = 2C₄, C₄ = √π Γ(3/4)/Γ(1/4) = 0.599070. | Sec. 4 |
-| 3 | **Perturbations and α = 1.** Tensor and scalar perturbations cross the classical crossover with unit transfer; the loop-quantum seam adds only a correction c₂(kδτ)² ≈ 4 × 10⁻⁵⁵ at the CMB pivot. On the circle the conformal crossover forces the comoving rescaling α = 1. | Sec. 5 |
-| 4 | **Exclusion.** With deterministic inheritance, α = 1 reduces the Gould–Afshordi periodicity condition to \|T(k)\| = 1 mode by mode, which the observed acoustic peaks violate: exact circular time is excluded. | Sec. 6 |
-| 5 | **Theorem 2, recurrence without repetition.** Because the crossover is (given the matching conditions) a projection, complete positivity forces added noise N(k) > 0. Any endless chain of identical aeons with bounded perturbations then has the stationary spectrum P\* = N/(1 − \|T\|²) in every aeon, reached from any history; with N = 0 it carries no perturbations. Consecutive aeons are correlated with coefficient T(k). The invariant quantum state exists and is unique for \|λ\| < 1, and there is none for \|λ\| ≥ 1. The data are matched if and only if N = (1 − \|T\|²) P_obs. | Sec. 7 |
-| 6 | **Machine-checked steps.** 153 theorems in eight Lean modules; Tables 3 and 4 map each step of the paper to its declaration. | Sec. 10 |
+| 3 | **What crosses, and the stretch.** Tensor perturbations cross with unit transfer. The scalar datum that crosses is the curvature of the radiation on slices of uniform conformal radiation density, ζ = ζ_a + ¼ δ ln ρ_g, frame invariant; the reciprocal hypothesis selects the frame in which ρ_g is uniform. Identical aeons are related by a comoving stretch λ⁴ = m_Σ/m_b (radiation constant at the crossover over that at the bang): λ = 1.11–1.27 from Standard-Model thresholds alone, λ ≥ 9.69 if today's matter converts to radiation, a mean stretch ≥ 6.6 × 10⁴ from the second law if black holes evaporate. | Sec. 5 |
+| 4 | **Exclusion.** Exact repetition with deterministic inheritance is excluded for every stretch: at λ = 1 because \|T(k)\| ≠ 1 where the CMB has power; for λ > 1 because deterministic inheritance then carries no perturbations at all when the transfer dies away on small scales, and forces a steeply falling spectrum when it grows. The transfer of the crossing datum is computed with an Einstein–Boltzmann code: free streaming erases it (0.37 at k = 10⁻³ Mpc⁻¹, 0.028 at 10⁻²), and it exceeds 1 for k < 2.7 × 10⁻⁴ Mpc⁻¹. | Sec. 6 |
+| 5 | **Theorem 2 and Proposition 2, recurrence without repetition.** Where the crossover is a projection (tensor modes under the matching conditions; scalar modes if the new bang is a perfect fluid), complete positivity forces added noise N(k) > 0; the data require it in any case. Every bounded endless chain of identical aeons, with or without stretch, has one stationary spectrum, P\* = Σⱼ Πᵢ t(λⁱk) N(λʲk), reached from any history; with N = 0 it carries no perturbations. | Sec. 7 |
+| 6 | **Theorem 3, entropy by dilation.** Radiation entropy and conformal energy cross unchanged; thermal entropy per own cell recurs; a fixed bundle's entropy grows by λ³ per aeon and tends to 0 toward the past; λ³ ≥ S_Σ/S_b. No entropy is removed (replaces the earlier assumption A7). | Sec. 8 |
+| 7 | **Fresh fluctuations.** No internal source works (conformal vacuum 1.9 × 10⁻¹⁰⁸ at the pivot, de Sitter gravitons 4.8 × 10⁻¹²², shot noise white or too lumpy). Inflation after every bounce supplies the fluctuations and erases a perturbative inheritance; Starobinsky plateau: n_s = 0.962–0.965, r = 0.003–0.004; cost: inflaton displaced by ≈ 5.5 M_P each aeon, unexplained (the trace-anomaly push, 35.2 c_A M_P over half the bounce, cancels over the full symmetric bounce). | Sec. 9 |
+| 8 | **Dark energy.** The crossover needs H → H∞ > 0; a simple zero of 1/a needs w → −1. Leftover dust reappears as a w = −2/3 component, 39.7 ρ_Λ in size for all of today's matter at λ = 1 (negative under Tod's continuation, positive in the loop-quantum seam's reflection; excluded either way). | Sec. 10 |
+| 9 | **Machine-checked steps.** 202 theorems in nine Lean modules; Tables 4–6 map each step of the paper to its declaration. | Sec. 13 |
 
 ## What is not established
 
 Read this before citing the paper. Each item is stated as a named assumption or an open problem in
-Secs. 7 to 9 of the paper.
+Secs. 7 to 12 of the paper.
 
+- **The fresh randomness is not derived from circular time.** In the version that works it comes from
+  inflation after every bounce, whose inflaton must start displaced by about 5.5 reduced Planck masses in
+  every aeon (A17). Nothing in the model explains that starting value; the trace-anomaly push at the
+  bounce cancels over the symmetric bounce.
 - **The loop-quantum seam rests on a contested postulate (A1):** quantum geometry is read in the next
   aeon's own frame. Meissner and Penrose hold that the crossover stays classical. The observable
-  predictions do not depend on this.
-- **The surviving version owes its fluctuations.** The regeneration spectrum N(k) is not derived, so
-  the amplitude A_s and tilt n_s are not predicted. Fluctuations generated only at the seam would have
-  the wrong shape; they must come from processes spread over the previous aeon.
-- **It also rests on three named assumptions:** that the comoving curvature is the quantity that
-  crosses (A15), that the added noise is uncorrelated with earlier aeons (A16), and the matching
-  conditions at the crossover (A13).
+  statements do not depend on this.
+- **What crosses is a choice between two rules (A15).** The paper uses Einstein's equations with the
+  transmitted radiation after the bang; Tod's own Yamabe prescription would hand on no scalar
+  curvature at leading order. Free-streaming radiation's energy flux and anisotropic stress at the
+  bang are not computed.
+- **Without inflation the version needs all matter to become radiation (A7) and still cannot supply
+  its own fluctuations.** With inflation, how massive particles continue through the crossover is open.
 - **On the surviving chain, time is a line of aeons, not a circle.** A literal one-aeon circle
   survives only under a weaker, Deutsch-type standard of self-consistency than the one the vacuum
   satisfies.
-- **Entropy:** that each aeon's entropy is removed before the crossover is assumed (A7), not derived.
 - **Theorem 1 covers free conformal fields on exactly conformally flat backgrounds.** Interacting
   fields and gravitons are open.
-- **Two fragile inputs:** the large-scale numbers in Sec. 7 come from the Eisenstein–Hu transfer
-  function fit and should be confirmed with a Boltzmann code; and dark energy must be exactly a
-  cosmological constant.
+- **Numerical caveats:** the fade transfer is the radiation's energy-density monopole at the far
+  future; its flux and anisotropic stress, of the same order on observable scales, are not included,
+  so the inherited fractions are indicative to a factor of order one. It also omits recombination
+  width, Silk damping and reionisation. The conversion, handover and inflation-erasure numbers use
+  linear theory, and the inflaton's state through the bounce for the largest observable modes is
+  assumed, not derived.
 
 ## Repository layout
 
 ```
 paper/         circular_time.tex, circular_time.pdf, figures/, abstract.txt
-lean/          Lean 4 + Mathlib formalization: 8 modules, 153 theorems, check.sh, AXIOM_AUDIT.txt
-simulations/   17 Python scripts, stored results/ (JSON) and figures/, reproduce.py
+lean/          Lean 4 + Mathlib formalization: 9 modules, 202 theorems, check.sh, AXIOM_AUDIT.txt
+simulations/   20 Python scripts, stored results/ (JSON) and figures/, reproduce.py
 .github/       automatic checks run on every push (proofs, simulations, paper)
 ```
 
@@ -109,9 +139,12 @@ simulations/   17 Python scripts, stored results/ (JSON) and figures/, reproduce
 | Sec. 2 | Geometry of the identification | `Geometry` | `ccc_crossover.py`, `joint_aeon.py`, `validate_single_cycle.py`, `stability_longrun.py`, `lambda_threshold.py` |
 | Sec. 3 | Quantum vacuum on the time circle (Theorem 1) | `StateTheorem`, `PointSplit`, `VacuumStress` | `vacuum_state_theorem.py`, `lorentzian_stress.py`, `verify_conformal_Tmunu_formula.py`, `thermal_stress.py`, `circular_time_magnitude.py`, `massive_cylinder_stress.py`, `verify_massive_cylinder.py` |
 | Sec. 4 | CCC–LQC seam junction | `Seam` | `seam_crossing.py`, `anisotropy_bounce.py` |
-| Sec. 5 | Perturbation transfer, α = 1 | `Perturbations`, `Seam` | `seam_perturbation_numbers.py` |
-| Sec. 6 | Confrontation with data | `Data` | (uses the published spectra) |
-| Sec. 7 | Recurrence without repetition (Theorem 2) | `Recurrence` | `statistical_loop.py` |
+| Sec. 5 | Perturbation transfer, the stretch λ | `Perturbations`, `Seam`, `Dilation` | `seam_perturbation_numbers.py`, `aeon_budget.py` |
+| Sec. 6 | Confrontation with data | `Data`, `Dilation` | `fade_transfer.py` |
+| Sec. 7 | Recurrence without repetition (Theorem 2, Proposition 2) | `Recurrence`, `Dilation` | `statistical_loop.py`, `fade_transfer.py`, `aeon_budget.py` |
+| Sec. 8 | Entropy by dilation (Theorem 3) | `Dilation` | `aeon_budget.py` |
+| Sec. 9 | Where the fresh fluctuations come from | `Dilation` | `aeon_budget.py`, `inflation_after_bounce.py` |
+| Sec. 10 | What the dark energy must do | `Dilation` | `aeon_budget.py` |
 
 `simulations/lqc_core.py` holds the loop-quantum Friedmann system and integrator that several
 scripts share. [`simulations/README.md`](simulations/README.md) lists every script with what it
@@ -128,17 +161,17 @@ cd lean
 bash check.sh
 ```
 
-This downloads the prebuilt Mathlib library (about 1 GB), builds all eight modules, confirms that
+This downloads the prebuilt Mathlib library (about 1 GB), builds all nine modules, confirms that
 every theorem is in the axiom audit, and checks that every theorem depends only on `propext`,
 `Classical.choice` and `Quot.sound`. A `sorry` or a new axiom would show up in the audit and fail the
 check. The expected last line is:
 
 ```
-OK: 153 theorems build and depend only on propext, Classical.choice and Quot.sound.
+OK: 202 theorems build and depend only on propext, Classical.choice and Quot.sound.
 ```
 
 Lean checks mathematics, not physics. Physical inputs such as Huygens' principle, measured data and
-effective loop quantum cosmology enter the theorems as explicit hypotheses, never as axioms. Sec. 10
+effective loop quantum cosmology enter the theorems as explicit hypotheses, never as axioms. Sec. 13
 of the paper lists what is formalized and what is not.
 
 ### 2. The numbers
@@ -149,7 +182,7 @@ You need Python 3.15. The stored results were made with the versions in `simulat
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r simulations/requirements.txt
-python simulations/reproduce.py            # all 17 scripts, about 15 minutes
+python simulations/reproduce.py            # all 20 scripts, about 16 minutes
 python simulations/reproduce.py --quick    # skips the 3 slowest, about 3 minutes
 ```
 
@@ -157,8 +190,9 @@ python simulations/reproduce.py --quick    # skips the 3 slowest, about 3 minute
 overwritten. It then compares every number with the stored `simulations/results/*.json`:
 
 - Physical quantities must agree to a relative tolerance of 10⁻⁶, however small they are.
-  The two scripts built on long numerical integrations (`seam_crossing.py`,
-  `seam_perturbation_numbers.py`) are compared to 10⁻⁴, because their last digits depend on the
+  The scripts built on long numerical integrations (`seam_crossing.py`,
+  `seam_perturbation_numbers.py`, `fade_transfer.py`, `aeon_budget.py`,
+  `inflation_after_bounce.py`) are compared to 10⁻⁴, because their last digits depend on the
   machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
 - Measures of numerical error, which depend on the machine's rounding, may differ by up to 10⁻⁶.
 - Scripts that write no JSON are checked by their exit status and their PASS markers.
@@ -179,7 +213,7 @@ The source is plain ASCII LaTeX with standard packages, so `pdflatex` (run twice
 On every push to `main`, GitHub Actions repeats all three checks on a clean Ubuntu machine:
 
 - `lean.yml` builds the proofs from scratch and verifies the audit.
-- `simulations.yml` re-runs all 17 scripts and compares the results.
+- `simulations.yml` re-runs all 20 scripts and compares the results.
 - `paper.yml` compiles the paper.
 
 ## Citing
@@ -209,4 +243,4 @@ As stated in the paper, its derivations, scripts, Lean proofs and text were deve
 use of an AI system (Claude, Anthropic), which also carried out internal review passes. Those passes
 are not independent peer review, which is one reason this repository makes every step checkable.
 Statements described as machine-checked correspond to the Lean declarations listed in the paper's
-Tables 3 and 4. The author takes full responsibility for the content.
+Tables 4, 5 and 6. The author takes full responsibility for the content.

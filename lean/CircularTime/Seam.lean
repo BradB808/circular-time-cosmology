@@ -18,8 +18,9 @@ Formalized here:
 * `Hdot_general`              — the same `Ḣ` and `a''/a` for any LQC radiation solution.
 * `seam_halfwidth`            — the proper-time half-width `t_B √(1/6ε - 1)`.
 * `aeonMap_*`                 — Tod's aeon map, the invariant `mΛ` and the fixed point `c₁ = (Λ/m)^{1/4}`.
-* `alpha_eq_one`, `dilation_free_without_A3`, `aeonMap_drift` — Eq. (alpha): the final algebraic step of
-  `α = 1` on the circle, and the drifting tower an open chain admits.
+* `alpha_eq_one`, `dilation_free_without_A3`, `aeonMap_drift` — the final algebraic step of `α = 1`
+  when the radiation constant is the same at the bang and at the crossover, and the drifting tower an
+  open chain admits. In general the stretch is `λ⁴ = m_Σ/m_b` (`Dilation.dilation_law`).
 * `late_time_rate_pos_iff`    — the LQC inequality `ρ_Λ < ρ_c` for a de Sitter future.
 * `poch_ratio`, `primitive_coeff`, `hasDerivAt_primitive` — the ₂F₁(-1/4, 1/2; 3/4; x) primitive of the
   conformal-time integral reduces to a Pochhammer identity.
@@ -266,11 +267,11 @@ theorem aeonMap_drift {m Λ lam : ℝ} (hm : 0 < m) (hΛ : 0 < Λ) (hlam : 0 < l
   · field_simp
   · field_simp
 
-/-- **The final algebraic step of `α = 1`** (paper, Eq. (alpha)). Under a dilation twist
-`x ↦ λx`, `a ↦ a/λ` the seam mass scales as `m ↦ m/λ⁴`; requiring the *separate* recurrence of `m`
-on the circle is the hypothesis `m/λ⁴ = m` (Tod's map (A4) with recurrence of the physical `Λ` gives
-`m_check = m_hat`), which forces `λ⁴ = 1`, hence `λ = 1` for `λ > 0`. (That the dilation acts this way,
-and that `α = λ`, is physics stated in the paper, not formalized.) -/
+/-- **The special case `α = 1`.** Under a dilation twist `x ↦ λx`, `a ↦ a/λ` the radiation constant
+scales as `m ↦ m/λ⁴`. If one and the same `m` holds at the bang and at the crossover, the hypothesis
+is `m/λ⁴ = m`, which forces `λ = 1`. When matter turns into radiation, or particle species annihilate,
+the crossover value `m_Σ` differs from the bang value `m_b` and the stretch is `λ⁴ = m_Σ/m_b`
+(`Dilation.dilation_law`); the paper's earlier claim that `α = 1` always holds used one `m` for both. -/
 theorem alpha_eq_one {m lam : ℝ} (hm : m ≠ 0) (hlam : 0 < lam) (h : m / lam ^ 4 = m) :
     lam = 1 := by
   have hl4 : lam ^ 4 ≠ 0 := by positivity

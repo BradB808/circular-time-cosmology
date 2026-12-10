@@ -34,7 +34,7 @@ a well-defined vacuum, what the CMB excludes,\\
 and recurrence without repetition}}
 
 \author{Bradley Brunton}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -56,30 +56,35 @@ $\diag(\pi^{2}/30T^{4},\pi^{2}/90T^{4},\pi^{2}/90T^{4},\pi^{2}/90T^{4})$.
 Positivity is an instance of group averaging and the frequency-shell structure was
 found by Sushkov; what is added is the state on Kay's algebra and its local Hadamard
 property. Transported conformally to the observed aeon, the induced radiation-like
-density is $1.1\times10^{-124}$ of critical. Massive fields give a positive,
-locally Hadamard state on an algebra that is not F-local, and the image stress of a
-scalar heavier than about $2\times10^{7}$~GeV would exceed the critical density. On the cosmological side, a loop-quantum
-correction to the reciprocal hypothesis recovers Penrose and Tod in the classical
-limit, and on the circle the conformal crossover selects the fixed point of the
-aeon map and forces the comoving rescaling $\alpha=1$. With deterministic transfer of perturbations
-around the loop, $\alpha=1$ requires the intra-aeon transfer function to satisfy
-$|T(k)|=1$ mode by mode, which the observed
-acoustic peaks exclude, so exact circular time with deterministic inheritance is
-ruled out. What survives is recurrence without repetition. Because the classical
-crossover is, given the matching conditions, a projection, complete positivity forces any quantum crossover to add
-fluctuations to every mode, so exact deterministic recurrence is inconsistent with
-quantum mechanics as well as with the data. I prove that an endless chain of
-identical aeons, with no first and no last, on which time is a line rather than a
-circle, then has the same perturbation
-statistics in every aeon, $P_{*}=N/(1-|T|^{2})$, reached from any history, while
-without added fluctuations it would carry no perturbations at all; consecutive aeons
-are correlated with coefficient $T(k)$, so each aeon inherits its largest-scale
-pattern and redraws nearly all of its finer structure. This version is consistent
-with the data if the comoving curvature is the variable that crosses and the added
-spectrum is $N=(1-|T|^{2})P_{\mathrm{obs}}$; it predicts $w=-1$ and $r>0$ of unspecified size, but the
-origin and amplitude of $N$ are not derived, and a literal circle survives only under
-a state-level, Deutsch-type standard of consistency. The algebraic and analytic
-steps, 153 theorems in all, are machine-checked in Lean~4 with Mathlib, and every
+density is $1.1\times10^{-124}$ of critical. Massive fields give a positive, locally
+Hadamard state on an algebra that is not F-local, and the image stress of a scalar
+heavier than about $2\times10^{7}$~GeV would exceed the critical density. On the
+cosmological side, a loop-quantum correction to the reciprocal hypothesis recovers
+Penrose and Tod in the classical limit. The crossover hands each aeon the radiation that
+reaches the previous aeon's future infinity, so identical aeons are related by a comoving
+stretch $\lambda$, with $\lambda^{4}$ the ratio of the radiation constants at the crossover
+and at the bang: $\lambda\geq9.7$ if our aeon's matter becomes radiation, and by the second
+law a mean stretch of at least $6.6\times10^{4}$ if its black holes evaporate. The scalar datum that crosses
+is the curvature of that radiation on uniform-density slices; free streaming erases it on
+scales $k\gtrsim10^{-3}~\mathrm{Mpc}^{-1}$ in an aeon whose matter disappears, and
+conversion of clumped matter with its energy conserved amplifies it. Exact repetition with deterministic inheritance is excluded for
+every stretch, and where the classical crossover is a projection, as it is for tensor
+modes under the matching conditions and for scalar modes if the new bang is a perfect fluid,
+complete positivity forces any quantum crossover to add fluctuations to those modes. I prove that an endless chain of identical aeons, with no first and no last, on
+which time is a line rather than a circle, then has the same perturbation statistics in
+every aeon, reached from any history, and that no entropy has to be removed: radiation
+entropy crosses unchanged, the entropy per comoving cell of each aeon recurs, and the
+entropy of a fixed bundle of world lines grows by $\lambda^{3}$ per aeon and tends to
+zero toward the past. None of the sources examined inside the model supplies the fresh
+fluctuations: each is too faint by 62 to 113 orders of magnitude, too blue or too lumpy, and
+an aeon with evaporating black holes hands on a non-perturbative bang. Inflation after
+every bounce supplies the fluctuations and, for an inheritance that is perturbative, the
+erasure, predicts the plateau's $n_{s}$
+and $r$ ($0.962$ to $0.965$ and $0.003$ to $0.004$ for Starobinsky) and the absence of
+conformal-cyclic relics, and needs only that the dark energy settle to a positive
+constant; its cost is an inflaton displaced by about 5.5 reduced Planck masses at the
+start of every aeon, which nothing in the model supplies. The algebraic and analytic
+steps, 202 theorems in all, are machine-checked in Lean~4 with Mathlib, and every
 computed number is produced by an accompanying script.
 \end{abstract}
 
@@ -98,8 +103,9 @@ that increases everywhere on a circle cannot exist; the question this paper asks
 is which parts of the picture survive being made precise. The answer reached here is
 that the staircase survives as an endless one rather than a closed one: in the version
 consistent with the data, time is a line of identical aeons with no first and no last
-step, on which the regress is made uniform rather than removed, and only the
-statistics of each step repeat.
+step, on which the regress is made uniform rather than removed, only the statistics of
+each step repeat, and each step has to be redrawn by fresh fluctuations that the
+staircase does not supply by itself.
 
 Penrose's conformal cyclic cosmology joins an unending sequence of aeons by
 identifying, conformally, the spacelike future infinity of each aeon with the big
@@ -140,21 +146,28 @@ give a positive state on a non-F-local algebra, and the image-stress envelope of
 heavy scalars would exceed critical. (2) A loop-quantum bounce can be glued to the
 conformal crossover, with a corrected reciprocal hypothesis that recovers
 Penrose--Tod in the classical limit; the existence of a physical bounce at the seam
-rests on the contested postulate A1 (Sec.~\ref{sec:seam}). (3) Linear
-perturbations pass the classical crossover with unit transfer functions, and on the
-circle the conformal crossover forces the comoving rescaling $\alpha=1$
-(Sec.~\ref{sec:perturbations}). (4) With deterministic transfer around the loop,
-$\alpha=1$ requires $|T(k)|=1$ mode by mode, which the observed spectrum excludes
-given the computed intra-aeon transfer (Sec.~\ref{sec:data}). (5) What survives is
-recurrence without repetition: because, given the matching postulate A13, the
-crossover is a projection, quantum mechanics forces it to add fluctuations, and an endless chain of identical aeons then
-has the same perturbation statistics in every aeon while no history repeats
-(Theorem~\ref{thm:recurrence}, Sec.~\ref{sec:recurrence}); on that chain time is a
-line rather than a circle, and result (1), which concerns the literal circle, is not
-needed; this version is consistent
-with the data at the price of a regeneration spectrum that is not derived. (6) The
-algebraic and analytic steps of (1) to (5) are machine-checked in Lean~4, with what
-is and is not formalized listed in Sec.~\ref{sec:lean}.
+rests on the contested postulate A1 (Sec.~\ref{sec:seam}). (3) Tensor perturbations
+pass the classical crossover with unit transfer; the scalar datum that crosses is the
+curvature of the radiation on uniform-density slices; and identical aeons are related by
+a comoving stretch $\lambda^{4}=m_{\Sigma}/m_{b}$, which an earlier version of this paper
+set to one (Sec.~\ref{sec:perturbations}). (4) With deterministic inheritance exact
+repetition is excluded for every stretch: by the observed spectrum, and for $\lambda>1$
+with a transfer that dies away on small scales even without it (Sec.~\ref{sec:data}). (5) What survives is recurrence without
+repetition: where the crossover is a projection, for tensors given the matching postulate
+A13 and for scalars if the new bang is a perfect fluid, quantum mechanics forces it to add
+fluctuations, the data require them in any case, and an endless chain of identical aeons
+then has the same perturbation statistics in every aeon while no history repeats
+(Theorem~\ref{thm:recurrence}, Proposition~\ref{prop:stretched},
+Sec.~\ref{sec:recurrence}); on that chain time is a line rather than a circle, and result
+(1), which concerns the literal circle, is not needed. (6) No entropy has to be removed:
+it is diluted by the stretch, and the second law bounds the stretch from below
+(Theorem~\ref{thm:entropy}, Sec.~\ref{sec:entropy}). (7) None of the sources examined inside
+the model supplies the fresh fluctuations or erases what an aeon hands on; inflation after every
+bounce does both, at the price of an inflaton displacement in every aeon that the model
+does not explain (Sec.~\ref{sec:fresh}); and the crossover needs only that the dark energy
+settle to a positive constant (Sec.~\ref{sec:darkenergy}). (8) The algebraic and analytic
+steps of (1) to (7) are machine-checked in Lean~4, with what is and is not formalized
+listed in Sec.~\ref{sec:lean}.
 
 \emph{Relation to prior work.} At the background level the crossover in Friedmann
 variables was worked by Tod \cite{Tod2015}, with explicit power-series solutions
@@ -181,7 +194,10 @@ that of Anguige and Tod \cite{AnguigeTod1999}. Two positions are engaged directl
 Meissner and Penrose hold that the crossover remains classical, which the seam
 construction contradicts at the Planck scale while agreeing at every observable
 scale; and Gould and Afshordi fit the comoving rescaling $\alpha$, which the conformal
-crossover on the circle fixes to unity.
+crossover fixes to the stretch $\lambda^{4}=m_{\Sigma}/m_{b}$, on the other side of unity
+from their fit. The entropy argument has the logical form of Steinhardt and Turok's
+cyclic model \cite{SteinhardtTurok2002}, and the inflationary completion meets cyclic
+inflation \cite{BiswasAlexander2009}.
 
 % ============================================================
 \section{Geometry of the identification}
@@ -230,10 +246,12 @@ de~Sitter aeon has $\hat a\propto(\eta_{\infty}-\eta)^{-1}$, so the reciprocal m
 $\check a=1/\hat a$ is linear in conformal time, the radiation law: the de~Sitter
 future is recycled into a radiation-dominated bang. For a constant equation of state
 the reciprocal is $\check a\propto(\eta_{\infty}-\eta)^{-2/(1+3w)}$, which is linear
-only for $w=-1$; a confirmed $w\neq-1$ would therefore remove the radiation bang.
-DESI DR2 prefers evolving dark energy over a cosmological constant at $3.1\sigma$
-for BAO with the CMB and at $2.8$ to $4.2\sigma$ when supernovae are added
-\cite{DESI2025}; this is the construction's live observational test.
+only for $w=-1$; a dark energy whose equation of state stays away from $-1$ for ever
+would therefore remove the radiation bang, while one that evolves today but settles to a
+positive constant would not, at leading order (Sec.~\ref{sec:darkenergy}). DESI DR2 prefers evolving dark
+energy over a cosmological constant at $3.1\sigma$ for BAO with the CMB and at $2.8$ to
+$4.2\sigma$ when supernovae are added \cite{DESI2025}; this tests the version of the
+construction that takes $\Lambda$ to be exactly constant.
 Figure~\ref{fig:crossover} shows the finite conformal lifetime and the reciprocal
 map.
 
@@ -828,9 +846,12 @@ $a_{\mathrm{LQC}}/a_{\mathrm{cl}}={}_{2}F_{1}(-\tfrac14,\tfrac12;\tfrac34;(\aB/a
 \subsection{The corrected reciprocal hypothesis and the aeon map}
 
 Tod's reciprocal map $\check a=-c_{1}^{-2}/\hat a$ carries the previous aeon's
-de~Sitter future into the present aeon's radiation bang; since only $a^{2}$ enters
-the metric, the sign is a gauge reflection, and I compare with the
-everywhere-positive loop-quantum $a$ in the reflection gauge. On the past-side
+de~Sitter future into the present aeon's radiation bang. For radiation and $\Lambda$,
+whose terms in the conformal Friedmann equation carry even powers of the scale factor,
+the sign is immaterial, and I compare with the everywhere-positive loop-quantum $a$ in
+the reflection gauge; for a term with an odd power, such as leftover dust, the
+continuation of Tod's classical map and this reflection give images of opposite sign
+(Sec.~\ref{sec:darkenergy}). On the past-side
 overlap the reciprocal hypothesis holds in the corrected form
 \begin{equation}
 \Ohat\Ocheck=-\left(1+\frac{\rho_{\mathrm{check}}}{6\rhoc}+\cdots\right),
@@ -850,7 +871,10 @@ m_{\mathrm{check}}\Lambda_{\mathrm{check}}=m_{\mathrm{hat}}\Lambda_{\mathrm{hat}
 with the fixed point $m_{\mathrm{check}}=m_{\mathrm{hat}}$,
 $\Lambda_{\mathrm{check}}=\Lambda_{\mathrm{hat}}$ if and only if
 $c_{1}=(\Lambda_{\mathrm{hat}}/m_{\mathrm{hat}})^{1/4}$, cross-checked against Markwell
-and Stevens \cite{MarkwellStevens2023} Eq.~(12). The bare map is Tod's for every
+and Stevens \cite{MarkwellStevens2023} Eq.~(12). Here $m_{\mathrm{hat}}$ is the hat
+aeon's radiation constant $\rho a^{4}$ near $\Sigma$, which differs from its value at
+the bang whenever matter turns into radiation or particle species annihilate;
+Sec.~\ref{sec:alpha} draws the consequence. The bare map is Tod's for every
 $\rhoc$: $\rhoc$ enters the dynamics only through the correction term of
 Eq.~\eqref{eq:deviation}, which vanishes in both asymptotic regimes that define the
 map, so requiring the check aeon to be a loop-quantum solution imposes no new
@@ -1002,7 +1026,7 @@ regime $\rho\sim\rhoc$ is read in the check aeon's frame while the same region i
 low-curvature de~Sitter in the hat frame, is A1, discussed in Sec.~\ref{sec:scope}.
 
 % ============================================================
-\section{Perturbation transfer and the derivation of $\alpha$}
+\section{Perturbation transfer and the stretch between aeons}
 \label{sec:perturbations}
 
 I now carry linear perturbations across the crossover. The background matching is
@@ -1012,9 +1036,11 @@ Gould and Afshordi \cite{GouldAfshordi2019} imposes a power-spectrum consistency
 condition with a freeze-through assumed rather than derived. I am not aware of a
 published derivation of scalar and tensor transfer functions for planar modes across
 a Penrose crossover; Meissner and Penrose treat a different perturbation sector,
-discussed below. The tensor and scalar transfer functions are unity at the classical
-level, and the loop-quantum seam adds only a Planck-suppressed correction. The mode
-machinery is standard \cite{Baumann2009}.
+discussed below. The tensor transfer function is unity at the classical level; the
+scalar datum that crosses is the curvature on slices of uniform conformal radiation
+density, which is continuous through the crossover but is not the comoving curvature
+of the matter; and the loop-quantum seam adds only a Planck-suppressed correction.
+The mode machinery is standard \cite{Baumann2009}.
 
 \subsection{The classical crossover}
 
@@ -1049,18 +1075,58 @@ $\Sigma$ with $(h,h')=(0,0)$ although its canonical momentum $\hat a^{2}h'$ stay
 finite, so the classical crossover does not transmit the information that branch
 carries. This matters in Sec.~\ref{sec:survives}.
 
-The scalar sector follows from Tod's free-data map. Perturbing the future-infinity
-3-metric as $\hat a_{ij}=\bar a^{2}e^{2\zeta(x)}\delta_{ij}$, his Eq.~(28),
-$\check a_{ij}=2H\phi_{1}^{2}\hat a_{ij}$, is multiplication by a constant, and by
-Anguige and Tod \cite{AnguigeTod1999} the 3-metric is the only free datum of a
-radiation isotropic bang, so the new aeon's scalar initial data is
-$\check a_{ij}=\mathrm{const}\times\bar a^{2}(1+2\zeta)\delta_{ij}$, giving
-$\zeta_{\mathrm{check}}=\zeta_{\mathrm{hat}}$ and $T_{\zeta}(k)=1$ with no comoving
-rescaling. This derives the freeze-through that Gould and Afshordi assumed. The first
-correction from Tod's Eqs.~(29)--(30),
+The scalar sector needs more care, because the conformal factor of Tod's free data
+$\hat a_{ij}$ is not gauge invariant: in his synchronous construction a shift of the
+late-time slice $t\to t-\chi(x)$ rescales $\hat a_{ij}$ by $e^{2H\chi}$, and his own
+prescription fixes it by a Yamabe condition that removes it for a scalar perturbation
+of a flat $\Sigma$ \cite{Tod2015}. What crosses is fixed instead by the matter. Near
+$\Sigma$ the hat aeon contains conformally invariant radiation and $\Lambda$. For such
+radiation $\Omega^{2}T_{ab}$ is conserved in every frame of the conformal class, so the
+bridging-frame density $\rho_{g}=\Ohat^{4}\hat\rho$ is continuous through $\Sigma$, and
+so is the kinetic datum $f(x,p_{i})$ of free-streaming radiation. Write the bridging
+metric near $\Sigma$ as $g=d\tau^{2}-a_{ij}dx^{i}dx^{j}$ and let Einstein's equations,
+with the same $G$ and $\Lambda$ and the transmitted radiation as matter, hold on the
+check side. At leading order the Friedmann constraint gives $\Ocheck=\omega(x)\tau$
+with $\omega^{2}=(8\pi G/3)\rho_{g}$ (\lean{Dilation.check_friedmann_iff}); proper time
+is $t=\omega\tau^{2}/2$, the check-side density $\rho_{g}/\Ocheck^{4}=3/(32\pi Gt^{2})$
+is uniform on constant-$t$ slices, and the 3-metric on them is $2t\,\omega\,a_{ij}$.
+The new aeon's curvature perturbation on uniform-density slices is therefore
+\begin{equation}
+\zeta_{\mathrm{check}}=\zeta_{a}+\tfrac14\,\delta\ln\rho_{g},
+\qquad
+\zeta_{a}=\tfrac16\,\delta\ln\det a_{ij},
+\label{eq:zetacross}
+\end{equation}
+which is unchanged by a change of bridging frame, $a_{ij}\to\vartheta^{2}a_{ij}$,
+$\rho_{g}\to\vartheta^{-4}\rho_{g}$ (\lean{Dilation.zeta_check},
+\lean{Dilation.zeta_frame_invariant}). In the hat aeon's Newtonian gauge it is
+$\zeta_{r}=-\phi+\delta_{r}/4$, the curvature perturbation of the radiation on slices
+of uniform radiation density, evaluated at $\Sigma$. The reciprocal hypothesis
+$\Ohat\Ocheck=-1$, with $\Ohat^{-1}=-H_{\Lambda}\tau$ at leading order ($\tau<0$ before
+$\Sigma$), holds if and only if $\omega=H_{\Lambda}$, that is $8\pi G\rho_{g}=\Lambda$
+(\lean{Dilation.reciprocal_iff}, \lean{Dilation.reciprocal_frame_density}): it selects
+the bridging frame in which the conformal radiation density is uniform, and in that
+frame $\zeta_{a}$ itself is the transmitted datum. This replaces the reading of Tod's
+Eq.~(28), $\check a_{ij}=2H\phi_{1}^{2}\hat a_{ij}$, as unit transfer of $\zeta$ in an
+earlier version of this paper: that equation holds in the gauge in which $\phi_{1}$ is
+constant, and applied with Tod's Yamabe choice it gives $\zeta_{\mathrm{check}}=0$ at
+leading order, the scalar reappearing as a spatially varying effective cosmological
+term with $\delta\Lambda/\Lambda=4\zeta_{r}$. The two rules agree for the background and
+for tensors and disagree for scalars; I adopt the one in which the transmitted
+radiation obeys Einstein's equations after the bang (A15). Its datum is not the
+comoving curvature $\mathcal{R}$ of the matter: in the matter-comoving synchronous
+frame $\zeta_{a}=\mathcal{R}$, but there the second term of Eq.~\eqref{eq:zetacross}
+does not vanish. The rule comes with two conditions. At leading order the check-side
+equations require the radiation's energy flux and anisotropic stress relative to
+$\Sigma$ to vanish there, and free-streaming radiation carries both: the flux is a
+decaying-mode admixture of the next aeon, and in a classical isotropic
+Einstein--Vlasov bang, whose free datum is the limiting distribution function
+\cite{AnguigeTod1999}, an anisotropic stress is not erased but shifts the transmitted
+3-metric, by an amount that depends on how far the radiation isotropizes. Neither
+adds fresh fluctuations; both are deterministic corrections to the transfer that are
+not computed here. The first correction from Tod's Eqs.~(29)--(30),
 $\check b_{ij}=4\partial_{i}\partial_{j}\zeta-2\delta_{ij}\nabla^{2}\zeta$, is
-deterministic radiation-era evolution rather than a transfer term, and its
-trace-free part is a small initial anisotropic stress of order $k^{2}\zeta$. The
+deterministic radiation-era evolution rather than a transfer term, and the
 decaying-mode tensor data $c_{ij}$ in Tod's expansion cannot enter a perfect-fluid
 bang \cite{AnguigeTod1999}.
 
@@ -1104,42 +1170,72 @@ $3.75\times10^{-55}$ at the CMB pivot $k=0.05~\mathrm{Mpc}^{-1}$ and
 $1.5\times10^{-50}$ at $k=10~\mathrm{Mpc}^{-1}$; it reaches one percent only at
 $k=8.2\times10^{24}~\mathrm{Mpc}^{-1}$, a factor 36 below the comoving Planck
 wavenumber $2\pi\aB/\ell_{\mathrm{Pl}}$ at the bounce. No observable mode is
-affected. The scalar order-$(k\delta\tau)^{2}$ seam coefficient is blocked, since the
+affected. These numbers take the bang's radiation constant to be today's; the particle
+thresholds of Sec.~\ref{sec:alpha} lower it by a factor $2.58$, which shrinks $\aB$ by
+$2.58^{1/4}=1.27$ and stretches $\delta\tau$ by the same factor, changing none of the
+conclusions; with inflation after the bounce (Sec.~\ref{sec:fresh}) the seam is no longer
+thin. The scalar order-$(k\delta\tau)^{2}$ seam coefficient is blocked, since the
 fluid Mukhanov--Sasaki variable is singular at the bounce where $H=0$ and the
 dressed-metric scalar equation is derived for scalar-field matter. What is derivable
 is the $k\to0$ limit, where each long-wavelength patch is an exact loop-quantum
 radiation cosmology with a conserved amplitude through the bounce, so
 $T_{\zeta,\mathrm{seam}}(k\to0)=1$.
 
-\subsection{The derivation of $\alpha$}
+\subsection{The stretch between aeons}
+\label{sec:alpha}
 
 Gould and Afshordi \cite{GouldAfshordi2019} match the bang 3-metric to the
-future-infinity 3-metric up to a comoving rescaling $\alpha$ per lap,
+future-infinity 3-metric up to a comoving rescaling per lap,
 $g_{ij}(\alpha x)|_{\mathrm{bang}}\propto g_{ij}(x)|_{\infty}$, and estimate
 $\alpha\approx0.007$ from the spectral slope at the pivot. Periodicity alone does not
-fix $\alpha$: their periodic-time model is itself a circle with $\alpha$ free. The
-conformal crossover does. Tod's crossover (A4), $\check g_{ab}=\Ohat^{-4}\hat g_{ab}$,
-and the free-data map act pointwise in comoving coordinates, so the crossover itself
-rescales no comoving scale, and the aeon map Eq.~\eqref{eq:aeonmap} gives
-$m_{\mathrm{check}}=\Lambda_{\mathrm{hat}}c_{1}^{-4}$. Recurrence of the physical
-$\Lambda$ fixes $c_{1}=(\Lambda/m)^{1/4}$, so $m_{\mathrm{check}}=m_{\mathrm{hat}}$ in
-the bridging coordinates, and an identification twisted by a dilation
-$(\mathbf{x},\eta,a)\to(\lambda\mathbf{x},\lambda\eta,a/\lambda)$, which leaves
-$\Lambda$ invariant and rescales $m\to m/\lambda^{4}$, maps the check aeon
-isometrically onto the hat aeon only if $\lambda^{4}=1$. Hence
+fix the rescaling: their periodic-time model is itself a circle with $\alpha$ free.
+The conformal crossover does, once one keeps track of which radiation crosses. Tod's
+crossover (A4), $\check g_{ab}=\Ohat^{-4}\hat g_{ab}$, and the free-data map act
+pointwise in comoving coordinates, so the crossover itself rescales no comoving scale.
+By the continuity of $\rho_{g}$ the next bang's radiation constant in the bridging
+coordinates is the old aeon's radiation constant at $\Sigma$, $m_{\Sigma}$; in
+Eq.~\eqref{eq:aeonmap} this is the same as $c_{1}^{4}=\Lambda/m_{\Sigma}$, which is also
+the condition for $\Lambda$ to recur (\lean{Dilation.check_radiation_eq_late}). An identification twisted by a dilation
+$(\mathbf{x},\eta,a)\to(\lambda\mathbf{x},\lambda\eta,a/\lambda)$ leaves $\Lambda$
+invariant and rescales $m\to m/\lambda^{4}$. For the new aeon, written in its own
+coordinates, to be identical to the old one, with radiation constant $m_{b}$ at its
+bang, the stretch must therefore be
 \begin{equation}
-\alpha=1 .
+\lambda^{4}=\frac{m_{\Sigma}}{m_{b}}
 \label{eq:alpha}
 \end{equation}
-The final algebraic step is machine-checked (\lean{Seam.alpha_eq_one}). An open chain
-of aeons behaves differently: through its free constant $c_{1}$, Tod's map admits a
-tower in which $m\to m/\lambda^{4}$ and $\Lambda\to\Lambda\lambda^{4}$ from lap to lap,
-preserving only the invariant $m\Lambda$ (\lean{Seam.aeonMap_drift}), and $\alpha$ is
-then not fixed; but such a chain has a drifting physical $\Lambda$, so its aeons are
-not identical. The endless chain of Sec.~\ref{sec:recurrence} is not of this kind: A3
-excludes the drift. That the physical $\Lambda$, the seam mass and the constants that enter the
-transfer function are common to all aeons is assumption A3, needed for the endless
-chain of Sec.~\ref{sec:recurrence}.
+(\lean{Dilation.dilation_law}). A mode $k'$ of the new aeon is the mode $\lambda k'$
+of the old one: the old pattern is magnified by $\lambda$. An earlier version of this
+paper obtained $\alpha=1$ by using one radiation constant for the whole aeon,
+$m_{\Sigma}=m_{b}$; Eq.~\eqref{eq:alpha} reduces to it exactly then
+(\lean{Dilation.dilation_eq_one_iff}, \lean{Seam.alpha_eq_one}), and that equality
+fails in any aeon in which matter becomes radiation or particle species annihilate.
+When all of the aeon's energy is radiation again at $\Sigma$ and energy is conserved,
+the radiation constant can only have grown, so $\lambda>1$
+(\lean{Dilation.dilation_gt_one}, \lean{Dilation.dilation_floor}); the second law gives
+the same inequality independently (Sec.~\ref{sec:entropy}). For our aeon
+(\code{aeon_budget.py}, \code{fade_transfer.py}), the annihilations of the Standard
+Model alone, with $g_{*}=106.75$ at the bang and entropy conserved, raise $m$ by a
+factor $2.58$, so $\lambda=1.11$ if only the photons are still radiation at $\Sigma$ and
+$1.17$ if the lightest neutrino is massless ($1.27$ if all three neutrino species were,
+which neutrino oscillations exclude). Converting today's matter into
+radiation with its energy conserved gives
+$\lambda^{4}\geq2.58\,(1+\Omega_{m}/\Omega_{r})=8.8\times10^{3}$, that is
+$\lambda\geq9.69$, and conversion at a later scale factor $a_{e}$ gives more, since
+radiation emitted at $a_{e}$ carries conformal energy $a_{e}$ times its physical energy
+($\lambda=7.65$, $13.6$, $24.2$ and $76.5$ for $a_{e}=1$, $10$, $10^{2}$ and $10^{4}$
+before the threshold factor). If the aeon's black holes evaporate, the second law
+raises the floor on the mean stretch, defined by the mean radiation constant at $\Sigma$,
+to $6.6\times10^{4}$ (Sec.~\ref{sec:entropy}); in that case the hand-over is far from
+smooth (Sec.~\ref{sec:fresh}). Gould and
+Afshordi's convention, in which $\alpha<1$ shrinks the pattern per lap and the best fit
+is near $10^{-2}$, lies on the other side of unity from every physical stretch. An open
+chain admits, through the free constant $c_{1}$, a tower in which $m\to m/\lambda^{4}$
+and $\Lambda\to\Lambda\lambda^{4}$ from lap to lap, preserving only the invariant
+$m\Lambda$ (\lean{Seam.aeonMap_drift}); such a chain has a drifting physical $\Lambda$,
+and its aeons are not identical. That the physical $\Lambda$, the seam mass and the
+constants that enter the transfer function are common to all aeons is assumption A3,
+needed for the endless chain of Sec.~\ref{sec:recurrence}.
 
 \subsection{Scheme dependence}
 
@@ -1148,7 +1244,8 @@ loop-quantum background in the sharply peaked limit \cite{Bolliet2015}. The
 deformed-algebra scheme replaces $k^{2}$ by $\varsigma k^{2}$ with $\varsigma=1-2\rho/\rhoc$,
 which changes sign at $\rho=\rhoc/2$, so $c_{2}$ is scheme-dependent at order unity.
 The $(k\delta\tau)^{2}$ scaling, the conclusion that no observable mode is affected,
-and the classical-crossover result $T_{h}=T_{\zeta}=1$ are robust, being set by the
+and the classical-crossover results, $T_{h}=1$ and the continuity of $\zeta_{r}$, are
+robust, being set by the
 dimensional analysis of a Planck-width seam and by the regular-singular structure at
 $\Sigma$. This is assumption A8.
 
@@ -1162,66 +1259,105 @@ transfer that the intervening evolution applies, giving in Fourier space the
 consistency condition $P(\alpha^{-1}k)=P(k)|T(k)|^{2}$, with general solution
 $P(k)=F(\ln k)\prod_{n\geq1}|T(\alpha^{n}k)|^{2}$, $F$ periodic in $\ln k$. They
 estimate $\alpha\approx0.007$, scan $10^{-4}<\alpha<0.1$, and find $\alpha=0.0113$ at
-best fit (mean $0.0104\pm0.0028$) when the dark-energy equation of state is free;
-$\alpha=1$ lies far outside the range they consider. Sec.~\ref{sec:perturbations}
-derives both the freeze-through and $\alpha=1$. With $\alpha=1$ and
-$T_{\mathrm{crossover}}=1$ their condition degenerates to
+best fit (mean $0.0104\pm0.0028$) when the dark-energy equation of state is free. In
+the notation of Sec.~\ref{sec:alpha}, exact repetition with deterministic inheritance
+is the lap condition
 \begin{equation}
-P(k)\left[1-|T(k)|^{2}\right]=0
-\quad\Longrightarrow\quad
-|T(k)|=1\ \text{on the support of }P(k),
+P(k)=t(\lambda k)\,P(\lambda k),\qquad t=|T|^{2},
 \label{eq:condition}
 \end{equation}
-mode by mode, which, as Gould and Afshordi already noted, would require the
-evolution of the spectrum to be periodic or to reverse itself. Here $T(k)$ is the transfer, from the bang
-to $\Sigma$, of the scalar datum that crosses, the conformal factor $\zeta$ of Tod's
-free data; Gould and Afshordi approximate it by the present-day $\Lambda$CDM transfer.
-The derived crossover transfer multiplies it in the loop and cannot rescue the
-condition. The exclusion below needs only $|T(k)|\neq1$, which holds whichever
-curvature variable crosses: for the comoving curvature $\mathcal{R}$ the intra-aeon
-transfer is the matter transfer function, below unity above the equality scale, while
-the curvature on uniform-density slices, which at late times is
-$\zeta_{\rho}=\mathcal{R}+\Delta_{m}/3$ with $\Delta_{m}$ the comoving matter density
-contrast, inherits the growth of $\Delta_{m}$, and its transfer exceeds unity on
-sub-horizon scales. The
-logical steps of this section, from the reduction to Eq.~\eqref{eq:condition} to the
-tensor corollary below, are machine-checked with the measured facts entering as
-explicit hypotheses (Sec.~\ref{sec:lean}).
+for the dimensionless power per logarithmic interval, with $T(k)$ the transfer, from
+the bang to $\Sigma$, of the datum $\zeta_{r}$ that crosses, Eq.~\eqref{eq:zetacross},
+times the crossover transfer. Its consequences differ on the two sides of
+$\lambda=1$. For $\lambda=1$ it reads $P(k)[1-|T(k)|^{2}]=0$: $|T(k)|=1$ on the support
+of $P(k)$, mode by mode, which, as Gould and Afshordi already noted, would require the
+evolution of the spectrum to be periodic or to reverse itself. For $\lambda>1$, the
+physical case (Sec.~\ref{sec:alpha}), iterating gives
+$P(k)=\prod_{i=1}^{J}t(\lambda^{i}k)\,P(\lambda^{J}k)$ for every $J$; whenever the
+transfer of the crossing datum dies away on small scales, as free streaming makes it
+do, the product tends to zero and every spectrum bounded on the scales
+$k,\lambda k,\lambda^{2}k,\dots$, as the observed one is, vanishes identically
+(\lean{Dilation.dilated_deterministic_trivial}): a deterministic chain of identical
+stretched aeons then carries no perturbations at all, whatever is measured. Where the
+transfer grows instead, as it does when the matter is converted into radiation
+(Sec.~\ref{sec:recurrence}), the condition forces the spectrum to fall by the factor
+$t(\lambda k)\gg1$ for every factor $\lambda$ in $k$, which the nearly scale-invariant
+observed spectrum excludes (\lean{Dilation.red_tilt_excludes} gives the corresponding
+statement for $t\leq1$ and a red tilt). The logical
+steps of this section, from the reduction to Eq.~\eqref{eq:condition} to the tensor
+corollary below, are machine-checked with the measured facts entering as explicit
+hypotheses (Sec.~\ref{sec:lean}).
 
-The observed universe violates Eq.~\eqref{eq:condition}. Planck measures the
-primordial spectrum, the object required to recur, as nonzero with amplitude
-$A_{s}\approx2\times10^{-9}$ from $k\sim10^{-4}$ to about $0.2~\mathrm{Mpc}^{-1}$
-\cite{Planck2018}. Over that range the intra-aeon transfer $|T(k)|$ departs from unity
-at order one above the equality scale near $0.01~\mathrm{Mpc}^{-1}$ for either
-curvature variable, through the radiation-era decay of the potentials, acoustic
-processing and Silk damping for the comoving curvature and through the growth of the
-density contrast for the uniform-density curvature, so $P(k)[1-|T(k)|^{2}]=0$ fails across
-more than a decade of $k$ at full measurement significance. This is not a
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fade_transfer.png}
+\caption{The transfer, from the bang to the crossover, of the datum that crosses: the
+curvature $\zeta_{r}$ of the radiation on uniform-radiation-density slices, for a
+Planck 2018 aeon whose dust fades away and whose photons and three massless neutrino
+species free-stream to $\Sigma$ (solid), against the matter transfer function $T_{m}$
+of the comoving curvature, the variable assumed to cross in an earlier version of this
+paper (dashed). Linear Einstein--Boltzmann calculation with the monopole at $\Sigma$
+from the exact line-of-sight solution, instantaneous recombination, no Silk damping;
+above $0.05~\mathrm{Mpc}^{-1}$ the values oscillate in sign
+(\code{fade_transfer.py}); photons alone differ by at most a few per cent. This is the
+energy-density monopole at $\Sigma$; the radiation's flux and anisotropic stress there, of
+the same order for $k\gtrsim1/(\eta_{\infty}-\eta_{*})\approx5\times10^{-5}~\mathrm{Mpc}^{-1}$,
+are not included. Shaded: $T_{\zeta}>1$, where an endless chain with
+$\lambda=1$ could carry no perturbations.}
+\label{fig:fade}
+\end{figure}
+
+Figure~\ref{fig:fade} computes the transfer for an aeon whose matter fades away and
+whose photons and neutrinos free-stream to $\Sigma$, a linear Einstein--Boltzmann
+calculation in which the monopole at $\Sigma$ comes from the exact line-of-sight
+solution of the collisionless Boltzmann equation (\code{fade_transfer.py}; changing the
+hierarchy truncation, tolerance and quadrature changes the photon and neutrino data by
+less than $10^{-5}$). It
+is not the matter transfer function. Free streaming over the 19~Gpc of conformal time
+between last scattering and $\Sigma$ smears the radiation: $T_{\zeta}=0.37$ at
+$k=10^{-3}~\mathrm{Mpc}^{-1}$, $0.028$ at $10^{-2}$ and $9\times10^{-4}$ at the pivot,
+against $T_{m}=0.985$, $0.68$ and $0.19$, and what survives on small scales is the
+imprint of the decaying matter potentials in the last Hubble time,
+$T_{\zeta}\simeq3.9\times10^{-4}\,T_{m}(k)\,(k/\mathrm{Mpc}^{-1})^{-1}$. On the largest
+scales the infall of the radiation into those potentials slightly outweighs free
+streaming, $T_{\zeta}=1+(k/k_{1})^{2}$ with $k_{1}=3.3\times10^{-4}~\mathrm{Mpc}^{-1}$,
+and $T_{\zeta}$ exceeds unity, with a maximum of $1.12$ at
+$1.75\times10^{-4}~\mathrm{Mpc}^{-1}$, for every $k<2.7\times10^{-4}~\mathrm{Mpc}^{-1}$.
+These numbers are the energy-density monopole at $\Sigma$. The radiation's flux and
+anisotropic stress there are of the same order for $k\gtrsim1/(\eta_{\infty}-\eta_{*})
+\approx5\times10^{-5}~\mathrm{Mpc}^{-1}$ and are not included, so the transfer to the next
+aeon is indicative only to within factors of order one, although every term falls off with
+$k(\eta_{\infty}-\eta_{*})$ in the same way. If the matter is instead converted into
+radiation with its energy conserved, the converted radiation carries the matter's density
+contrast and the transfer exceeds unity several-fold (Sec.~\ref{sec:recurrence}). Either way $|T(k)|$ differs from unity
+across the observed range, which it crosses at a single wavenumber, and Planck measures the primordial spectrum, the object required to
+recur, as nonzero with amplitude $A_{s}\approx2\times10^{-9}$ from $k\sim10^{-4}$ to
+about $0.2~\mathrm{Mpc}^{-1}$ \cite{Planck2018}, so $P(k)[1-|T(k)|^{2}]=0$ fails across
+more than three decades of $k$ at full measurement significance. This is not a
 finite-$\sigma$ tension of the kind Gould and Afshordi report for a fitted $\alpha$
 ($5.1\sigma$ for their minimal model, $1.8\sigma$ with a $w$CDM extension, which
-favours $w=-1.0245\pm0.0047$, best fit $-1.0248$); it is a structural exclusion. The
-crossover cannot compensate: that would require $|T_{\mathrm{cross}}(k)|^{2}=|T(k)|^{-2}$,
-a factor that departs from unity at order one at the equality scale and by orders of
-magnitude toward smaller scales (an amplification for the comoving curvature, a
-suppression for the uniform-density curvature), whereas the derived crossover transfer departs from
-unity by $4\times10^{-55}$ at the pivot. Dark-energy extensions do not change this:
-they modify $T(k)$ but do not remove its order-one departure from unity at the
-acoustic scales, which for the comoving curvature is set by baryon--photon physics
-and Silk damping rather than by the late-time history.
+favours $w=-1.0245\pm0.0047$, best fit $-1.0248$); it is a structural exclusion, and
+for $\lambda>1$ with a transfer that dies away on small scales it does not need the
+data. The crossover cannot compensate: that would
+require $|T_{\mathrm{cross}}(k)|^{2}=|T(k)|^{-2}$, a factor that departs from unity at
+order one, whereas the tensor seam transfer departs from unity by $4\times10^{-55}$ at the
+pivot and dimensional analysis gives the scalar seam the same $(k\,\delta\tau)^{2}$
+suppression for a thin seam (A8). Their fitted $\alpha<1$ shrinks the pattern per lap,
+while every physical stretch magnifies it, so their best fit lies on the side of unity
+that the conformal crossover does not produce.
 
 There is a tensor corollary. With an intra-aeon tensor transfer $|T_{h}(k)|<1$ for
 every re-entering mode, the same condition forces $P_{h}(k)=0$ at all observable
 scales: the deterministic circle predicts no primordial gravitational waves, $r=0$,
 consistent with the current bound $r<0.036$ \cite{BICEPKeck2021}; a primordial B-mode
-detection would exclude it independently. Iterating the map without closure gives
-$P_{n}(k)=P_{0}(k)|T(k)|^{2n}$ after $n$ laps, which fades where $|T(k)|<1$ and grows where
-$|T(k)|>1$; an inherited spectrum is not stationary, and a steady state needs power
-to be regenerated or removed.
+detection would exclude it independently. Iterating the map at $\lambda=1$ without
+closure gives $P_{n}(k)=P_{0}(k)|T(k)|^{2n}$ after $n$ laps, which fades where
+$|T(k)|<1$ and grows where $|T(k)|>1$; an inherited spectrum is not stationary, and a
+steady state needs power to be regenerated or removed.
 
-Exact circular time with deterministic inheritance is therefore ruled out, within
-the reciprocal crossover (A4) and linear transfer, with the matching A13 entering the
-tensor corollary. What survives
-is the subject of the next section.
+Exact repetition with deterministic inheritance is therefore ruled out, for every
+stretch, within the reciprocal crossover (A4) and linear transfer, with the matching
+A13 entering the tensor corollary. What survives is the subject of the next section.
 
 % ============================================================
 \section{Recurrence without repetition}
@@ -1240,53 +1376,32 @@ every aeon has a predecessor, so the regress of the introduction is not removed 
 made uniform: what recurs is the law of the perturbations, not their history. With
 the physical $\Lambda$, the seam mass and every constant that enters the transfer
 function common to all aeons (A3), every aeon has the same background and the same
-$T(k)$, and the argument of Sec.~\ref{sec:perturbations} gives $\alpha=1$ for the
-chain as for the circle. This section shows that such a chain is forced to repeat
+$T(k)$, and consecutive aeons are related by the stretch $\lambda$ of
+Eq.~\eqref{eq:alpha}. This section shows that such a chain is forced to repeat
 its perturbations statistically and is forbidden to repeat them exactly, and that
 this version survives the confrontation with data at a stated price.
 
 \subsection{The aeon channel}
 
-Per comoving mode, the scalar datum that crosses, Tod's $\zeta$ of
-Sec.~\ref{sec:data}, is taken to be the comoving curvature $\mathcal{R}$
-(assumption A15). For pressureless matter and $\Lambda$, $\mathcal{R}$ is conserved
-on all linear scales: in the synchronous gauge comoving with the matter, the metric
-perturbation $\eta_{\mathrm{s}}$ of Ref.~\cite{MaBertschinger1995}, which there
-equals $\mathcal{R}$ up to sign, obeys $k^{2}\eta_{\mathrm{s}}'=4\pi
-Ga^{2}(\rho+p)\theta$ with $\theta=0$, so $\mathcal{R}$ at $\Sigma$ is $T_{m}(k)$ times its value
-at the bang, with $T_{m}$ the matter transfer function. The choice is decisive: the
-uniform-density curvature has a transfer above unity on sub-horizon scales
-(Sec.~\ref{sec:data}), and part (c) of the theorem below would then leave an endless
-chain with no perturbations on the scales where that transfer exceeds unity, which
-include the acoustic scales. One lap of the chain is
+Per comoving mode the datum that crosses is $\zeta_{r}$ of Eq.~\eqref{eq:zetacross}
+(assumption A15), and one lap of the chain is
 \begin{equation}
-\mathcal{R}_{n+1}(k)=T(k)\,\mathcal{R}_{n}(k)+\xi_{n}(k),
+\zeta_{n+1}(k)=T(\lambda k)\,\zeta_{n}(\lambda k)+\xi_{n}(k),
 \qquad
-T=T_{\mathrm{seam}}\,T_{m},
+T=T_{\mathrm{seam}}\,T_{\zeta},
 \label{eq:lap}
 \end{equation}
-where $T_{\mathrm{seam}}$ is here the scalar seam transfer, unity as $k\to0$ and not
-derived beyond that limit (Sec.~\ref{sec:perturbations}), $\xi_{n}$ is the
-fluctuation the crossover adds, of power $N(k)$, uncorrelated
-with the perturbations of earlier aeons (assumption A16). The powers obey
-$P_{n+1}=|T|^{2}P_{n}+N$. On the Planck 2018 background the Eisenstein--Hu fit
-\cite{EisensteinHu1998} gives $T_{m}=0.985$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$,
-$0.68$ at $10^{-2}$, $0.19$ at the pivot $0.05$ and $0.031$ at
-$0.2~\mathrm{Mpc}^{-1}$; it is below unity at every $k>0$, and the acoustic
-oscillations modulate its decline without reversing it
-(\code{statistical_loop.py}). On large scales what matters below is the small
-departure $1-|T|^{2}$, which the fit was not calibrated to reproduce; the large-scale
-values quoted in this section (the fresh fraction at $10^{-3}~\mathrm{Mpc}^{-1}$, the
-memory times, the $k^{2}$ coefficient and the quadrupole-scale figures) are those of
-the fit and should be confirmed with a Boltzmann code, while the values at and above
-the pivot are insensitive to this. The lap is linear only on scales that remain
-linear up to $\Sigma$: the dimensionless linear matter power $\Delta_{m}^{2}(k)$
-there reaches $0.1$ at $k=0.027~\mathrm{Mpc}^{-1}$ and unity at
-$0.09~\mathrm{Mpc}^{-1}$. From $0.1~\mathrm{Mpc}^{-1}$ on the linear $|T|^{2}$ is
-below $10^{-2}$, so the stationary spectrum there is set by $N$ provided the
-nonlinear inheritance is comparably small; that is not computed here, since
-nonlinear structure and its remnants at $\Sigma$ need not pass the crossover with the
-linear transfer. The correlation statements below apply only to the linear scales.
+where $T_{\zeta}$ is the intra-aeon transfer of Sec.~\ref{sec:data}, $T_{\mathrm{seam}}$
+is the scalar seam transfer, unity as $k\to0$ and not derived beyond that limit
+(Sec.~\ref{sec:perturbations}), $\lambda$ is the stretch of Eq.~\eqref{eq:alpha}, and
+$\xi_{n}$ is the fluctuation added to aeon $n+1$, of power $N(k)$, uncorrelated with
+the perturbations of earlier aeons (assumption A16). For the dimensionless power per
+logarithmic interval, which a relabelling of $k$ leaves unchanged,
+$P_{n+1}(k)=t(\lambda k)P_{n}(\lambda k)+N(k)$ with $t=|T|^{2}$. For $\lambda=1$ the lap
+acts mode by mode, and Theorem~\ref{thm:recurrence} below is stated for that case;
+Proposition~\ref{prop:stretched} extends it to $\lambda>1$. The lap is linear only on
+scales that remain linear up to $\Sigma$, and the correlation statements below apply
+only there.
 
 In the quantum description the covariance matrix $V$ of the mode's phase-space
 variables obeys $V\mapsto KVK^{\mathsf T}+Y$, with $K$ the one-lap map of those
@@ -1294,7 +1409,7 @@ variables and $Y$ the covariance of the added noise. Given the matching A13 the 
 projection, derived for the tensor data in Sec.~\ref{sec:perturbations} and, for the
 scalar datum, a consequence of the 3-metric being the only free datum of a
 perfect-fluid isotropic bang \cite{AnguigeTod1999}; so the loop map has rank one,
-$K=uw^{\mathsf T}$ for real vectors $u$ and $w$, and $\lambda=w^{\mathsf T}u$ plays the role of $T$. The noise is
+$K=uw^{\mathsf T}$ for real vectors $u$ and $w$, and $\mu=w^{\mathsf T}u$ plays the role of $T$. The noise is
 then not optional. Complete positivity of a bosonic linear channel requires
 $Y+\tfrac{i}{2}(J-KJK^{\mathsf T})\geq0$, with $J$ the symplectic form
 \cite{HolevoWerner2001}, which
@@ -1311,13 +1426,19 @@ is the matching A13, and for the scalar datum the perfect-fluid result of Anguig
 Tod; a crossover that also transmitted the decaying-branch data, for instance one
 matched through the canonical momentum, could be symplectic and need no noise, and
 then only the data exclusion of Sec.~\ref{sec:data} would remain, with its transfer
-re-derived for that matching. Second, the bound fixes no magnitude, not even a floor
-in the $\mathcal{R}$ quadrature, since $\det Y\geq\tfrac14$ can be met with the noise
-squeezed out of that quadrature. By dimensional analysis rather than calculation,
-unsqueezed vacuum-level noise at the seam would be of the order of the tensor seam's
-departure from unit transfer, $4\times10^{-55}$ at the pivot (Sec.~\ref{sec:perturbations}),
-some 46 orders below the observed $A_{s}\approx2\times10^{-9}$. The fluctuations that
-sustain the observed spectrum would have to be a strongly excited regeneration.
+re-derived for that matching. The radiation that actually crosses free-streams, and its
+energy flux at $\Sigma$ is a decaying-mode admixture of the next aeon
+(Sec.~\ref{sec:perturbations}); if that flux is transmitted rather than discarded at the
+bang, the scalar map is generically invertible, and the scalar noise is then required by
+the data rather than by quantum mechanics. Second, the bound fixes no magnitude, not even a floor
+in the $\zeta$ quadrature, since $\det Y\geq\tfrac14$ can be met with the noise
+squeezed out of that quadrature. And the vacuum
+itself is far too faint to supply the observed power (Sec.~\ref{sec:fresh}): the
+radiation-era conformal vacuum has $\Delta^{2}=2k^{4}/(\pi^{2}M_{\mathrm{P}}^{2}\omega^{2})
+=1.9\times10^{-108}$ at the pivot, with $M_{\mathrm{P}}$ the reduced Planck mass and
+$\omega$ the conformal expansion rate of the radiation era, and it grows as $k^{4}$. An
+earlier version of this paper estimated the vacuum level by the seam's departure from
+unit transfer, $4\times10^{-55}$ at the pivot; that quantity is not a noise power.
 
 \subsection{The theorem}
 
@@ -1337,11 +1458,11 @@ recurrence, which a projection crossover forbids.
 \item[(d)] If the states rather than the realizations repeat after $L\geq1$ aeons,
 $P_{n+L}=P_{n}$, then $P_{n}=P_{*}$ for $t<1$, $N=0=P_{n}$ for $t>1$, and $N=0$ for
 $t=1$. For the
-covariance with $|\lambda|<1$, every bounded endless sequence $V_{n}$ equals the
-unique fixed point $V_{*}=Y+KYK^{\mathsf T}/(1-\lambda^{2})$.
+covariance with $|\mu|<1$, every bounded endless sequence $V_{n}$ equals the
+unique fixed point $V_{*}=Y+KYK^{\mathsf T}/(1-\mu^{2})$.
 \item[(e)] If $Y$ is positive definite, the channel leaves exactly one state invariant
-when $|\lambda|<1$, the Gaussian state of covariance $V_{*}$, and none when
-$|\lambda|\geq1$.
+when $|\mu|<1$, the Gaussian state of covariance $V_{*}$, and none when
+$|\mu|\geq1$.
 \end{itemize}
 In particular an endless chain with deterministic inheritance, $N=0$, carries no
 perturbations in any mode with $|T(k)|\neq1$.
@@ -1351,13 +1472,13 @@ perturbations in any mode with $|T(k)|\neq1$.
 boundedness and $m\to-\infty$ force $P_{n}=P_{*}$. For $t>1$ the same identity run
 forward forces $P_{m}=P_{*}=N/(1-t)\leq0$, hence $N=0=P_{m}$. For $t=1$,
 $P_{n+j}=P_{n}+jN$ is bounded only if $N=0$, and on a cycle of $L$ aeons
-$(t^{L}-1)(P_{n}-P_{*})=0$. For the covariance, $K^{2}=\lambda K$, and since every
-$D_{n}=V_{n}-V_{*}$ is itself of the form $KD_{n-1}K^{\mathsf T}$, $D_{n+1}=\lambda^{2}D_{n}$,
+$(t^{L}-1)(P_{n}-P_{*})=0$. For the covariance, $K^{2}=\mu K$, and since every
+$D_{n}=V_{n}-V_{*}$ is itself of the form $KD_{n-1}K^{\mathsf T}$, $D_{n+1}=\mu^{2}D_{n}$,
 and the scalar argument applies entry by entry. For (e), an invariant state's
 characteristic function obeys $\chi(z)=\chi(K^{\mathsf T}z)\,e^{-z^{\mathsf T}Yz/2}$;
-iterating, $(K^{\mathsf T})^{m}z=\lambda^{m-1}(u^{\mathsf T}z)\,w$, which tends to zero
-for $|\lambda|<1$, leaving the Gaussian of covariance $V_{*}$, while for
-$|\lambda|\geq1$ the exponents sum to infinity wherever $u^{\mathsf T}z\neq0$, since
+iterating, $(K^{\mathsf T})^{m}z=\mu^{m-1}(u^{\mathsf T}z)\,w$, which tends to zero
+for $|\mu|<1$, leaving the Gaussian of covariance $V_{*}$, while for
+$|\mu|\geq1$ the exponents sum to infinity wherever $u^{\mathsf T}z\neq0$, since
 $w^{\mathsf T}Yw>0$, so $\chi$ vanishes on a dense set, contradicting $\chi(0)=1$ and
 continuity. $\square$
 
@@ -1371,71 +1492,103 @@ aeon without a first predecessor can have no structure. It shows what replaces e
 repetition: a unique stationary spectrum, reached from any history, in which the
 statistics recur exactly while the realizations do not. Part (e) also shows that
 Deutsch's existence theorem for fixed points \cite{Deutsch1991}, which is
-finite-dimensional, does not carry over to a field mode: for $|\lambda|\geq1$ there is no
-self-consistent state at all. The memory of earlier aeons decays in about
-$1/(1-|T|^{2})$ aeons, 33 at $k=10^{-3}~\mathrm{Mpc}^{-1}$ and about 1200 at the
-quadrupole scale ($\ell=2$, $k=1.4\times10^{-4}~\mathrm{Mpc}^{-1}$), so a chain that
-began many such memory times ago is observationally indistinguishable from an
-endless one.
+finite-dimensional, does not carry over to a field mode: for $|\mu|\geq1$ there is no
+self-consistent state at all. At $\lambda=1$ the memory of earlier aeons decays in
+about $1/(1-|T|^{2})$ aeons, $1.16$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ for the transfer of
+Fig.~\ref{fig:fade}; on the largest scales, $k<2.7\times10^{-4}~\mathrm{Mpc}^{-1}$
+($\ell\lesssim4$), where that transfer exceeds unity, part (c) applies, and an endless
+chain with $\lambda=1$ could carry no perturbations there at all, which the observed
+quadrupole excludes. The physical stretch is larger than one, and the theorem carries
+over.
+
+\begin{proposition}[Chains of stretched aeons]
+\label{prop:stretched}
+Let $P_{n}(k)\geq0$, $n\in\mathbb{Z}$, obey $P_{n+1}(k)=t(\lambda k)P_{n}(\lambda k)+N(k)$
+with $\lambda>1$, and $t\geq0$ and $N\geq0$ the same in every aeon; let $P_{n}$ be bounded
+on the scales $k,\lambda k,\lambda^{2}k,\dots$ uniformly in $n$, and let $\prod_{i=1}^{J}t(\lambda^{i}k)\to0$ as $J\to\infty$.
+\begin{itemize}
+\item[(a)] Every aeon has the same spectrum,
+$P_{n}(k)=P_{*}(k)=\sum_{j\geq0}\bigl[\prod_{i=1}^{j}t(\lambda^{i}k)\bigr]N(\lambda^{j}k)$
+(when the sum converges), whatever any earlier aeon held, and $P_{*}$ is the only bounded
+stationary solution.
+\item[(b)] Without fresh power, $N=0$, there are no perturbations.
+\item[(c)] $P_{*}$ equals an observed spectrum $P_{\mathrm{obs}}$ if and only if
+$N(k)=P_{\mathrm{obs}}(k)-t(\lambda k)P_{\mathrm{obs}}(\lambda k)$; for a power law
+$P_{\mathrm{obs}}\propto k^{n_{s}-1}$ this requires $t(\lambda k)\leq\lambda^{1-n_{s}}$.
+\end{itemize}
+\end{proposition}
+
+\emph{Proof.} Unrolled over $J$ laps the recursion gives
+$P_{n}(k)=\sum_{j<J}\bigl[\prod_{i\leq j}t(\lambda^{i}k)\bigr]N(\lambda^{j}k)
++\bigl[\prod_{i\leq J}t(\lambda^{i}k)\bigr]P_{n-J}(\lambda^{J}k)$; boundedness and the
+vanishing product remove the last term as $J\to\infty$, which gives (a) and, with $N=0$,
+(b); (c) is the lap equation solved for $N$, with $N\geq0$. $\square$ All steps are
+machine-checked (Table~\ref{tab:leandil}).
+
+What the stretch does depends on what the aeon hands on. For the transfer of
+Fig.~\ref{fig:fade} and the stretch set by the Standard-Model thresholds alone,
+$\lambda=1.11$ with only the photons left as radiation at $\Sigma$ (and the photons'
+transfer, which differs from the plotted one by at most a few per cent), the chain is
+stationary on every scale, with $P_{*}/N=1.13$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ and
+$1.001$ at $10^{-2}$ for a scale-invariant $N$, but $21$ at the quadrupole scale
+$k=1.4\times10^{-4}~\mathrm{Mpc}^{-1}$ and $44$ at $10^{-4}~\mathrm{Mpc}^{-1}$
+(\code{fade_transfer.py}): almost all of each aeon's structure on observable scales is
+new, and the regeneration has to fall away on the largest scales just as the inherited
+power builds up there. That aeon, however, loses its matter without passing its energy
+on. If the matter is instead converted into radiation with its energy conserved, the
+radiation inherits the matter's density contrast. Just after a sudden conversion on the
+matter's proper-time slice at scale factor $a_{e}$ the radiation's curvature is
+$\zeta_{e}=T_{m}(k)\,[1+k^{2}D(a_{e})/(10\,\Omega_{m}H_{0}^{2})]\,\zeta$, with $D$ the
+linear growth factor, and it then free-streams to $\Sigma$. For conversion today
+($a_{e}=1$, $\lambda=7.65$ before the threshold factor) the transfer to the next aeon's mode $k'$ is
+$T_{\zeta}(\lambda k')=5.4$ at $k'=10^{-3}~\mathrm{Mpc}^{-1}$, with an envelope of $8.3$
+at $10^{-2}$; for later conversion it is $87$ ($a_{e}=10$) and $1.1\times10^{3}$
+($a_{e}=10^{2}$) at $10^{-3}~\mathrm{Mpc}^{-1}$, and the parent modes are nonlinear
+beyond $k'=0.022$, $0.007$ and $0.004~\mathrm{Mpc}^{-1}$ respectively
+(\code{aeon_budget.py}). An inherited amplitude that grows several-fold per lap is the
+opposite of what Proposition~\ref{prop:stretched}(c) allows: for the observed tilt the
+inherited amplitude may grow by at most $\lambda^{(1-n_{s})/2}$ per lap, $1.041$ at
+$\lambda=9.69$ and $1.036$ at $7.65$. Energy-conserving conversion of clumped matter
+therefore cannot sustain a chain of near-Friedmann aeons, and conversion in stars and
+black holes is worse (Sec.~\ref{sec:fresh}).
 
 \begin{corollary}[What repeats and what does not]
 \label{cor:repeat}
-In the stationary chain, on scales that remain linear up to $\Sigma$ and for a
-crossover that maps comoving points to themselves,
-$\langle\mathcal{R}_{n+m}\mathcal{R}_{n}^{*}\rangle=T^{m}P_{*}$: consecutive aeons
-are correlated with coefficient $T(k)$, which is real, a fraction $1-|T(k)|^{2}=N/P_{*}$ of each
-aeon's power is new, and the primordial field of an aeon is correlated with the
-late-time linear field $T\mathcal{R}_{n}$ of its predecessor with coefficient $|T(k)|$.
+In the stationary chain with $\lambda=1$, on scales that remain linear up to $\Sigma$,
+$\langle\zeta_{n+m}\zeta_{n}^{*}\rangle=T^{m}P_{*}$: consecutive aeons are correlated
+with coefficient $T(k)$, which is real, a fraction $1-|T(k)|^{2}=N/P_{*}$ of each aeon's
+power is new, and the primordial field of an aeon is correlated with the late-time
+field $T\zeta_{n}$ of its predecessor with coefficient $|T(k)|$. For $\lambda>1$ the
+same holds between the mode $k$ of aeon $n+1$ and the mode $\lambda k$ of aeon $n$.
 \end{corollary}
 
-The fresh fraction is $3\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ ($\ell\approx14$),
-$54\%$ at $10^{-2}$ ($\ell\approx140$), $96\%$ at the pivot and above $99.9\%$ at
-$0.2~\mathrm{Mpc}^{-1}$. Each aeon therefore inherits its largest-scale pattern
-almost unchanged and redraws nearly all of its finer structure.
-Figure~\ref{fig:recurrence} shows three consecutive aeons of an illustrative field
-evolved by Eq.~\eqref{eq:lap}: the large features persist, the details do not. The
-lap correlation is not itself observable, since only one aeon is seen, and the
-correlation with the predecessor's late-time linear field carries no independent
-information where it is near unity; relics produced by the previous aeon's nonlinear
-structure, such as the Hawking points of Ref.~\cite{An2020}, belong to $\xi_{n}$, and
-the model does not fix their correlation with our field.
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=0.8\textwidth]{figures/statistical_loop.png}
-\caption{Recurrence without repetition. (a) The intra-aeon transfer $T_{m}(k)$ of the
-comoving curvature (Eisenstein--Hu fit with and without the acoustic features) and
-the fresh fraction $1-|T|^{2}=N/P_{*}$ of each aeon's power (labelled
-$N/P_{\mathrm{obs}}$, the same under Eq.~\eqref{eq:Nreq}), both in linear theory,
-which holds up to $\Sigma$ only for $k\lesssim0.03$ to $0.09~\mathrm{Mpc}^{-1}$;
-$k_{H,\min}$ marks the wavenumber of the largest comoving Hubble radius and
-$k_{\mathrm{eq}}$ the equality scale.
-(b)--(d) Three consecutive aeons of an illustrative two-dimensional Gaussian field
-in a 3000~Mpc box, carried from aeon to aeon by Eq.~\eqref{eq:lap} with the same
-$T(k)$; the field is scale invariant and the fresh power is $1-T^{2}$ of the
-total. The large-scale pattern recurs and the small-scale detail is new in every
-aeon. An illustration, not a test (\code{statistical_loop.py}).}
-\label{fig:recurrence}
-\end{figure}
+For the transfer of Fig.~\ref{fig:fade} at $\lambda=1$ the fresh fraction $1-|T|^{2}$ is
+$86\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ ($\ell\approx14$) and above $99.9\%$ from
+$10^{-2}~\mathrm{Mpc}^{-1}$ on, and with the threshold stretch $\lambda=1.11$ it is $89\%$
+at $10^{-3}~\mathrm{Mpc}^{-1}$: each aeon inherits at most its very largest-scale
+pattern and redraws everything finer. An earlier version of this paper, which used the
+matter transfer function of the comoving curvature, put the inherited share at $97\%$
+at $\ell\approx14$; for the datum that crosses it is $14\%$. The lap correlation is not
+itself observable, since only one aeon is seen. Relics of the previous aeon's late
+emitters, such as the Hawking points of Ref.~\cite{An2020}, are not small additions to
+$\xi_{n}$: radiation emitted at scale factor $a_{e}$ carries $a_{e}$ times its energy
+across the crossover, and the last emitters dominate what is handed on
+(Sec.~\ref{sec:fresh}).
 
 \subsection{What the data require of the fluctuations}
 
 The stationary spectrum equals the observed one if and only if
 \begin{equation}
-N(k)=\bigl[1-|T(k)|^{2}\bigr]\,P_{\mathrm{obs}}(k)
+N(k)=P_{\mathrm{obs}}(k)-t(\lambda k)\,P_{\mathrm{obs}}(\lambda k),
 \label{eq:Nreq}
 \end{equation}
-(\lean{Recurrence.required_noise}), so the regeneration has to supply more than
-$96\%$ of the observed power at the pivot and above, and to fall away on large
-scales exactly as the aeon's transfer approaches unity. There $1-|T|^{2}$ tends to
-$4.48\,(k/k_{\mathrm{eq}})^{2}$, with $k_{\mathrm{eq}}=0.0104~\mathrm{Mpc}^{-1}$ the
-equality wavenumber, only for $k\lesssim10^{-4}~\mathrm{Mpc}^{-1}$; across
-$10^{-4}$ to $10^{-2}~\mathrm{Mpc}^{-1}$ its local exponent falls from 1.97 to
-0.74. With a smooth, scale-invariant $N$ the stationary spectrum would instead be enhanced
-by $1/(1-|T|^{2})$,
-by a factor 33 at $k=10^{-3}~\mathrm{Mpc}^{-1}$ and about 1200 at the quadrupole
-scale against $1.04$ at the pivot, which the low multipoles exclude. The crossover
-must be almost silent exactly where the aeon transmits almost everything.
+which at $\lambda=1$ is $N=[1-|T|^{2}]P_{\mathrm{obs}}$
+(\lean{Dilation.dilated_required_noise}, \lean{Recurrence.required_noise}). For the
+transfer of Fig.~\ref{fig:fade} the regeneration therefore supplies essentially all of
+the observed power, $86\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ at $\lambda=1$ ($89\%$ at
+$\lambda=1.11$) and more than $99.9\%$ from $10^{-2}~\mathrm{Mpc}^{-1}$ on, and has to fall away only on the largest scales, where
+the inherited power builds up; for the conversion scenarios no non-negative $N$ exists,
+since the inherited power exceeds the observed one.
 
 Eq.~\eqref{eq:Nreq} is not an explanation. If the crossover acted as a passive
 attenuator, adding noise in proportion to the power the aeon loses, $N=(1-|T|^{2})E$
@@ -1453,22 +1606,23 @@ the large-angle correlations without supplying them: an aeon lasts
 $\eta_{\infty}=19.3$~Gpc of conformal time against $\eta_{0}=14.1$~Gpc to date and
 $\eta_{*}=0.28$~Gpc at last scattering, so any two points of our last-scattering
 sphere share a causal past in the previous aeon, made of its epochs at and before
-conformal time $\eta_{\infty}+\eta_{*}-\chi_{*}=5.7$~Gpc (redshift 6.1 and higher in
-that aeon), where $\chi_{*}=\eta_{0}-\eta_{*}$ is the comoving radius of that sphere. A
+conformal time $\eta_{\infty}-(\chi_{*}-\eta_{*})/\lambda$, where $\chi_{*}=\eta_{0}-\eta_{*}$
+is the comoving radius of that sphere: $5.7$~Gpc (redshift $6.1$ in that aeon) at
+$\lambda=1$, $7.0$~Gpc (redshift $3.7$) at $\lambda=1.11$, and later for a larger stretch
+(\code{aeon_budget.py}). A
 regeneration confined to the Planck-thin seam would have a white spectrum on
 observable scales and a strongly blue $P_{*}$; $N$ must come from processes extended
-over the previous aeon, where Penrose's proposals \cite{MeissnerPenrose2025} would
-enter as sources of $\xi_{n}$, subject to the caveat of A16 that structure seeded by
-the previous aeon's own perturbations need not be uncorrelated with them.
+over the previous aeon or from the new aeon itself, subject to the caveat of A16 that
+structure seeded by the previous aeon's own perturbations need not be uncorrelated with
+them. Section~\ref{sec:fresh} examines every such source that the model contains.
 
 On the very largest scales, $k<k_{H,\min}=1.97\times10^{-4}~\mathrm{Mpc}^{-1}$
-($\ell\lesssim3$), modes never enter the Hubble radius, $1-|T|^{2}$ is tiny and
-$P_{*}$ is a ratio of two small quantities: the denominator is known here only from
-the extrapolated fit, and nothing here computes the numerator. The quadrupole-scale
-values quoted in this section ($k=1.4\times10^{-4}~\mathrm{Mpc}^{-1}$, inside this
-regime) indicate the scaling of the fit, not a computed property of the model. The observed
-CMB has its best-known large-angle anomalies there \cite{Planck2018VII}; the model
-makes no prediction for them, which is a gap, not a success.
+($\ell\lesssim3$), modes never enter the Hubble radius, the transfer of
+Fig.~\ref{fig:fade} exceeds unity, and the stationary spectrum depends on $\lambda$ and
+on the regeneration by large factors ($P_{*}/N=21$ at the quadrupole scale for
+$\lambda=1.11$). The observed CMB has its best-known large-angle anomalies there
+\cite{Planck2018VII}; the model makes no prediction for them, which is a gap, not a
+success.
 
 \subsection{The circle and the endless chain}
 
@@ -1482,25 +1636,26 @@ Deutsch \cite{Deutsch1991}, that only the one-time state return, gives $P_{*}$, 
 chain's stationary state read at one time; but a circular universe has no
 chronology-respecting region to supply fresh noise, so A16 is then an additional
 assumption about degrees of freedom that are themselves on the loop. A single-valued
-classical realization with a source $\xi$, $\mathcal{R}=T\mathcal{R}+\xi$, gives
-$\mathcal{R}=\xi/(1-T)$ and power $N/(1-T)^{2}$ (\lean{Recurrence.single_valued_circle}),
+classical realization with a source $\xi$, $\zeta=T\zeta+\xi$, gives
+$\zeta=\xi/(1-T)$ and power $N/(1-T)^{2}$ (\lean{Recurrence.single_valued_circle}),
 consistent only if $\xi$ is itself conserved around the loop, so that its amplitude is
 a free datum; for a cycle of $L$ aeons it gives
 $N(1+T^{L})/[(1-T^{2})(1-T^{L})]$ (\lean{Recurrence.periodic_classical_variance}). These differ from $P_{*}$ by
-$(1+T^{L})/(1-T^{L})$, a factor of about $4.9\times10^{3}$ at the quadrupole scale for $L=1$. The
-literal circle therefore survives only under the weaker standard, and what it
-predicts on the largest scales depends on the prescription by orders of magnitude.
+$(1+T^{L})/(1-T^{L})$, large wherever $T$ is near unity. (These formulas are for
+$\lambda=1$; on a circle the stretch of Eq.~\eqref{eq:alpha} also twists the
+identification.) The literal circle therefore survives only under the weaker standard,
+and what it predicts on the largest scales depends on the prescription.
 The endless chain has none of these ambiguities. It contains no closed timelike
 curves, raises no chronology-protection question and does not need
 Theorem~\ref{thm:state}, since each aeon carries the ordinary vacuum.
 
 This is the version of the idea that survives: an endless chain of aeons with no
 first and no last, in which the law of the perturbations recurs exactly while no
-history ever repeats. It is consistent with the data considered here. It predicts
-$w=-1$, a tensor-to-scalar ratio $r>0$ of unspecified size (the projection argument
-applies equally to the tensor data), statistics identical in every aeon, and
-phase-coherent (growing-mode) initial perturbations. It does not predict $A_{s}$, $n_{s}$
-or $N(k)$, and it rests on A3, A13, A15 and A16. Under A3 and A16 it coincides with
+history ever repeats. It is consistent with the data considered here provided that
+every aeon regenerates almost all of its perturbations. It predicts statistics
+identical in every aeon and phase-coherent (growing-mode) initial perturbations; by
+itself it does not predict $A_{s}$, $n_{s}$, $r$ or $N(k)$, and it rests on A3, A13,
+A15 and A16. Under A3 and A16 it coincides with
 a Penrose-style chain whose perturbations are regenerated in every aeon, and the
 distinction between a circle read at the state level and an open chain disappears at
 the level of observables; the other literal-circle prescriptions differ from it on the
@@ -1508,6 +1663,409 @@ largest scales. The observational record of the specific CCC relics is itself
 unsettled: concentric low-variance circles in the CMB were not confirmed
 \cite{WehusEriksen2011,MossScottZibin2011}, and the claimed Hawking points
 \cite{An2020} have been disputed \cite{JowScott2020}.
+
+% ============================================================
+\section{Entropy by dilation}
+\label{sec:entropy}
+
+An endless chain of identical aeons seems to clash with the second law: if every aeon
+produces entropy and passes it on, the entropy of a fixed region grows from aeon to
+aeon, and a chain with no first aeon would seem to need an unbounded deficit in the
+past. An earlier version of this paper drew that conclusion and postulated that the
+entropy an aeon produces is removed before the crossover by a non-invertible process.
+Its premise was the comoving identification $\alpha=1$. With the stretch of
+Eq.~\eqref{eq:alpha} no entropy has to be removed, and none can be.
+
+\begin{theorem}[Entropy by dilation]
+\label{thm:entropy}
+Assume A4, and that near $\Sigma$ all the energy and entropy of the old aeon are
+carried by conformally invariant radiation with distribution functions $f_{s}(x,p_{i})$,
+all rest mass having been converted and all black holes having evaporated, together
+with an exactly constant $\Lambda$; that the radiation is conserved through the
+crossover and Einstein's equations hold on the new side; that early in the new
+radiation era the same interacting species thermalize, with zero chemical potentials;
+that the coarse-grained entropy of a comoving region does not decrease within an aeon;
+and that the de~Sitter horizon entropy is not carried across. Then:
+\begin{itemize}
+\item[(i)] the radiation entropy and the conformal energy in every bridging region are
+the same immediately before and after $\Sigma$;
+\item[(ii)] the new aeon has the same $\Lambda$, its bang radiation constant in bridging
+coordinates is $m_{\Sigma}$, and identical aeons are related by the stretch
+$\lambda^{4}=m_{\Sigma}/m_{b}$;
+\item[(iii)] the thermal entropy per own comoving cell after thermalization is the same
+in every aeon, and the entropy of a fixed bundle of world lines is multiplied by
+exactly $\lambda^{3}$ per aeon;
+\item[(iv)] along the chain the entropy of a fixed bundle never decreases, is positive in
+every aeon, and tends to zero toward the past and to infinity toward the future;
+\item[(v)] $\lambda^{3}\geq S_{\Sigma}/S_{b}\geq1$, where $S_{\Sigma}$ and $S_{b}$ are the
+entropies of one bundle at the crossover and at the bang.
+\end{itemize}
+\end{theorem}
+
+\emph{Proof.} (i) Null geodesics and their covariant momenta $p_{a}$ are the same for
+every metric of the conformal class, and the collisionless massless Vlasov equation
+states that $f(x^{i},p_{i})$ is constant along them, so it is one equation in $\hat g$,
+$g$ and $\check g$; in the regular bridging metric nothing happens at $\Sigma$, and $f$
+is continuous there. The entropy
+$\sum_{s}g_{s}\int d^{3}x\,d^{3}p\,\varphi(f_{s})/(2\pi)^{3}$, with
+$\varphi(f)=(1+f)\ln(1+f)-f\ln f$ for bosons and the Fermi form for fermions, and the
+conformal energy density $\sum_{s}g_{s}\int d^{3}p\,|p|f_{s}/(2\pi)^{3}$ contain no
+metric, so both are continuous. (ii) is Eq.~\eqref{eq:aeonmap} with
+$m_{\mathrm{check}}=m_{\Sigma}$, and Eq.~\eqref{eq:alpha}. (iii) At fixed conformal
+energy the entropy functional is strictly concave in $f$, so its maximum, which
+thermalization reaches, is the Planck or Fermi distribution, with entropy density
+$s_{\mathrm{th}}\propto g^{1/4}m^{3/4}$; hence $s_{\mathrm{th}}(m_{\Sigma})=\lambda^{3}
+s_{\mathrm{th}}(m_{b})$, while an own cell of aeon $n+1$ is $\lambda^{-3}$ of an own
+cell of aeon $n$. (iv) follows from (i), (iii) and the second law within the aeon, with
+$S_{n}=\lambda^{3n}S_{0}$. (v) $S_{\Sigma}\leq s_{\mathrm{th}}(m_{\Sigma})V=\lambda^{3}
+S_{b}$ by (iii), and $S_{\Sigma}\geq S_{b}$ by the second law. $\square$
+
+The algebra of (ii) to (v) is machine-checked (Table~\ref{tab:leandil}); the kinetic
+theory of (i) and the concavity in (iii) are standard and are not formalized. The
+theorem replaces an earlier assumption A7, that entropy is removed before the crossover.
+The earlier inference was valid given its premise: if
+successive aeons are identified cell by cell, a fixed cell gains the same entropy in
+every aeon, $S_{n}=S_{0}+n\,\Delta S$, which is negative far enough into the past. With
+the stretch, the increments are proportional to the entropy itself,
+$\Delta S_{n}=(\lambda^{3}-1)S_{n}$, and their sum toward the past is a convergent
+geometric series. Nor can entropy be removed: by (i) the radiation entropy per bridging
+cell is conserved through the crossover, and lowering it would contradict Liouville's
+theorem for the radiation, the reversibility that a non-invertible process such as
+Penrose's information loss \cite{PenroseCoT} would have to break. Black holes are
+counted, not destroyed: by the generalized second law their entropy reappears as at
+least as much radiation entropy, which crosses by (i) and is absorbed in $\lambda$ by
+(v). The theorem has the logical form of the cyclic model of Steinhardt and Turok
+\cite{SteinhardtTurok2002}, total entropy growing every cycle and entropy density
+recurring, with a different mechanism: nothing is discarded, the old radiation is
+kept, crosses and becomes the new radiation, and $\lambda$ is fixed by the aeon's own
+history. Tolman's closed cycles \cite{Tolman1931} grow because their radiation content
+fixes the maximum radius; in a flat aeon with $\Lambda$ the radiation constant is only a
+choice of comoving unit, and every aeon has the same physical history whatever the
+bundle's entropy.
+
+For our aeon (\code{aeon_budget.py}) the radiation entropy of today's observable
+universe is $1.0\times10^{90}k_{B}$, while its supermassive black holes carry
+$3.1^{+3.0}_{-1.7}\times10^{104}k_{B}$ \cite{EganLineweaver2010}, $2.9\times10^{14}$ times
+more per unit volume. If they evaporate before $\Sigma$, (v) applied to the mean radiation
+constant, for which it holds because $s_{\mathrm{th}}\propto m^{3/4}$ is concave, gives a
+mean stretch $\bar\lambda=(\langle m_{\Sigma}\rangle/m_{b})^{1/4}\geq6.6\times10^{4}$
+(between $5.1$ and $8.3\times10^{4}$, \lean{Dilation.second_law_floor}), and so
+$\langle m_{\Sigma}\rangle/m_{b}\geq1.9\times10^{19}$, which
+energy conservation can supply only from radiation emitted at scale factors
+$a_{e}\geq2.2\times10^{15}$, $35$ e-folds or about $620$~Gyr from now. Hawking
+radiation is emitted far later: with Page's emission rates into photons and gravitons
+\cite{Page1976}, a solar-mass hole evaporates after $1.1\times10^{67}$~yr, at
+$\ln a_{e}=H_{\Lambda}t_{\mathrm{ev}}=6.5\times10^{56}$. In that case the hand-over is far
+from smooth, and no chain of identical aeons follows without an eraser
+(Sec.~\ref{sec:fresh}). Toward the past, the bundle that is today's observable universe
+held less than one unit of entropy, and was smaller than a Planck length at the
+bounce, $7$ aeons back at $\lambda=6.6\times10^{4}$ and about $30$ aeons back at
+$\lambda=9.69$: almost all of today's entropy was produced, not inherited, and the
+inherited share after $j$ aeons is $\lambda^{-3j}$. That the ancestry of every mode
+passes below the Planck length a few dozen aeons back is the trans-Planckian problem of
+the chain, the analogue of inflation's.
+
+Two things are not reset by the stretch. The Weyl curvature of the bridging metric
+vanishes at a future infinity with $\Lambda>0$ \cite{MeissnerPenrose2025}, so the new
+bang is geometrically smooth whatever $\lambda$ is; that part of Penrose's reset needs no
+dilation. The clumping of the radiation, however, survives it. A stretch relabels
+scales and leaves amplitudes alone: without a uniform $m_{\Sigma}$ the theorem holds cell
+by cell, with the entropy per comoving cell fluctuating as $3\zeta_{r}$, three times the
+transmitted curvature of Eq.~\eqref{eq:zetacross}. The
+entropy problem is thereby converted into the handover problem of
+Sec.~\ref{sec:recurrence}, and the two requirements pull against each other: a smooth
+handover wants the matter converted early, while free streaming can still smooth the
+converted radiation, but with black holes the second law forces the bulk of the
+conformal energy to be emitted late, when it arrives at $\Sigma$ in isolated,
+concentrated sources (Sec.~\ref{sec:fresh}). Whether such radiation thermalizes at the
+next bang is itself uncertain, since radiation converted late is dilute and hard.
+
+% ============================================================
+\section{Where the fresh fluctuations come from}
+\label{sec:fresh}
+
+Sections~\ref{sec:data} and~\ref{sec:recurrence} leave the endless chain with two
+needs: fresh fluctuations in every aeon, nearly all of the observed power, with
+$A_{s}=2.1\times10^{-9}$, $n_{s}=0.965$, adiabatic and nearly Gaussian; and, for any aeon
+whose matter becomes radiation, something that removes what the aeon hands on. This
+section asks whether anything in the model supplies either, and what the smallest
+addition is that supplies both.
+
+\subsection{Sources inside the model}
+
+\begin{table}[t]
+\centering
+\caption{Sources of fresh fluctuations that the model contains, at the pivot
+$k=0.05~\mathrm{Mpc}^{-1}$, against $A_{s}=2.1\times10^{-9}$ and $n_{s}-1=-0.035$
+(\code{aeon_budget.py}; the black-hole density is an assumed round number).
+$\lambda=7.65$ is the conversion floor before the threshold factor; at $\lambda=9.69$ the
+shot-noise entries double and the verdicts are unchanged.}
+\label{tab:sources}
+\small
+\begin{tabular}{llll}
+\toprule
+Source & $\Delta^{2}$ at the pivot & $n_{s}-1$ & Verdict \\
+\midrule
+Conformal vacuum at the bang & $1.9\times10^{-108}$ & $+4$ & 99 orders short \\
+Largest Planck-local seam noise, $(k\,\delta\tau)^{3}$ & $4.1\times10^{-83}$ & $+3$ & 74 orders short \\
+De~Sitter gravitons (tensor) & $4.8\times10^{-122}$ & $\approx0$ & 113 orders short \\
+Thermal noise of the CMB photons, $\lambda=7.65$ & $2\times10^{-80}$ & $+3$ & 71 orders short \\
+Shot noise of converted baryons, $\lambda=7.65$ & $2.4\times10^{-71}$ & $+3$ & 62 orders short \\
+Black-hole shot noise ($10^{-2}~\mathrm{Mpc}^{-3}$), $\lambda=7.65$ & $1.8\times10^{-2}$ & $+3$ & $10^{7}$ too large \\
+Amplified inheritance of a faint source & -- & staircase & needs exact transfer \\
+Plateau of a blue source & flat on average & $0$, rippled & needs unit transfer \\
+Light field in the late de~Sitter era & fitted & needs $m^{2}<0$ & a new field \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sources} collects every source of fresh fluctuations that the model
+contains. The quantum state does not help. On the old side the frozen and decaying
+amplitudes of each mode are conjugate variables with equal vacuum variance; a matching
+through the canonical momentum $a^{2}h'$ has no classical limit at $\Sigma$, the map
+diverging as the seam width goes to zero; and a matching through the $a\to1/a$ duality
+of the mode equations \cite{Wands1999}, under which the old side's momentum obeys the
+new side's field equation, carries the de~Sitter Bunch--Davies state exactly onto the
+conformal vacuum of the radiation era, with no particles. The vacuum is then the floor,
+and it is blue: $\Delta^{2}=2k^{4}/(\pi^{2}M_{\mathrm{P}}^{2}\omega^{2})$ reaches $A_{s}$
+only at $k=2.9\times10^{23}~\mathrm{Mpc}^{-1}$. Gravitons frozen in the de~Sitter era
+are nearly scale invariant but have $\Delta^{2}=2H_{\Lambda}^{2}/(\pi^{2}M_{\mathrm{P}}^{2})
+=4.8\times10^{-122}$. Discreteness of whatever is turned into radiation gives a white
+compound-Poisson spectrum, $N=(\lambda k)^{3}/(32\pi^{2}n)$ for carriers of comoving
+density $n$, which a stretch makes larger rather than flatter: thermal and particle noise
+are $62$ to $71$ orders of magnitude too faint, and black holes, the carriers whose
+radiation is emitted last, are $10^{7}$ times too loud already at $\lambda=7.65$.
+Passing a faint pattern from aeon to aeon with amplification does not rescue it:
+reaching $A_{s}$ from the graviton level with the observed tilt needs
+$\ln(A_{s}/N_{0})/(1-n_{s})=7.4\times10^{3}$ e-folds of scale over which the inherited
+amplitude grows by $\lambda^{(1-n_{s})/2}$ per lap, the most that a stationary chain with
+the observed tilt allows (\lean{Dilation.inheritance_bound}), whereas the real transfer either decays
+(Fig.~\ref{fig:fade}) or grows several-fold per lap (Sec.~\ref{sec:recurrence}), which
+gives a staircase with one step per factor $\lambda$ in $k$. A stretching chain does turn
+a blue source into a flat plateau: with unit inheritance below a cut-off and
+$N\propto k^{p}$, the stationary spectrum is a geometric sum over laps, flat on average
+with a log-periodic ripple of period $\ln\lambda$ (the sharp cut-off sum is
+\lean{Dilation.blue_source_plateau}; the ripple follows by Poisson summation); but the plateau needs unit inheritance, or exactly
+$\lambda^{(1-n_{s})/2}$, on every scale up to a cut-off above $1~\mathrm{Mpc}^{-1}$,
+which no transfer computed here provides. The one channel not killed by its amplitude is
+a light field in the late de~Sitter era whose fluctuations become curvature when it
+dominates the radiation at $\Sigma$. It needs a new field, a slightly tachyonic mass,
+$m^{2}=-0.053H_{\Lambda}^{2}$, for the observed tilt with an exactly constant $\Lambda$, a
+fitted mean value, and a separately timed conversion of its energy into radiation: it is
+not a source the model contains. The conclusion is a case analysis over the sources the
+model contains, not a theorem about every conceivable mechanism; a seam noise postulated
+to be scale invariant at $2\times10^{-9}$ is not excluded by quantum mechanics, only
+unexplained.
+
+\subsection{What an aeon hands on}
+
+Even a perfect regeneration would have to start from a near-Friedmann bang, and an
+aeon like ours does not hand one on (\code{fade_transfer.py}, \code{aeon_budget.py}).
+If its matter fades away without passing its energy on, the radiation that reaches
+$\Sigma$ is the old CMB and neutrinos, and free streaming erases the datum on observable
+scales (Fig.~\ref{fig:fade}); but fading discards energy, against energy conservation,
+and its stretch is set by particle thresholds alone. If its matter is converted into
+radiation with its energy conserved, the converted radiation carries the matter's
+contrast and the inherited amplitude grows several-fold per lap
+(Sec.~\ref{sec:recurrence}). A constant decay rate gives a clean radiation term only if
+it exceeds $H_{\Lambda}$ (\lean{Dilation.slow_decay_unbounded},
+\lean{Dilation.fast_decay_tendsto}), which the cosmological bound on decaying dark
+matter, $f\Gamma<6.3\times10^{-3}$ to $1.6\times10^{-2}~\mathrm{Gyr}^{-1}$
+\cite{Poulin2016}, excludes by a factor of 4 to 9 for the whole of the dark matter. And a
+realistic aeon converts its matter in stars and black holes, whose last light dominates:
+light emitted $10^{12}$~yr after the bang has $\ln a_{e}=57$, Hawking evaporation of a
+solar-mass hole $\ln a_{e}=6.5\times10^{56}$ and of a $10^{9}M_{\odot}$ hole
+$6.5\times10^{83}$ \cite{Page1976}, and radiation emitted at $a_{e}$ in the $\Lambda$ era reaches $\Sigma$
+within a comoving distance $c/(a_{e}H_{\Lambda})$ of its source. The bridging-frame
+radiation density at $\Sigma$ is then dominated, by factors such as $e^{57}$ and beyond,
+by isolated points; $\tfrac14\delta\ln\rho_{g}$ is not a perturbation, and an average
+stretch has no meaning. An aeon with black holes cannot hand on a near-Friedmann bang
+unless something after the bounce erases what it inherits.
+
+\subsection{Inflation after every bounce}
+
+The smallest known addition that supplies both needs is a phase of inflation after each
+bounce. The inflaton's vacuum fluctuations are new in every aeon, adiabatic, nearly
+Gaussian and nearly scale invariant, so A16 holds automatically; and the expansion
+stretches whatever the previous aeon handed on far beyond the observable scales. I take
+a Starobinsky plateau \cite{Starobinsky1980} as the example and follow the sequence: a
+radiation bounce at $\rhoc$ (the radiation that crossed), a radiation era until
+$\rho_{r}=V(\phi_{B})$, $N_{\mathrm{tot}}$ e-folds of inflation, reheating and the hot big
+bang (\code{inflation_after_bounce.py}).
+
+The erasure is steep. Solving the linear radiation-plus-inflaton system across the onset
+of inflation, an inherited growing-mode curvature passes unchanged on scales outside the
+Hubble radius at onset, $k\ll k_{i}$, since there the radiation sets the clock that starts
+inflation, and is suppressed inside it: the transfer is $0.76$ at $k=k_{i}$,
+$2.3\times10^{-2}$ at $3k_{i}$, $4.5\times10^{-4}$ at $10k_{i}$ and $5.5\times10^{-7}$ at
+$30k_{i}$, the last varying by a factor $1.4$ as the slow-roll parameter at onset ranges
+from $10^{-4}$ to $10^{-3}$. For the inherited curvature to contribute less than $1\%$ of the observed power
+at the quadrupole scale with instantaneous reheating, $N_{\mathrm{tot}}\geq62.7$ suffices
+for an inherited amplitude of $10^{-4}$, and $65.6$ for a nonlinear one of order twenty, the
+last by linear extrapolation. Modes outside the onset Hubble radius pass unchanged and
+reach the lowest multipoles through the Grishchuk--Zel'dovich effect, which adds of order
+$(k_{i}\chi_{*})^{2}$ times their amplitude $A$ to the quadrupole; keeping that below
+$10^{-5}$ needs $N_{\mathrm{tot}}\geq63.6$ for $A=10^{-4}$, $68.2$ for $A=1$ and $69.7$ for
+$A=20$, an estimate with a unit coefficient. The calculation is linear and covers our own
+patch, whose ancestor held no late point sources, not the regions around them.
+Inflation also makes the stretch enormous: Eq.~\eqref{eq:alpha} gives
+$\lambda=e^{N_{\mathrm{tot}}+2.1}$ with the late matter converted and instantaneous
+reheating, $\lambda=1.3\times10^{29}$ at $N_{\mathrm{tot}}=65$
+(\lean{Dilation.reheated_radiation}, \lean{Dilation.total_dilation}). The bookkeeping of
+the entropy theorem still holds, the bundle's entropy growing by $\lambda^{3}=2\times10^{87}$
+per aeon and the previous aeon's share of today's entropy being $4\times10^{-88}$; but the
+entropy per own cell recurs because reheating regenerates it, not because the crossing
+radiation thermalizes. Leftover dust no longer matters: any $w=-2/3$ image present before inflation is diluted
+by $e^{-N_{\mathrm{tot}}}$ relative to the plateau, and if Tod's map held to that order,
+Eq.~\eqref{eq:image} would give $2\times10^{-27}\rho_{\Lambda}$ in size even if none of the
+dust converts (then $\lambda=1.7\times10^{28}$ at $N_{\mathrm{tot}}=65$), so with inflation neither the conversion of all matter into radiation that A7
+requires nor a fading of mass is needed at the level of the homogeneous map. And the relics of conformal cyclic cosmology are predicted absent: the region that
+became today's horizon sphere was $3$~mm in radius in the previous aeon's coordinates,
+and the expected number of previous-aeon Hawking points inside our horizon sphere is
+$10^{-80}$ for one per galaxy cluster and $10^{-64}$ for one per black hole (assumed
+counts).
+
+The fresh fluctuations are those of the plateau. With $V_{0}^{1/4}=7.9\times10^{15}$~GeV
+fitted to $A_{s}$, the pivot leaves the Hubble radius $N_{*}=55.6$ e-folds before the end
+of inflation for instantaneous reheating and $51.0$ for reheating at $3.1\times10^{9}$~GeV,
+the value of $N_{*}$ usually adopted for $R^{2}$ inflation \cite{Balkenhol2025},
+giving $n_{s}=0.9653$ and $0.9623$, $r=0.0034$ and $0.0040$, and running $-6\times10^{-4}$
+and $-7\times10^{-4}$. These lie $+0.1\sigma$ and $-0.6\sigma$ from Planck 2018,
+$n_{s}=0.9649\pm0.0042$ \cite{Planck2018X}, and $-0.9\sigma$ and $-1.8\sigma$ from the
+combination of Planck, SPT, ACT and BICEP/Keck, $0.9682\pm0.0032$, but $-2.6\sigma$ and
+$-3.6\sigma$ once DESI BAO is added, $0.9728\pm0.0029$ \cite{Balkenhol2025}, and
+$-2.9\sigma$ and $-3.9\sigma$ from ACT combined with Planck, CMB lensing and DESI DR1 BAO,
+$0.974\pm0.003$ \cite{ACTDR6}; $r$ is a tenth of
+the BICEP/Keck bound \cite{BICEPKeck2021}. These test the chosen plateau, not circular
+time.
+
+The completion has three costs. First, the inflaton must start each aeon displaced to
+$\phi_{B}\simeq5.5M_{\mathrm{P}}$ ($5.49$, $5.55$ and $5.63M_{\mathrm{P}}$ for
+$N_{\mathrm{tot}}=62$, $65$ and $70$), and nothing in the model puts it there: at the end
+of the previous aeon it is a heavy field at its minimum and crosses with $\phi=0$; thermal
+and vacuum fluctuations of a light field smoothed over the onset Hubble patch are
+$2\times10^{-5}M_{\mathrm{P}}$ and $10^{-6}M_{\mathrm{P}}$; and a kinetic fraction $f$ of
+$\rhoc$ at the bounce displaces the field by $3.21\sqrt{f}M_{\mathrm{P}}$ for small $f$,
+rising to $17M_{\mathrm{P}}$ as $f\to1$, and $f=0.93$ would be needed, which makes the bang stiff rather than radiation dominated, a bang whose
+image under $w'=-2/3-w$ would be a phantom $w=-5/3$ component in the previous aeon. This
+is why the near certainty of inflation found in loop quantum cosmology
+\cite{AshtekarSloan2010,BongaGupt2016}, for bounces dominated by the inflaton's kinetic
+energy, does not carry over to a radiation bang. Second, the reciprocal hypothesis can
+hold only at leading order at $\Sigma$: an exact A4 would turn the plateau into a
+radiation-dominated stretch of the previous aeon's late de~Sitter era, and $\Lambda$ then
+recurs as a constant of nature (A3) rather than through Tod's map. Inflation also makes
+the seam thick for observable modes: the bounce scale factor shrinks by about
+$e^{N_{\mathrm{tot}}}$, and the conformal offset $\delta\tau$ grows to $120$~Mpc at
+$N_{\mathrm{tot}}=65$, $k\,\delta\tau=6$ at the pivot, harmless for inherited
+perturbations, which are erased, but not for the inflaton's own state through the bounce:
+for $k\lesssim1/\delta\tau=8\times10^{-3}~\mathrm{Mpc}^{-1}$ ($\ell\lesssim120$) at
+$N_{\mathrm{tot}}=65$ the bounce is not adiabatic, the Bunch--Davies state is an assumption,
+and near the minimal $N_{\mathrm{tot}}$ the largest angular scales carry a definite but
+uncomputed signature of the bounce.
+Third, Penrose's programme is given up in two respects: its relics are predicted absent,
+and an aeon is no longer a conventional history without inflation
+\cite{MeissnerPenrose2025}. Penrose's objection that inflation cannot explain the low
+gravitational entropy of the bang is met differently here: smoothness is supplied by the
+previous aeon's de~Sitter expansion and the vanishing Weyl curvature at $\Sigma$, and
+inflation is asked only to stretch and to supply the fluctuations. Inflation in cyclic
+settings has precedents \cite{BiswasAlexander2009}; what is new here is that the stretch
+per aeon is fixed by the crossover through Eq.~\eqref{eq:alpha}.
+
+One candidate for the displacement looks promising and fails for an instructive reason.
+If gravity contains the term $R^{2}/(6M^{2})$ that makes the Starobinsky plateau, the
+scalaron is pushed, in the Einstein frame of that theory, by the trace of the matter, and
+conformal fields contribute the trace anomaly $\rho-3p=c_{A}E$, with
+$E=24H^{2}\ddot a/a$ the Euler density and
+$c_{A}=(N_{s}+11N_{\mathrm{D}}+62N_{\mathrm{V}})/(360\cdot16\pi^{2})$ for $N_{s}$ real
+scalars, $N_{\mathrm{D}}$ Dirac fermions and $N_{\mathrm{V}}$ vectors. Since
+$a^{3}E=8\,d(\dot a^{3})/dt$, the scalaron equation integrates exactly,
+$a^{3}\dot\phi=8c_{A}\dot a^{3}/(\sqrt6M_{\mathrm{P}})+C$. A scalaron at rest at the bounce,
+$C=0$, is pushed over the expanding half by
+$\Delta\phi=c_{A}\kappa^{2}\rhoc M_{\mathrm{P}}/(3\sqrt6)=35.2\,c_{A}M_{\mathrm{P}}$, since
+$\int_{0}^{\infty}H^{3}dt=\kappa\rhoc/24$ there (\lean{Dilation.bounce_hubble_cubed_integral},
+\lean{Dilation.anomaly_push}), which is $0.62M_{\mathrm{P}}$ for the Standard Model,
+$c_{A}=0.0175$, a ninth of what is needed. But the bounce of Sec.~\ref{sec:seam} is
+symmetric and $H$ is odd in time (\lean{Dilation.bounce_hubble_odd}): a scalaron at rest
+on the contracting branch is pulled back on the way in by exactly as much as it is pushed
+on the way out. A direct integration from rest at $t=-2\times10^{4}t_{B}$ with $c_{A}=0.01$
+reaches $-0.35M_{\mathrm{P}}$ at the bounce and ends $2.6\times10^{-6}M_{\mathrm{P}}$ from
+where it started (\code{inflation_after_bounce.py}). A net displacement needs $C\neq0$,
+an initial velocity, which is the original problem again, or a new aeon whose history
+starts at the bounce, which is a reading of A1. The anomaly's own energy density at the
+bounce is not small either, $0.19\rhoc$ for the Standard Model. The anomaly does not
+supply the displacement.
+
+The completion therefore answers both open questions of the endless chain with known
+physics and one new postulate. The fresh randomness is the inflaton's vacuum fluctuation,
+new in every aeon; the entropy is reset by the stretch, which inflation makes enormous.
+What it does not do is derive the randomness from circular time: the inflaton's starting
+value in every aeon is assumed (A17).
+
+% ============================================================
+\section{What the dark energy must do}
+\label{sec:darkenergy}
+
+An earlier version of this paper stated as its live test that the dark energy must be
+exactly constant, since otherwise the reciprocal map does not produce a radiation bang.
+That is more than the crossover needs. Write $x$ for the conformal time remaining to
+future infinity. Then $d(1/a)/dx=H$ exactly (\lean{Dilation.conformal_factor_deriv}), so
+the conformal factor $\Omega=1/a$ has a simple zero with a nonzero, timelike gradient at
+future infinity if and only if the Hubble rate tends to a positive constant: the
+dark-energy density must settle to a positive value. A smooth boundary, and Tod's
+continuation term by term, also need $H-H_{\infty}$ to vanish smoothly in $x$, which a
+light thawing field generically does not, since it approaches as a non-integer power of
+$x$; the inflationary version uses only the leading order.
+For a late-time equation of state that stays constant at $w<-1/3$, $1/a\propto x^{p}$ with
+$p=2/|1+3w|$, and the zero is simple only for $w=-1$ (\lean{Dilation.simple_zero_iff});
+the reciprocal image of such an aeon is a bang filled with a fluid of $w'=-2/3-w$, which is
+radiation only for $w=-1$ (\lean{Dilation.bang_radiation_iff}). A dark energy that keeps
+$w\neq-1$ for ever, decays to zero or changes sign removes the radiation bang; one that
+evolves today but settles to a positive constant, such as a thawing field in
+$V=V_{0}+m^{2}\phi^{2}/2$ with $V_{0}>0$, does not remove it at leading order, which is all
+that the inflationary version uses.
+
+Exactly constant $\Lambda$ is required in a stronger reading: the reciprocal map taken as
+an exact identity, with no inflation after the bounce. Every departure of the old aeon
+from $\Lambda$ plus radiation then has an image in the new one. Tod's map continues one
+function through $\Sigma$, $\hat R=-c_{1}^{-2}/\check R$, and in the conformal Friedmann
+equation a term $K\hat R^{j}$ becomes $(-1)^{j}Kc_{1}^{4-2j}\check R^{4-j}$
+(\lean{Dilation.tod_continuation_term}): the density exponent is reflected, $n\to4-n$,
+which is $w'=-2/3-w$, and a term with an odd power changes sign. Leftover dust does not
+spoil the conformal boundary itself \cite{Friedrich2017}, but it reappears in the next
+aeon as a $w=-2/3$ component. Under Tod's classical continuation its energy density is
+negative (\lean{Dilation.dust_image_negative}); in the loop-quantum seam of
+Sec.~\ref{sec:seam}, whose classical limit is the reflection $\check a=c_{1}^{-2}/\hat a$,
+it is positive (\lean{Dilation.w_dual_term}). Its size is the same either way. Carrying
+the map through with $c_{1}^{4}=\Lambda/m_{\Sigma}$ and the stretch of
+Eq.~\eqref{eq:alpha}, its density today relative to $\rho_{\Lambda}$ is
+\begin{equation}
+\frac{|\rho_{\mathrm{image}}|}{\rho_{\Lambda}}
+=\frac{\Omega_{\mathrm{left}}}{\Omega_{\Lambda}}
+\left(\frac{\Omega_{\Lambda}}{\Omega_{r}}\right)^{1/2}
+\left(\frac{m_{\mathrm{today}}}{m_{\Sigma}}\right)^{1/2}\frac{1}{\lambda},
+\label{eq:image}
+\end{equation}
+with $\Omega_{\mathrm{left}}$ the dust that survives to $\Sigma$ and $m_{\mathrm{today}}$
+today's radiation constant; for all of today's matter at $\lambda=1$ it is $39.7$
+(\code{aeon_budget.py}). At $\lambda=1$, the aeon as an earlier version of this paper wrote
+it, with matter that persists for ever, would need $\Omega_{\Lambda}=-0.018$ in a flat next
+aeon with the negative sign, and would carry a $w=-2/3$ component with $\Omega=0.67$ beside
+$\Omega_{\Lambda}=0.017$ with the positive one: exact A4 is inconsistent with it either way.
+Converting most of the matter removes most of the source and raises $m_{\Sigma}$ and
+$\lambda$ together: with a tenth of today's matter left and the rest converted today the
+image is $0.01\rho_{\Lambda}$ in size, and $0.008\rho_{\Lambda}$ with the Standard-Model
+thresholds. After inflation it is negligible (Sec.~\ref{sec:fresh}).
+
+What the data test is therefore a version, not the crossover. DESI DR2 prefers an
+evolving dark energy at $2.8\sigma$ to $4.2\sigma$ depending on the supernova sample
+($3.1\sigma$ for BAO with the CMB) \cite{DESI2025}; a recalibration of the DES
+supernovae lowers its combination from $4.2\sigma$ to $3.2\sigma$ \cite{DESDovekie2025},
+and the full DES multi-probe analysis finds $2.3\sigma$ to $3.2\sigma$ \cite{DES2026};
+constant-$w$ fits remain consistent with $w=-1$. A confirmed $w\neq-1$ today would exclude
+the version without inflation, whose live test this is. It would not test the crossover
+condition, which concerns the far future and can be tested only within a model of the
+dark energy. In the version that works, with inflation after the bounce, the requirement
+is the weak one: the dark energy must settle to a positive constant.
 
 % ============================================================
 \section{Global consistency}
@@ -1519,10 +2077,12 @@ conformal period, which needs $\Lambda>0$ (Sec.~\ref{sec:geometry}), and on the
 exactly conformally flat model the free massless vacuum on that circle is a
 well-defined, locally Hadamard state with finite stress (Sec.~\ref{sec:vacuum}). On
 the circle the conformal crossover requires the background to be a fixed point of the
-aeon map, which fixes $c_{1}$ and forces $\alpha=1$ (Secs.~\ref{sec:seam} and
-\ref{sec:perturbations}). On the
+aeon map, which fixes $c_{1}$, and the identification is twisted by the stretch of
+Eq.~\eqref{eq:alpha} unless the radiation constant is the same at the bang and at
+$\Sigma$ (Secs.~\ref{sec:seam} and \ref{sec:perturbations}). On the
 circle every classical field is also single-valued, so with deterministic transfer
-the perturbations must satisfy $|T(k)|=1$, which the data exclude
+the perturbations must satisfy $|T(k)|=1$, or vanish if the identification is
+stretched, which the data exclude
 (Sec.~\ref{sec:data}). The third condition is a consequence of the first two, not a
 separate level that can fail on its own: the data exclude exact circular time with
 deterministic inheritance, and what remains is recurrence without repetition
@@ -1543,29 +2103,19 @@ question does not arise.
 Whether nonlinear excited matter admits self-consistent states on the circle is
 open.
 
-\emph{Entropy.} At the crossover the metrics are related by
-$\check g=\Ohat^{-4}\hat g$; write $\varpi=\Ohat^{2}$, so $\check g=\varpi^{-2}\hat g$.
-A comoving 3-volume element then scales as $\varpi^{-3}$ and a coarse-grained entropy
-density as $\varpi^{+3}$, so the coarse-grained entropy in a fixed comoving cell is
-invariant under the rescaling, while the de~Sitter dilution before the surface drives
-the coarse-grained entropy per horizon toward the Gibbons--Hawking value. On a
-circle, however, the comoving coarse-grained entropy must return to its value after
-one circuit, and on the endless chain of identical aeons (A3) it must take the same
-value in every aeon, since an entropy that grew from aeon to aeon would be unbounded
-below toward the past; in either version whatever entropy an aeon produces must be
-removed before the crossover by a non-invertible process. The derived crossover is non-invertible for
-perturbations (Sec.~\ref{sec:perturbations}), and Penrose's information-loss reading
-of conformal cyclic cosmology supplies such a process for black holes
-\cite{PenroseCoT}; whether these suffice for the full entropy budget is not derived
-here, and is assumption A7.
+\emph{Entropy.} Entropy is not removed at the crossover; it is diluted by the stretch
+(Theorem~\ref{thm:entropy}). On a literal circle a fixed cell returns to itself after one
+lap only if $\lambda=1$, which is the case in which no entropy may be produced at all.
 
 \emph{Arrow of time.} In the conformal-cyclic aeon no comoving or geodesic observer
 reaches the crossover in finite proper time (Sec.~\ref{sec:geometry}), so no observer
-completes the loop and no reversal is experienced. The thermodynamic arrow is set
-anew each aeon by a low-Weyl bang, which the reciprocal map produces for the
-homogeneous background \cite{Tod2015}; that the perturbative Weyl curvature at the
-crossover is small enough for this reset is assumed (A9), and in the surviving
-version it depends on the regenerated spectrum.
+completes the loop and no reversal is experienced. The thermodynamic arrow is set anew
+each aeon by a low-Weyl bang, which the reciprocal map produces for the homogeneous
+background \cite{Tod2015}, and the entropy per own cell restarts from its thermal value
+(Theorem~\ref{thm:entropy}); what the crossover does not reset, the clumping of the
+transmitted radiation, inflation after the bounce erases (Sec.~\ref{sec:fresh}). That the
+perturbative Weyl curvature at the crossover is small enough for this reset is
+assumption A9.
 
 % ============================================================
 \section{Predictions, assumptions and open problems}
@@ -1573,25 +2123,26 @@ version it depends on the regenerated spectrum.
 
 \emph{Predictions.} The construction's distinctive positive statements are not
 observable: a radiation-like vacuum term at $10^{-124}$ of critical (on the literal
-circle only; the endless chain carries the ordinary vacuum), a nonsingular
-bang that caps the density at $\rhoc$, and a low-Weyl start at each crossover. Its
-sharp statements are requirements and exclusions. The dark energy must be a
-cosmological constant, $w=-1$, since otherwise the reciprocal map does not produce a
-radiation bang; DESI DR2 prefers evolving dark energy at $2.8\sigma$ to $4.2\sigma$
-depending on the data combination ($3.1\sigma$ for BAO with the CMB) \cite{DESI2025},
-which makes this the model's live test. Exact circular time with deterministic inheritance requires $|T(k)|=1$ and
-$r=0$, and is excluded. On the literal circle, no scalar heavier than about
-$2\times10^{7}$~GeV may be
-present at the cosmological period unless masses fade or the flat-space estimate
-fails. The surviving version, recurrence without repetition, predicts statistics
-identical in every aeon (not testable with one aeon), phase-coherent (growing-mode)
-initial perturbations and
-$r>0$ of unspecified size, and requires the regeneration spectrum of
-Eq.~\eqref{eq:Nreq}; it does not predict $A_{s}$ or $n_{s}$.
+circle only; the endless chain carries the ordinary vacuum), a nonsingular bang that
+caps the density at $\rhoc$, and a low-Weyl start at each crossover. Its sharp
+statements are requirements and exclusions. Exact repetition with deterministic
+inheritance is excluded for every stretch (Sec.~\ref{sec:data}), and on the literal
+circle no scalar heavier than about $2\times10^{7}$~GeV may be present at the
+cosmological period unless masses fade or the flat-space estimate fails. An endless chain
+of identical aeons needs fresh fluctuations in every aeon and an eraser of what each aeon
+inherits, and none of the sources examined inside the model supplies either
+(Sec.~\ref{sec:fresh}). With
+inflation after every bounce the chain is consistent with the data considered here and
+predicts the plateau's $n_{s}$ and $r$, for a Starobinsky plateau $n_{s}=0.962$ to $0.965$
+and $r=0.003$ to $0.004$, within one standard deviation of Planck alone and $2.6\sigma$ to
+$3.9\sigma$ from the combinations that include DESI BAO; it predicts that the
+relics of conformal cyclic cosmology are absent; and it requires only that the dark
+energy settle to a positive constant (Sec.~\ref{sec:darkenergy}). Exactly constant
+$\Lambda$ is the requirement of the version without inflation.
 
 \emph{Named assumptions.} A10 to A12 concern the vacuum on the literal circle and are
-not needed by the endless chain; the surviving version rests on A3, A13, A15 and A16,
-with A1 to A9 and A14 common to both.
+not needed by the endless chain; the surviving version rests on A3, A13, A15, A16 and, in
+its inflationary completion, A17, with A1 to A9 and A14 common to both.
 \begin{itemize}
 \item[A1.] The quantum regime $\rho\sim\rhoc$ is read in the check aeon's frame,
 while the same region is low-curvature de~Sitter in the hat frame. This is contested
@@ -1601,11 +2152,17 @@ while the same region is low-curvature de~Sitter in the hat frame. This is conte
 constant that enters the transfer function (the baryon and dark-matter densities,
 $\Neff$, the neutrino masses) are common to all aeons.
 \item[A4.] The reciprocal hypothesis $\Ohat\Ocheck=-1$ for the classical crossover
-\cite{PenroseCoT,Tod2015}.
+\cite{PenroseCoT,Tod2015}; with inflation after the bounce, at leading order at $\Sigma$
+only.
 \item[A5.] Effective loop quantum cosmology applies to a radiation fluid at the seam.
 \item[A6.] Shear vanishes at the seam; only a stiff-term proxy is tested.
-\item[A7.] Entropy produced in an aeon is removed before the crossover by
-non-invertible processes.
+\item[A7.] No entropy is removed. In the version without inflation, all matter,
+black holes included, becomes conformally invariant radiation before the crossover; the
+radiation crosses with its phase-space distribution unchanged and thermalizes early in
+the next radiation era (Theorem~\ref{thm:entropy}). This replaces an earlier A7, under
+which entropy was removed by a non-invertible process. With inflation after the bounce,
+whatever crosses is diluted by $\lambda^{3}$, and how massive particles continue through
+$\Sigma$ is left open \cite{Tod2022}.
 \item[A8.] Loop-quantum scheme independence (dressed metric against deformed
 algebra), argued robust for the conclusions but not proven.
 \item[A9.] The Weyl curvature hypothesis at $\Sigma$: the perturbative Weyl curvature
@@ -1621,14 +2178,20 @@ estimate fails on the curved aeon (Sec.~\ref{sec:massive}).
 \item[A13.] Perturbations are matched through $h$ and $h'$ at the crossover, rather
 than $h$ and $a^{2}h'$.
 \item[A14.] Spatial flatness, and the Bunch--Davies tensor state in the hat aeon.
-\item[A15.] The scalar datum that crosses is the comoving curvature $\mathcal{R}$,
-whose intra-aeon transfer is the matter transfer function; were it the
-uniform-density curvature, no endless chain could carry perturbations on the scales
-where its transfer exceeds unity, which include the acoustic scales
-(Theorem~\ref{thm:recurrence}(c)).
+\item[A15.] The scalar datum that crosses is the curvature $\zeta_{r}$ of
+Eq.~\eqref{eq:zetacross}, on slices of uniform conformal radiation density, with
+Einstein's equations holding after the bang for the transmitted radiation. Tod's Yamabe
+prescription would instead give $\zeta_{\mathrm{check}}=0$ at leading order. An earlier
+A15, that the comoving curvature of the matter crosses with the matter transfer function,
+is withdrawn.
 \item[A16.] The fluctuation added at each crossover is uncorrelated with the incoming
 perturbations and with those of all earlier aeons. This holds for vacuum noise; it is not automatic for regeneration by
 structure that the previous aeon's own perturbations seeded.
+\item[A17.] In the inflationary completion: every aeon inflates after its bounce for
+$N_{\mathrm{tot}}\gtrsim65$ to $70$ e-folds on a plateau whose inflaton starts at
+$\phi_{B}\simeq5.5M_{\mathrm{P}}$, a value the model does not explain, with the inflaton in
+the Bunch--Davies state for observable modes, which is not derived for
+$k\lesssim1/\delta\tau$ (Sec.~\ref{sec:fresh}).
 \end{itemize}
 
 \emph{The frame-dependence objection.} Assumption A1 is where the construction
@@ -1640,20 +2203,20 @@ quantum cosmology is not conformally invariant, so the statement that quantum
 geometry applies in each aeon's own physical frame is a postulate. Meissner and
 Penrose hold that the crossover remains classical \cite{MeissnerPenrose2025}, and I
 do not claim to settle the question. At the observable level the two pictures agree:
-the classical-crossover transfer $T_{h}=T_{\zeta}=1$ is the answer Meissner and Penrose
-would endorse, and the seam adds only the unobservable $(k\delta\tau)^{2}$
+the classical-crossover transfer, $T_{h}=1$ and the continuity of $\zeta_{r}$, is the
+answer Meissner and Penrose would endorse, and the seam adds only the unobservable $(k\delta\tau)^{2}$
 corrections. The idea of reading the loop-quantum bounce as the microstructure of
 the crossover is due to Shriethar and Rathinam \cite{ShrietharRathinam2020}.
 
-\emph{What would falsify each piece.} A confirmed $w\neq-1$ removes the radiation
-bang and with it the crossover. A primordial B-mode detection independently excludes
-the deterministic exact circle through $r=0$; it does not test the surviving version,
-which predicts $r>0$ of unspecified size. Beyond $w\neq-1$, the surviving version has at
-present no observational falsifier: its other statements concern the unobservable
-sequence of aeons or depend on the undetermined $N(k)$. It becomes testable once a
-regeneration mechanism is specified, through that mechanism's $A_{s}$, $n_{s}$,
-non-Gaussianity and largest-scale spectrum; a mechanism confined to the seam already
-fails Eq.~\eqref{eq:Nreq} (Sec.~\ref{sec:recurrence}). A heavy scalar at the cosmological
+\emph{What would falsify each piece.} A dark energy shown to decay to zero or to
+change sign removes the regular crossover in every version; a confirmed $w\neq-1$ today
+removes only the version without inflation (Sec.~\ref{sec:darkenergy}). A primordial
+B-mode detection excludes the deterministic exact circle through $r=0$ and tests the
+inflationary completion through its plateau's $r$, $0.003$ to $0.004$ for Starobinsky,
+within reach of the next generation of B-mode experiments; its $n_{s}$ is already under
+test (Sec.~\ref{sec:fresh}). A confirmed Hawking point or ring from a previous aeon would
+refute the inflationary completion, which predicts none; without inflation, a regeneration
+confined to the seam already fails Eq.~\eqref{eq:Nreq}. A heavy scalar at the cosmological
 period conflicts with A12. A proof that effective loop quantum cosmology cannot be
 read in the check frame, against A1, or that inhomogeneous shear necessarily diverges
 at the bounce, against A6, would remove the loop-quantum seam and leave Tod's
@@ -1669,9 +2232,11 @@ unitarity fails on spacetimes with closed timelike curves
 effective loop quantum cosmology at the seam, which would settle whether Tod's tensor
 data $c_{ij}$ can be carried through a regularized bang. The scalar seam coefficient.
 A reconciliation of the Meissner--Penrose spherical-wave equation with the planar
-sector. And, for the version that survives, a mechanism for the regeneration spectrum of
-Eq.~\eqref{eq:Nreq}, extended over the previous aeon, adiabatic and nearly Gaussian,
-and its confrontation with the large-scale CMB.
+sector. And, for the version that survives: the origin of the inflaton's starting value
+in every aeon, which the trace anomaly does not supply over a symmetric bounce; the
+inflaton's state through the bounce for modes with $k\,\delta\tau\lesssim1$; how massive particles continue through $\Sigma$; and a treatment of
+free-streaming radiation, with its energy flux and anisotropic stress, at an isotropic
+bang.
 
 % ============================================================
 \section{Machine-checked mathematics}
@@ -1680,14 +2245,15 @@ and its confrontation with the large-scale CMB.
 The algebraic and analytic steps of the paper's arguments are formalized in
 Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib2020} (Lean v4.35.0,
 Mathlib tag v4.35.0), in the project \code{lean/} that accompanies the paper.
-The formalization has eight modules, \code{Geometry}, \code{VacuumStress},
-\code{PointSplit}, \code{StateTheorem}, \code{Seam}, \code{Perturbations}, \code{Data}
-and \code{Recurrence}. It builds without errors, contains no \code{sorry}, and declares no
-axioms of its own. An axiom audit (\texttt{\#print axioms}) of all 153 theorems in
-the project, recorded in \code{AXIOM_AUDIT.txt}, shows that every one depends only
-on Lean's three standard axioms: propositional extensionality, choice and quotient
-soundness. Tables~\ref{tab:lean} and~\ref{tab:leanrec} map the results of the paper to
-the declarations that check them; what is not formalized is listed after them.
+The formalization has nine modules, \code{Geometry}, \code{VacuumStress},
+\code{PointSplit}, \code{StateTheorem}, \code{Seam}, \code{Perturbations}, \code{Data},
+\code{Recurrence} and \code{Dilation}. It builds without errors, contains no \code{sorry},
+and declares no axioms of its own. An axiom audit (\texttt{\#print axioms}) of all 202
+theorems in the project, recorded in \code{AXIOM_AUDIT.txt}, shows that every one depends
+only on Lean's three standard axioms: propositional extensionality, choice and quotient
+soundness. Tables~\ref{tab:lean}, \ref{tab:leanrec} and~\ref{tab:leandil} map the results
+of the paper to the declarations that check them; what is not formalized is listed after
+them.
 
 \begin{table}[p]
 \centering
@@ -1725,7 +2291,7 @@ Super-inflation band; $2H^{2}+\dot H=(2\kappa/3)\rho^{2}/\rhoc$ on the bounce (t
 \lean{Seam.HB_eq}, \lean{Seam.bounce_Hdot}, \lean{Seam.superinflation_iff}, \lean{Seam.Hdot_general}, \lean{Seam.seam_potential}, \lean{Seam.seam_halfwidth} \\
 Eq.~\eqref{eq:aeonmap} from the reciprocal substitution; invariant $m\Lambda$; fixed point; the drifting tower allowed without A3; inequality $\rho_{\Lambda}<\rhoc$ &
 \lean{Seam.aeonMap_from_reciprocal}, \lean{Seam.aeonMap_invariant}, \lean{Seam.aeonMap_fixed_iff}, \lean{Seam.aeonMap_fixed_iff_rpow}, \lean{Seam.aeonMap_drift}, \lean{Seam.dilation_free_without_A3}, \lean{Seam.late_time_rate_pos_iff} \\
-Eq.~\eqref{eq:alpha}: the final algebraic step, $\lambda^{4}=1$ with $\lambda>0$ forces $\lambda=1$ &
+The special case $m_{\Sigma}=m_{b}$ of Eq.~\eqref{eq:alpha}: $\lambda^{4}=1$ with $\lambda>0$ forces $\lambda=1$ &
 \lean{Seam.alpha_eq_one} \\
 Ingredients of $T_{h}=1$: the mode functions solve their equations; hat-side data $(1,0)$ and $(0,0)$ at $\Sigma$; the regular branch tends to 1 &
 \lean{Perturbations.frozen_solves}, \lean{Perturbations.frozen_solves_deriv}, \lean{Perturbations.decaying_solves}, \lean{Perturbations.j0_solves}, \lean{Perturbations.frozen_data_at_zero}, \lean{Perturbations.decaying_data_at_zero}, \lean{Perturbations.frozen_tendsto_one}, \lean{Perturbations.j0_tendsto_one} \\
@@ -1753,7 +2319,7 @@ Step & Lean declarations \\
 \midrule
 Theorem~\ref{thm:recurrence}(a)--(d), scalar steps: fixed point, closed form and convergence; bounded endless chains for $t<1$, $t=1$, $t>1$; deterministic chains carry nothing; cycles of $L$ aeons; $t=1$ with $N>0$ is unbounded &
 \lean{Recurrence.fixed_point_iff}, \lean{Recurrence.iterate_closed_form}, \lean{Recurrence.iterate_tendsto}, \lean{Recurrence.eternal_eq_fixed}, \lean{Recurrence.eternal_contracting}, \lean{Recurrence.eternal_unit}, \lean{Recurrence.eternal_amplifying}, \lean{Recurrence.eternal_deterministic_trivial}, \lean{Recurrence.periodic_loop}, \lean{Recurrence.periodic_loop_unit}, \lean{Recurrence.quantum_excludes_exact} \\
-Theorem~\ref{thm:recurrence}(d),(e): $K^{2}=\lambda K$; the fixed covariance, its uniqueness, bounded endless covariance sequences; for $|\lambda|<1$ the Gaussian of covariance $V_{*}$ solves the invariance equation and no other continuous normalized solution does; none for $|\lambda|\geq1$ &
+Theorem~\ref{thm:recurrence}(d),(e): $K^{2}=\mu K$; the fixed covariance, its uniqueness, bounded endless covariance sequences; for $|\mu|<1$ the Gaussian of covariance $V_{*}$ solves the invariance equation and no other continuous normalized solution does; none for $|\mu|\geq1$ &
 \lean{Recurrence.outer_mul_outer}, \lean{Recurrence.rank_one_fixed_point}, \lean{Recurrence.rank_one_fixed_point_unique}, \lean{Recurrence.rank_one_eternal}, \lean{Recurrence.fixed_state_exists}, \lean{Recurrence.fixed_state_unique}, \lean{Recurrence.no_fixed_state} \\
 The noise is compulsory: $\det K=0$ gives $\det Y\geq\tfrac14$, and then the noise is positive in every quadrature &
 \lean{Recurrence.hw_projection}, \lean{Recurrence.noise_every_quadrature} \\
@@ -1763,8 +2329,42 @@ Corollary~\ref{cor:repeat}, Eq.~\eqref{eq:Nreq} and the literal circle of Sec.~\
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Continuation of Table~\ref{tab:lean}: the stretch, the crossing datum, chains of
+stretched aeons, entropy, inflation and dark energy (Secs.~\ref{sec:perturbations},
+\ref{sec:data}, \ref{sec:recurrence}, \ref{sec:entropy}, \ref{sec:fresh} and
+\ref{sec:darkenergy}), all in the module \code{Dilation}. The physics behind each step,
+Tod's map, energy conservation, the separate-universe Friedmann equation and the lap model,
+enters as hypotheses.}
+\label{tab:leandil}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+Step & Lean declarations (prefix \code{Dilation.} omitted) \\
+\midrule
+Eq.~\eqref{eq:alpha} and its floors: the next bang inherits $m_{\Sigma}$; $\lambda^{4}=m_{\Sigma}/m_{b}$; $\lambda=1$ iff $m_{\Sigma}=m_{b}$; $\lambda>1$ when $m$ grows; the conversion floor &
+\lean{check_radiation_eq_late}, \lean{dilation_law}, \lean{dilation_eq_one_iff}, \lean{dilation_gt_one}, \lean{conversion_floor}, \lean{dilation_floor} \\
+Eq.~\eqref{eq:zetacross}: the new side's Friedmann constraint, the 3-metric on uniform-density slices, $\zeta$ on those slices and its frame invariance, the reciprocal hypothesis as the frame with uniform $\rho_{g}=\Lambda/8\pi G$ &
+\lean{check_friedmann_iff}, \lean{metric_on_uniform_density}, \lean{zeta_check}, \lean{zeta_frame_invariant}, \lean{reciprocal_iff}, \lean{reciprocal_frame_density} \\
+Sec.~\ref{sec:data}, $\lambda>1$: unrolling the lap; deterministic inheritance carries nothing &
+\lean{dilated_iterate}, \lean{dilated_deterministic_trivial} \\
+Proposition~\ref{prop:stretched}: endless chains are stationary; uniqueness and the series; required noise; the inheritance bound $t\leq\lambda^{1-n_{s}}$; a red tilt contradicts deterministic inheritance &
+\lean{dilated_eternal_iterate}, \lean{dilated_eternal_stationary}, \lean{dilated_chain_unique}, \lean{dilated_chain_tsum}, \lean{dilated_required_noise}, \lean{inheritance_bound}, \lean{red_tilt_excludes} \\
+Theorem~\ref{thm:entropy}(ii)--(v): $s_{\mathrm{th}}(\lambda^{4}m)=\lambda^{3}s_{\mathrm{th}}(m)$; recurrence per own cell; arriving entropy; the bundle's entropy is positive, increasing, tends to zero toward the past and to infinity toward the future; the second-law floor &
+\lean{thermal_entropy_dilation}, \lean{entropy_recurs}, \lean{arriving_entropy_le_thermal}, \lean{ancestral_entropy_pos}, \lean{ancestral_entropy_strictMono}, \lean{ancestral_entropy_tendsto_zero}, \lean{ancestral_entropy_tendsto_atTop}, \lean{second_law_floor} \\
+Sec.~\ref{sec:fresh}: the plateau of a blue source; reheating and the total stretch; $\int_{0}^{\infty}H^{3}dt$ on the bounce and the half-bounce anomaly push; $H$ odd on the bounce &
+\lean{blue_source_plateau}, \lean{reheated_radiation}, \lean{total_dilation}, \lean{anomalyPrimitive_hasDerivAt}, \lean{anomaly_integral}, \lean{bounce_hubble_cubed_integral}, \lean{anomaly_push}, \lean{bounce_hubble_odd} \\
+Secs.~\ref{sec:fresh} and~\ref{sec:darkenergy}: Tod's continuation term by term and the negative dust image; the $w$-duality; a radiation bang iff $w=-1$; a simple zero iff $w=-1$; $\Omega'=-H$; slow decay never gives clean radiation &
+\lean{tod_continuation_term}, \lean{dust_image_negative}, \lean{w_dual_term}, \lean{w_dual_exponent}, \lean{w_dual_involution}, \lean{bang_radiation_iff}, \lean{simple_zero_iff}, \lean{conformal_factor_deriv}, \lean{decay_radiation_hasDerivAt}, \lean{decay_radiation_zero}, \lean{slow_decay_unbounded}, \lean{fast_decay_tendsto} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Lean checks mathematics, not physics, and it checks the steps listed in
-Tables~\ref{tab:lean} and~\ref{tab:leanrec}, not the arguments around them. Not formalized are: in
+Tables~\ref{tab:lean}, \ref{tab:leanrec} and~\ref{tab:leandil}, not the arguments around them. Not formalized are: in
 Theorem~\ref{thm:state}, the identification of $\rho$ with the spectral density
 of $\phi(f)\Omega$ and the regularity of that density, independence of the lift,
 the group-averaging identity, the degeneracy of $\Delta_{T}$ and its center, the
@@ -1778,8 +2378,12 @@ differentiation is checked; Corollary~\ref{cor:flrw} and the conformal transport
 behind the $10^{-124}$ estimate; the power-series analysis behind the
 ${}_{2}F_{1}$ primitive (convergence, termwise differentiation, the binomial series
 for $(1-x)^{-1/2}$, and Gauss's theorem behind
-$C_{4}={}_{2}F_{1}(-\tfrac14,\tfrac12;\tfrac34;1)$); the physics of the dilation
-behind $\alpha=1$, that it rescales $m$ by $\lambda^{-4}$ and that $\alpha=\lambda$;
+$C_{4}={}_{2}F_{1}(-\tfrac14,\tfrac12;\tfrac34;1)$); the physics of the stretch, that a
+dilation rescales $m$ by $\lambda^{-4}$, that the radiation crossing $\Sigma$ keeps its
+bridging-frame density, and that the lap acts on the dimensionless power per logarithmic
+interval; the kinetic theory and the concavity behind Theorem~\ref{thm:entropy}; the
+Einstein--Boltzmann, conversion and inflation calculations of Secs.~\ref{sec:data}
+to~\ref{sec:fresh};
 the matching and regular-singular-point theory that selects the regular branch for
 $T_{h}=1$; the complete-positivity condition of Holevo and Werner and its reduction to
 the scalar inequality, a hypothesis of \lean{Recurrence.hw_projection}, and the action
@@ -1788,12 +2392,12 @@ theorems, together with the properties assumed of an invariant state's
 characteristic function (continuity, $\chi(0)=1$, $|\chi|\leq1$) and the fact that the
 invariant Gaussian is a physical state, $V_{*}+\tfrac{i}{2}J\geq0$, which follows from
 the complete-positivity condition since $KJK^{\mathsf T}=0$ for rank-one $K$; the
-identification of $t$ and $N$ with $\lambda^{2}$ and the noise $Y$ of the covariance
+identification of $t$ and $N$ with $\mu^{2}$ and the noise $Y$ of the covariance
 model, including $N>0$ from the positivity of $Y$; the mode-by-mode action of the lap
 (linear scales, a crossover mapping comoving points to themselves); the physical
 premises A3, A13, A15 and A16 of
-Theorem~\ref{thm:recurrence}, whose formal statements are elementary properties of a
-linear Gaussian model of the laps; the conformal-defect and $\rhoc$-scaling formulas of the
+Theorem~\ref{thm:recurrence} and Proposition~\ref{prop:stretched}, whose formal
+statements are elementary properties of a linear Gaussian model of the laps; the conformal-defect and $\rhoc$-scaling formulas of the
 seam, checked numerically; the case $\Lambda<0$, which recollapses and has no future infinity;
 every floating-point number, which comes from the scripts; and every physical
 modelling input, from effective loop quantum cosmology to the measured CMB transfer
@@ -1825,38 +2429,54 @@ backgrounds. Massive fields lose F-locality, and the image-stress envelope of he
 scalars would exceed critical.
 
 On the cosmological side the loop-quantum bounce can be glued to the conformal
-crossover, with a corrected reciprocal hypothesis that recovers Penrose and Tod in
-the classical limit, given the contested postulate A1. Linear perturbations cross
-with unit transfer, and on the circle the conformal crossover forces $\alpha=1$. With deterministic inheritance
-around the loop that requires $|T(k)|=1$ mode by mode, which the observed acoustic
-peaks exclude. Exact circular time with deterministic inheritance is therefore ruled
-out by current data.
+crossover, with a corrected reciprocal hypothesis that recovers Penrose and Tod in the
+classical limit, given the contested postulate A1. Tensor perturbations cross with unit
+transfer, and the scalar datum that crosses is the curvature of the radiation on
+uniform-density slices; free streaming erases it on scales $k\gtrsim10^{-3}~\mathrm{Mpc}^{-1}$
+in an aeon whose matter disappears, and conversion of clumped matter with its energy
+conserved amplifies it. The crossover
+hands the next aeon the radiation that reaches future infinity, so identical aeons are
+related by a comoving stretch with $\lambda^{4}=m_{\Sigma}/m_{b}$, the ratio of the
+radiation constants at the crossover and at the bang; an earlier version of this paper
+set $\lambda=1$, which holds only if no matter becomes radiation and no particle species
+annihilate. With deterministic inheritance exact repetition is excluded for every
+stretch: by the observed spectrum, and for $\lambda>1$ with a transfer that dies away on
+small scales even without it.
 
-What survives is recurrence without repetition. Given the matching conditions the
-crossover is a projection, so quantum mechanics forces it to add fluctuations to
-every mode, and exact deterministic recurrence is excluded twice over. An endless
-chain of identical aeons, with no first and no last, then has a unique stationary
-spectrum, $P_{*}=N/(1-|T|^{2})$, the same in every aeon and reached from any history,
-while each aeon inherits its largest-scale pattern and redraws nearly all of its
-finer structure; without the added fluctuations it would carry no perturbations at
-all. This version is consistent with the data if the comoving curvature is the
-variable that crosses and the regeneration spectrum is $N=(1-|T|^{2})P_{\mathrm{obs}}$,
-which supplies more than half of the observed power at $k=10^{-2}~\mathrm{Mpc}^{-1}$
-and more than $96\%$ at the pivot and above, and must fall away as $1-|T|^{2}$ on the
-largest scales; nothing here derives it. Time is then a line of aeons rather than a
-circle, and the vacuum result above, which concerns the literal circle, is not needed
-on it: the circle survives only in the sameness of the statistics from aeon to aeon,
-and literally only under
-a state-level standard of consistency weaker than the one the vacuum satisfies. In
-every version the dark energy must be a cosmological constant, which the current
+What survives is recurrence without repetition. Where the crossover is a projection, for
+tensor modes under the matching conditions and for scalar modes if the new bang is a
+perfect fluid, quantum mechanics forces it to add fluctuations, and exact deterministic
+recurrence is excluded twice over; where it is not, the data still require fresh
+fluctuations. An endless chain of
+identical aeons, with no first and no last, then has a unique stationary spectrum, the
+same in every aeon and reached from any history; without the added fluctuations it would
+carry no perturbations at all. Entropy does not obstruct it. Radiation entropy crosses
+unchanged, the entropy per own comoving cell recurs, and the entropy of a fixed bundle of
+world lines grows by $\lambda^{3}$ per aeon and tends to zero toward the past, so nothing
+has to be removed; for our aeon the second law with its black holes requires
+$\lambda\geq6.6\times10^{4}$. What the chain needs is fresh fluctuations in every aeon and
+an eraser of what each aeon hands on, and none of the sources examined inside the model
+supplies either: every
+internal source is too faint by 62 to 113 orders of magnitude, too blue or too lumpy, and
+an aeon with evaporating black holes hands on a non-perturbative bang. Inflation after
+every bounce supplies both, the erasure for an inheritance that is perturbative, with the observed amplitude fitted and the plateau's tilt and
+tensor ratio predicted, $n_{s}=0.962$ to $0.965$ and $r=0.003$ to $0.004$ for Starobinsky;
+its cost is an inflaton displaced by about $5.5M_{\mathrm{P}}$ at the start of every aeon,
+which nothing in the model supplies: the trace anomaly pushes a scalaron toward the plateau
+on the way out of the bounce but pulls it back by as much on the way in. Time is then a line of aeons
+rather than a circle, and the vacuum result above, which concerns the literal circle, is
+not needed on it: the circle survives in the sameness of the statistics from aeon to aeon.
+The crossover requires the dark energy to settle to a positive constant; exactly constant
+$\Lambda$ is the requirement of the version without inflation, which the current
 preference for evolving dark energy is testing.
 
 The algebraic and analytic steps behind these statements are machine-checked in Lean,
 the physics behind them is stated as named assumptions, and every computed number is
-reproduced by an accompanying script. The next calculations are definite: a
-mechanism for the regeneration spectrum $N(k)$, extended over the previous aeon, and
-its confrontation with the large-scale CMB; a Hadamard state for massive fields on an F-local algebra; the interacting and
-graviton cases; and an inhomogeneous treatment of the loop-quantum seam.
+reproduced by an accompanying script. The next calculations are definite: the origin of
+the inflaton's starting value in every aeon; how massive particles continue through the
+crossover; free-streaming radiation at an isotropic bang; a Hadamard state for massive
+fields on an F-local algebra; the interacting and graviton cases; and an inhomogeneous
+treatment of the loop-quantum seam.
 
 % ============================================================
 \appendix
@@ -1951,10 +2571,21 @@ the $\Lambda$ threshold.
 \code{anisotropy_bounce.py} (Sec.~\ref{sec:seam}).
 \item \code{seam_perturbation_numbers.py} (Secs.~\ref{sec:seam} and
 \ref{sec:perturbations}, and Appendix~\ref{app:seam}).
-\item \code{statistical_loop.py} (Sec.~\ref{sec:recurrence},
-Fig.~\ref{fig:recurrence}): the Eisenstein--Hu transfer function, the growth factor
-and nonlinear scale, the conformal times and causal overlap, Monte-Carlo chains of
-aeons, the literal-circle variances, and the quantum fixed-point check.
+\item \code{statistical_loop.py} (Secs.~\ref{sec:data} and \ref{sec:recurrence}): the
+Eisenstein--Hu transfer function used for comparison, the growth factor and nonlinear
+scale, the conformal times and causal overlap, Monte-Carlo chains of aeons, the
+literal-circle variances, and the quantum fixed-point check.
+\item \code{fade_transfer.py} (Secs.~\ref{sec:data} and \ref{sec:recurrence},
+Fig.~\ref{fig:fade}): the Einstein--Boltzmann transfer of the crossing datum for an aeon
+whose matter fades, its small- and large-$k$ forms and convergence, and the stationary
+chains with the threshold stretch.
+\item \code{aeon_budget.py} (Secs.~\ref{sec:alpha}, \ref{sec:recurrence},
+\ref{sec:entropy}, \ref{sec:fresh} and \ref{sec:darkenergy}): the stretch floors, the
+entropy budget and ancestry, the images of leftover matter, the internal noise sources,
+and conversion of matter into radiation with energy conserved.
+\item \code{inflation_after_bounce.py} (Sec.~\ref{sec:fresh}): the plateau's predictions
+and their distance from the data, the timeline and stretch, the erasure transfer, and the
+candidate sources of the inflaton's displacement.
 \end{itemize}
 
 \section*{AI-use statement}
@@ -1962,11 +2593,12 @@ aeons, the literal-circle variances, and the quantum fixed-point check.
 The derivations, scripts, Lean proofs and text of this paper were developed with
 extensive use of an AI system (Claude, Anthropic), which also carried out internal
 review passes; these are not independent peer review. Statements described as
-machine-checked correspond to the Lean declarations of Tables~\ref{tab:lean}
-and~\ref{tab:leanrec};
+machine-checked correspond to the Lean declarations of Tables~\ref{tab:lean},
+\ref{tab:leanrec} and~\ref{tab:leandil};
 Theorem~\ref{thm:state}, Corollary~\ref{cor:flrw} and Proposition~\ref{prop:seam} are
-not formalized as stated; the mathematical steps of Theorem~\ref{thm:recurrence} and
-Corollary~\ref{cor:repeat} are, and their physical premises are not. The author takes full responsibility for the content.
+not formalized as stated; the mathematical steps of Theorem~\ref{thm:recurrence},
+Corollary~\ref{cor:repeat}, Proposition~\ref{prop:stretched} and parts (ii) to (v) of
+Theorem~\ref{thm:entropy} are, and their physical premises are not. The author takes full responsibility for the content.
 
 % ============================================================
 \begin{thebibliography}{99}
@@ -2186,6 +2818,74 @@ arXiv:2503.14738.
 \bibitem{AshtekarWilsonEwing2009} A.~Ashtekar and E.~Wilson-Ewing, ``Loop quantum
 cosmology of Bianchi type I models,'' Phys.\ Rev.\ D \textbf{79}, 083535 (2009),
 doi:10.1103/PhysRevD.79.083535.
+
+\bibitem{EganLineweaver2010} C.~A.~Egan and C.~H.~Lineweaver, ``A Larger Estimate of the
+Entropy of the Universe,'' Astrophys.\ J.\ \textbf{710}, 1825 (2010),
+doi:10.1088/0004-637X/710/2/1825, arXiv:0909.3983.
+
+\bibitem{Starobinsky1980} A.~A.~Starobinsky, ``A new type of isotropic cosmological
+models without singularity,'' Phys.\ Lett.\ B \textbf{91}, 99 (1980),
+doi:10.1016/0370-2693(80)90670-X.
+
+\bibitem{Friedrich2017} H.~Friedrich, ``Sharp asymptotics for Einstein-$\lambda$-dust
+flows,'' Commun.\ Math.\ Phys.\ \textbf{350}, 803 (2017), doi:10.1007/s00220-016-2716-6,
+arXiv:1601.04506.
+
+\bibitem{ACTDR6} T.~Louis \emph{et al.} (ACT Collaboration), ``The Atacama Cosmology
+Telescope: DR6 Power Spectra, Likelihoods and $\Lambda$CDM Parameters,''
+arXiv:2503.14452 (2025).
+
+\bibitem{Balkenhol2025} L.~Balkenhol \emph{et al.}, ``Inflation at the End of 2025:
+Constraints on $r$ and $n_{s}$ Using the Latest CMB and BAO Data,'' Open J.\ Astrophys.\
+\textbf{9} (2026), doi:10.33232/001c.164435, arXiv:2512.10613.
+
+\bibitem{AshtekarSloan2010} A.~Ashtekar and D.~Sloan, ``Loop quantum cosmology and slow
+roll inflation,'' Phys.\ Lett.\ B \textbf{694}, 108 (2010),
+doi:10.1016/j.physletb.2010.09.058, arXiv:0912.4093.
+
+\bibitem{BongaGupt2016} B.~Bonga and B.~Gupt, ``Inflation with the Starobinsky potential
+in Loop Quantum Cosmology,'' Gen.\ Relativ.\ Gravit.\ \textbf{48}, 71 (2016),
+doi:10.1007/s10714-016-2071-0, arXiv:1510.00680.
+
+\bibitem{Poulin2016} V.~Poulin, P.~D.~Serpico and J.~Lesgourgues, ``A fresh look at
+linear cosmological constraints on a decaying dark matter component,'' JCAP
+\textbf{08}, 036 (2016), doi:10.1088/1475-7516/2016/08/036, arXiv:1606.02073.
+
+\bibitem{SteinhardtTurok2002} P.~J.~Steinhardt and N.~Turok, ``A Cyclic Model of the
+Universe,'' Science \textbf{296}, 1436 (2002), doi:10.1126/science.1070462,
+arXiv:hep-th/0111030.
+
+\bibitem{Tolman1931} R.~C.~Tolman, ``On the Theoretical Requirements for a Periodic
+Behaviour of the Universe,'' Phys.\ Rev.\ \textbf{38}, 1758 (1931),
+doi:10.1103/PhysRev.38.1758.
+
+\bibitem{BiswasAlexander2009} T.~Biswas and S.~Alexander, ``Cyclic Inflation,''
+Phys.\ Rev.\ D \textbf{80}, 043511 (2009), doi:10.1103/PhysRevD.80.043511,
+arXiv:0812.3182.
+
+\bibitem{HawkingHertogReall2001} S.~W.~Hawking, T.~Hertog and H.~S.~Reall, ``Trace
+anomaly driven inflation,'' Phys.\ Rev.\ D \textbf{63}, 083504 (2001),
+doi:10.1103/PhysRevD.63.083504, arXiv:hep-th/0010232.
+
+\bibitem{Wands1999} D.~Wands, ``Duality invariance of cosmological perturbation
+spectra,'' Phys.\ Rev.\ D \textbf{60}, 023507 (1999), doi:10.1103/PhysRevD.60.023507,
+arXiv:gr-qc/9809062.
+
+\bibitem{DESDovekie2025} B.~Popovic \emph{et al.}, ``The Dark Energy Survey Supernova
+Program: A Reanalysis Of Cosmology Results And Evidence For Evolving Dark Energy With An
+Updated Type Ia Supernova Calibration,'' Mon.\ Not.\ R.\ Astron.\ Soc.\ (2026),
+doi:10.1093/mnras/stag632, arXiv:2511.07517.
+
+\bibitem{DES2026} T.~M.~C.~Abbott \emph{et al.} (DES Collaboration), ``Constraints on
+Dynamical Dark Energy from Multiple Probes in the Full Dark Energy Survey,''
+arXiv:2605.27221 (2026).
+
+\bibitem{Tod2022} P.~Tod, ``Some questions about Conformal Cyclic Cosmology,''
+arXiv:2202.10864 (2022).
+
+\bibitem{Page1976} D.~N.~Page, ``Particle emission rates from a black hole: Massless
+particles from an uncharged, nonrotating hole,'' Phys.\ Rev.\ D \textbf{13}, 198 (1976),
+doi:10.1103/PhysRevD.13.198.
 
 \end{thebibliography}
 

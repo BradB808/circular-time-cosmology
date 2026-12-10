@@ -6,6 +6,7 @@ import CircularTime.Seam
 import CircularTime.Perturbations
 import CircularTime.Data
 import CircularTime.Recurrence
+import CircularTime.Dilation
 
 /-!
 # Circular time — machine-checked mathematics

@@ -13,7 +13,9 @@ N_eff = 3.046, z_* = 1089.92, flat):
     the full fit with baryons and BAO wiggles (their Eqs. 2-24) and the no-wiggle fit (Eqs. 26-31,
     shape parameter alpha_Gamma). Checks: T -> 1 as k -> 0, max_k T on 1e-5 <= k <= 10 Mpc^-1 for
     both forms, and the power of k in 1 - T between 1e-5 and 1e-4 Mpc^-1.
-(2) The loop table. R is conserved for dust + Lambda, so the intra-aeon transfer of R is T_m(k); the
+(2) The loop table for the comoving curvature R (the datum an earlier version of the paper assumed to
+    cross; the datum that crosses is the radiation's curvature, see fade_transfer.py, and these numbers
+    are kept only for comparison). R is conserved for dust + Lambda, so the intra-aeon transfer of R is T_m(k); the
     crossover multiplies it by the seam factor 1 - c2 (k dtau)^2, c2 = 3.19, dtau = 6.9e-27 Mpc
     (from seam_perturbation_numbers.py). At ten wavenumbers: T, the lap-to-lap correlation (= T),
     the fresh fraction 1 - T^2, the regeneration N/P_obs = 1 - T^2 needed for P* = P_obs, and
@@ -56,7 +58,7 @@ N_eff = 3.046, z_* = 1089.92, flat):
     endless-chain value P* = N/(1 - T^2) equal to (1 + T^L)/(1 - T^L). Monte Carlo: 200000
     realizations of L independent noise values each, periodic system solved exactly, for
     L in {1, 3, 10} and T in {0.5, 0.9, 0.99}. Also (1 + T)/(1 - T) (the L = 1 ratio) at k_2, 1e-3, 0.05.
-(10) Causal past: the previous-aeon conformal time eta_ov = eta_inf + eta_* - chi_* at which the past
+(10) Causal past (lambda = 1; aeon_budget.py adds the stretch): the previous-aeon conformal time eta_ov = eta_inf + eta_* - chi_* at which the past
     light cones of two antipodal last-scattering points first overlap (each cone has radius
     eta_* in this aeon plus eta_inf - eta_ov in the previous one; overlap when that equals chi_*), the
     scale factor and redshift at eta_ov in that aeon (same background), and the condition
@@ -65,8 +67,8 @@ N_eff = 3.046, z_* = 1089.92, flat):
 All random numbers come from numpy's default_rng with the fixed seed SEED below.
 Every number printed comes from this run and is stored in results/statistical_loop.json.
 
-Run:  python statistical_loop.py      Writes results/statistical_loop.json,
-      figures/statistical_loop.png and a copy in ../paper/figures/statistical_loop.png
+Run:  python statistical_loop.py      Writes results/statistical_loop.json and
+      figures/statistical_loop.png
 """
 import json
 import os
@@ -792,9 +794,7 @@ def main():
     figpath = os.path.join(FIG, "statistical_loop.png")
     fig.savefig(figpath, dpi=140, bbox_inches="tight")
     print("# figure saved: %s" % figpath)
-    if os.path.isdir(PAPER_FIG):
-        shutil.copy(figpath, os.path.join(PAPER_FIG, "statistical_loop.png"))
-        print("# copied to paper/figures/statistical_loop.png")
+    # the three-aeon illustration is no longer used in the paper, so it is not copied there
 
     with open(os.path.join(RES, "statistical_loop.json"), "w") as f:
         json.dump(out, f, indent=2)

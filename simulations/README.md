@@ -8,15 +8,16 @@ the ones quoted in the paper.
 
 ```bash
 pip install -r requirements.txt          # Python 3.15; versions used for the stored results
-python reproduce.py                      # all 17 scripts, about 15 minutes
+python reproduce.py                      # all 20 scripts, about 16 minutes
 python reproduce.py --quick              # skips the three slowest, about 3 minutes
 python reproduce.py --only seam_crossing statistical_loop
 ```
 
 `reproduce.py` runs each script in a fresh temporary folder, never touching the committed files, and
 compares every number it writes with the stored JSON. Physical quantities must agree to 10⁻⁶ in
-relative terms, however small they are; for the two scripts built on long numerical integrations
-(`seam_crossing.py`, `seam_perturbation_numbers.py`) the tolerance is 10⁻⁴, because their last
+relative terms, however small they are; for the scripts built on long numerical integrations
+(`seam_crossing.py`, `seam_perturbation_numbers.py`, `fade_transfer.py`, `aeon_budget.py`,
+`inflation_after_bounce.py`) the tolerance is 10⁻⁴, because their last
 digits depend on the machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
 Measures of numerical error may differ by up to 10⁻⁶ in absolute terms, because rounding differs
 between machines. Scripts that write no JSON are checked
@@ -44,7 +45,10 @@ To run a single script by hand: `cd simulations && python <name>.py`.
 | `seam_crossing.py` | Sec. 4 | A full two-aeon crossing with the loop-quantum seam: 61 of 61 predictions pass | `seam_crossing.json` | 3 s |
 | `anisotropy_bounce.py` | Sec. 4 | Whether the bounce survives anisotropic shear (stiff-term proxy) | `anisotropy_bounce.json` | 20 s |
 | `seam_perturbation_numbers.py` | Sec. 5, App. A | Seam constants δτ = 2C₄ and G∞; the order-k² tensor transfer through the bounce (c₂ = 3.19); Planck-background numbers | `seam_perturbation_numbers.json` | 2 min |
-| `statistical_loop.py` | Sec. 7, Fig. 7 | Eisenstein–Hu transfer function, growth and nonlinear scale, conformal times and causal overlap, Monte Carlo chains of aeons, literal-circle variances, quantum fixed-point check, the three-aeon illustration | `statistical_loop.json` | 5 s |
+| `statistical_loop.py` | Secs. 6–7 | Eisenstein–Hu transfer function (for comparison), growth and nonlinear scale, conformal times and causal overlap, Monte Carlo chains of aeons, literal-circle variances, quantum fixed-point check, a three-aeon illustration (not used in the paper) | `statistical_loop.json` | 5 s |
+| `fade_transfer.py` | Secs. 6–7, Fig. 7 | Einstein–Boltzmann transfer, from the bang to the crossover, of the datum that crosses (the radiation's curvature on uniform-density slices) for an aeon whose matter fades; its small- and large-k forms and convergence; stationary chains with the stretch set by particle thresholds | `fade_transfer.json` | 40 s |
+| `aeon_budget.py` | Secs. 5, 7–10 | The stretch λ⁴ = m_Σ/m_b and its floors; entropy budget, second-law floor and ancestry; images of leftover matter under Tod's continuation; internal noise sources; conversion of matter into radiation with energy conserved | `aeon_budget.json` | 1 s |
+| `inflation_after_bounce.py` | Sec. 9 | Inflation after every bounce: Starobinsky predictions and their distance from the data, timeline and stretch, erasure transfer, the inflaton's displacement and the trace-anomaly push | `inflation_after_bounce.json` | 1 s |
 
 Times are on a laptop. The random numbers in the Monte Carlo scripts come from fixed seeds, so
 every run gives the same results.

@@ -3,7 +3,7 @@
 
 Usage (from the repository root):
 
-    python simulations/reproduce.py            # all 17 scripts, about 15 minutes
+    python simulations/reproduce.py            # all 20 scripts, about 16 minutes
     python simulations/reproduce.py --quick    # skip the three slowest, about 3 minutes
     python simulations/reproduce.py --only seam_crossing statistical_loop
 
@@ -13,10 +13,11 @@ its output cannot pass by accident. Every number in each newly written results/*
 compared with the committed file:
 
   * physical quantities must agree to a relative tolerance (--rtol, default 1e-6),
-    however small they are (the 1.1e-124 vacuum ratio is checked relatively). The two
-    scripts built on long numerical integrations, seam_crossing and
-    seam_perturbation_numbers, are compared to 1e-4 instead: their last digits depend
-    on the machine's floating-point library (Linux and macOS differ at about 1e-5);
+    however small they are (the 1.1e-124 vacuum ratio is checked relatively). The
+    scripts built on long numerical integrations, seam_crossing,
+    seam_perturbation_numbers, fade_transfer, aeon_budget and inflation_after_bounce,
+    are compared to 1e-4 instead: their last digits depend on the machine's
+    floating-point library (Linux and macOS differ at about 1e-5);
   * quantities that measure numerical error (residuals, deviations, drifts, round-off
     imaginary parts) may instead differ by up to an absolute amount (--noise, default
     1e-6), because round-off differs between machines and compilers;
@@ -59,6 +60,9 @@ SCRIPTS = [
     ("anisotropy_bounce", "anisotropy_bounce.json", False, []),
     ("seam_perturbation_numbers", "seam_perturbation_numbers.json", True, [], 1e-4),
     ("statistical_loop", "statistical_loop.json", False, []),
+    ("fade_transfer", "fade_transfer.json", False, [], 1e-4),
+    ("aeon_budget", "aeon_budget.json", False, [], 1e-4),
+    ("inflation_after_bounce", "inflation_after_bounce.json", False, [], 1e-4),
 ]
 
 # scripts that read another script's results/*.json; --only runs the dependency first
