@@ -349,6 +349,7 @@ def section_conversion():
         xs, y = decay_bg(g)
         i1, i2 = np.searchsorted(xs, np.log(1e6)), len(xs) - 1
         slope = (np.log(y[1][i2]) - np.log(y[1][i1])) / (xs[i2] - xs[i1])
+        slope = round(float(slope), 10)          # the slope is 0 to round-off for Gamma > H_Lambda; keep it machine-independent
         rate.append(dict(Gamma_over_H_Lambda=g, late_slope=float(slope), w_eff_late=float((1 - slope) / 3),
                          m_ratio_at_1e8=float(y[1][-1] / Or_), matter_left_today=float(np.interp(0.0, xs, y[0]) / Om_)))
     one_over_HL_Gyr = 1.0 / (HL * c / Mpc) / Gyr

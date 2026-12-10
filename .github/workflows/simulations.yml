@@ -20,5 +20,5 @@ jobs:
       - name: Install the pinned packages
         run: python -m pip install -r simulations/requirements.txt
 
-      - name: Re-run all 17 scripts and compare with the stored results
+      - name: Re-run all 20 scripts and compare with the stored results
         run: python simulations/reproduce.py
