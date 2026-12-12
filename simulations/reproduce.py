@@ -3,7 +3,7 @@
 
 Usage (from the repository root):
 
-    python simulations/reproduce.py            # all 20 scripts, about 16 minutes
+    python simulations/reproduce.py            # all 21 scripts, about 16 minutes
     python simulations/reproduce.py --quick    # skip the three slowest, about 3 minutes
     python simulations/reproduce.py --only seam_crossing statistical_loop
 
@@ -63,6 +63,7 @@ SCRIPTS = [
     ("fade_transfer", "fade_transfer.json", False, [], 1e-4),
     ("aeon_budget", "aeon_budget.json", False, [], 1e-4),
     ("inflation_after_bounce", "inflation_after_bounce.json", False, [], 1e-4),
+    ("inflation_start", "inflation_start.json", False, [], 1e-4),
 ]
 
 # scripts that read another script's results/*.json; --only runs the dependency first

@@ -343,6 +343,33 @@
         "kq_over_ki": 44.45865739679014,
         "N_tot": 65.58567945668109
       }
+    },
+    "note": "interpolated point values; superseded by erasure_envelope (D oscillates with k beyond ~10 k_i)"
+  },
+  "erasure_envelope": {
+    "grid_points": 360,
+    "envelope_near_30": 8.745937682939826e-06,
+    "envelope_near_100": 6.664104948809227e-08,
+    "point_value_30": 5.454621055309238e-07,
+    "kq_over_ki_for_env_below_1em6": 44.137924245754775,
+    "N_tot_for_env_below_1em6": 65.578439119724,
+    "needed": {
+      "0.0001": {
+        "kq_over_ki": 2.8677131377904668,
+        "N_tot": 62.84463464264789
+      },
+      "0.01": {
+        "kq_over_ki": 8.790819603466009,
+        "N_tot": 63.96482769666932
+      },
+      "1": {
+        "kq_over_ki": 31.62438762528103,
+        "N_tot": 65.24504832983666
+      },
+      "20": {
+        "kq_over_ki": 64.97825590487004,
+        "N_tot": 65.9651724359933
+      }
     }
   },
   "grishchuk_zeldovich": {
@@ -412,6 +439,9 @@
       "lam": 1.6389976115050257e+28,
       "ancestral_horizon_radius_m": 0.02654552611524344,
       "inherited_entropy_share": 2.271250510685632e-85,
+      "lam_no_conversion": 2.1431609524420798e+27,
+      "inherited_entropy_share_no_conversion": 1.0158641540601122e-82,
+      "observable_universe_at_bounce_lP": 311.202737122186,
       "hawking_points_one_per_cluster": 7.222149973166302e-78,
       "hawking_points_every_black_hole": 7.222149973166303e-62,
       "dust_image_over_Lambda_no_conversion": -1.851696690425744e-26
@@ -420,6 +450,9 @@
       "lam": 1.3382027799263006e+29,
       "ancestral_horizon_radius_m": 0.0032512302732941875,
       "inherited_entropy_share": 4.1728638672940965e-88,
+      "lam_no_conversion": 1.7498402220085815e+28,
+      "inherited_entropy_share_no_conversion": 1.866400382790476e-85,
+      "observable_universe_at_bounce_lP": 38.115340252482525,
       "hawking_points_one_per_cluster": 1.3268923232121627e-80,
       "hawking_points_every_black_hole": 1.3268923232121628e-64,
       "dust_image_over_Lambda_no_conversion": -2.2679122315129997e-27
@@ -428,6 +461,9 @@
       "lam": 1.9853339258638907e+31,
       "ancestral_horizon_radius_m": 2.1914728465689392e-05,
       "inherited_entropy_share": 1.277907173561466e-94,
+      "lam_no_conversion": 2.5960319390355515e+30,
+      "inherited_entropy_share_no_conversion": 5.715706320063659e-92,
+      "observable_universe_at_bounce_lP": 0.2569142330125364,
       "hawking_points_one_per_cluster": 4.063504759085292e-87,
       "hawking_points_every_black_hole": 4.0635047590852924e-71,
       "dust_image_over_Lambda_no_conversion": -1.528673042505406e-29

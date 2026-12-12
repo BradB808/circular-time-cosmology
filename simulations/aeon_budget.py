@@ -121,8 +121,12 @@ def section_stretch():
         m = 1.0 + mu * a_e
         conv["%g" % a_e] = dict(m_Sigma_over_m_today=m, lam_no_thresholds=m**0.25, lam_with_thresholds=(m * fac)**0.25)
     late = {}
+    HLs = HL * c / Mpc                                            # H_Lambda in 1/s
+    def ln_a_of_t(t_s):                                           # flat matter + Lambda (radiation negligible late)
+        x = 1.5 * HLs * t_s
+        return (1.0 / 3.0) * np.log(Om / OL) + (2.0 / 3.0) * (x + np.log1p(-np.exp(-2 * x)) - np.log(2.0))
     for name, t_yr in (("t_1e12_yr", 1e12), ("t_1e13_yr", 1e13)):
-        late[name] = dict(ln_a_e=HL * c / Mpc * (t_yr * yr))
+        late[name] = dict(ln_a_e=float(ln_a_of_t(t_yr * yr)), H_Lambda_t=HLs * t_yr * yr)
     hawk = {}
     for M in (1.0, 1e6, 1e9):
         Mkg = M * Msun
@@ -131,7 +135,12 @@ def section_stretch():
             t_ev = Mkg**3 * G**2 / (3.0 * 2e-4 * share * hbar * c**4)
             row[name] = dict(t_ev_yr=t_ev / yr, ln_a_e=HL * c / Mpc * t_ev)
         hawk["%g_Msun" % M] = row
+    # decay of all dark matter at a constant rate Gamma = H_Lambda: fraction decayed since recombination
+    t0 = quad(lambda a: 1.0 / (a * H0 * np.sqrt(Or / a**4 + Om / a**3 + OL)), 0.0, 1.0)[0] * Mpc / c       # s
+    trec = quad(lambda a: 1.0 / (a * H0 * np.sqrt(Or / a**4 + Om / a**3 + OL)), 0.0, 1.0 / 1090.0)[0] * Mpc / c
+    decayed_since_rec = 1.0 - np.exp(-HLs * (t0 - trec))
     out = dict(Omega_m_over_Omega_r=mu, one_plus_ratio=1 + mu, lam_floor_conversion=(1 + mu)**0.25,
+               age_Gyr=t0 / Gyr, fraction_decayed_since_recombination_Gamma_eq_HL=float(decayed_since_rec),
                g_today=g, gs_today=gs, g_bang=gb, m_today_over_m_bang_thresholds=fac, lam_thresholds_only=fac**0.25,
                m_floor_with_thresholds=(1 + mu) * fac, lam_floor_with_thresholds=((1 + mu) * fac)**0.25,
                lam3_floor_with_thresholds=((1 + mu) * fac)**0.75,
@@ -140,7 +149,9 @@ def section_stretch():
     print("(1) Omega_m/Omega_r = %.1f; floor lambda = %.4f; SM thresholds m_today/m_bang = %.4f (lambda %.4f);"
           " with thresholds lambda >= %.3f (lambda^3 = %.0f)" % (mu, (1 + mu)**0.25, fac, fac**0.25,
                                                                  ((1 + mu) * fac)**0.25, ((1 + mu) * fac)**0.75))
-    print("    conversion at a_e:", {k: round(v["lam_no_thresholds"], 2) for k, v in conv.items()})
+    print("    conversion at a_e:", {k: round(v["lam_no_thresholds"], 2) for k, v in conv.items()},
+          "; light emitted at 1e12 yr: ln a_e = %.2f; age %.2f Gyr; Gamma = H_L decays %.3f of the dark matter since recombination"
+          % (late["t_1e12_yr"]["ln_a_e"], t0 / Gyr, decayed_since_rec))
     print("    Hawking (photons+gravitons) t_ev, ln a_e:", {k: ("%.2e yr" % v["photons_gravitons"]["t_ev_yr"], "%.2e" % v["photons_gravitons"]["ln_a_e"]) for k, v in hawk.items()},
           "; all massless:", {k: "%.2e yr" % v["all_massless"]["t_ev_yr"] for k, v in hawk.items()}, " 1/H_L = %.2f Gyr" % out["one_over_H_Lambda_Gyr"])
     return out

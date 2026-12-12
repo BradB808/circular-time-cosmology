@@ -8,7 +8,7 @@ the ones quoted in the paper.
 
 ```bash
 pip install -r requirements.txt          # Python 3.15; versions used for the stored results
-python reproduce.py                      # all 20 scripts, about 16 minutes
+python reproduce.py                      # all 21 scripts, about 16 minutes
 python reproduce.py --quick              # skips the three slowest, about 3 minutes
 python reproduce.py --only seam_crossing statistical_loop
 ```
@@ -17,7 +17,7 @@ python reproduce.py --only seam_crossing statistical_loop
 compares every number it writes with the stored JSON. Physical quantities must agree to 10⁻⁶ in
 relative terms, however small they are; for the scripts built on long numerical integrations
 (`seam_crossing.py`, `seam_perturbation_numbers.py`, `fade_transfer.py`, `aeon_budget.py`,
-`inflation_after_bounce.py`) the tolerance is 10⁻⁴, because their last
+`inflation_after_bounce.py`, `inflation_start.py`) the tolerance is 10⁻⁴, because their last
 digits depend on the machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
 Measures of numerical error may differ by up to 10⁻⁶ in absolute terms, because rounding differs
 between machines. Scripts that write no JSON are checked
@@ -49,6 +49,7 @@ To run a single script by hand: `cd simulations && python <name>.py`.
 | `fade_transfer.py` | Secs. 6–7, Fig. 7 | Einstein–Boltzmann transfer, from the bang to the crossover, of the datum that crosses (the radiation's curvature on uniform-density slices) for an aeon whose matter fades; its small- and large-k forms and convergence; stationary chains with the stretch set by particle thresholds | `fade_transfer.json` | 40 s |
 | `aeon_budget.py` | Secs. 5, 7–10 | The stretch λ⁴ = m_Σ/m_b and its floors; entropy budget, second-law floor and ancestry; images of leftover matter under Tod's continuation; internal noise sources; conversion of matter into radiation with energy conserved | `aeon_budget.json` | 1 s |
 | `inflation_after_bounce.py` | Sec. 9 | Inflation after every bounce: Starobinsky predictions and their distance from the data, timeline and stretch, erasure transfer, the inflaton's displacement and the trace-anomaly push | `inflation_after_bounce.json` | 1 s |
+| `inflation_start.py` | Sec. 9.4 | What can start inflation after a radiation bounce: the loop-quantum fluid in the Jordan frame of R + R²/(6M²) (exact solution checked symbolically, direct integration at the fitted M: no bounce), the linear estimate and why it fails, the published and an alternative Jordan-frame loop quantization, the Einstein-frame case, the floor and ceiling of the starting value, and the thresholds of the trace push | `inflation_start.json` | 45 s |
 
 Times are on a laptop. The random numbers in the Monte Carlo scripts come from fixed seeds, so
 every run gives the same results.

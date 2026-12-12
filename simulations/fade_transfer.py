@@ -265,7 +265,10 @@ def main():
 
     table_k = [1e-5, 3e-5, 1e-4, 1.44e-4, 1.75e-4, 2e-4, 3e-4, 5e-4, 1e-3, 2e-3, 3e-3, 5e-3, 1e-2, 2e-2,
                3e-2, 5e-2, 0.1, 0.2, 0.3]
-    ks = np.unique(np.concatenate([np.logspace(-5, np.log10(0.3), 73), table_k]))
+    # round the log grid to 12 significant digits so that its end points coincide exactly with the
+    # table values on every platform (np.logspace can be one ulp off, which would duplicate 1e-5)
+    grid = [float(f"{x:.12g}") for x in np.logspace(-5, np.log10(0.3), 73)]
+    ks = np.unique(np.concatenate([grid, table_k]))
     with Pool(min(8, os.cpu_count() or 1)) as p:
         res = p.map(_run, [(float(k),) for k in ks], chunksize=1)
     k = np.array([r["k"] for r in res])

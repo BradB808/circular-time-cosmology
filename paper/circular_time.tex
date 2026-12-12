@@ -65,8 +65,9 @@ reaches the previous aeon's future infinity, so identical aeons are related by a
 stretch $\lambda$, with $\lambda^{4}$ the ratio of the radiation constants at the crossover
 and at the bang: $\lambda\geq9.7$ if our aeon's matter becomes radiation, and by the second
 law a mean stretch of at least $6.6\times10^{4}$ if its black holes evaporate. The scalar datum that crosses
-is the curvature of that radiation on uniform-density slices; free streaming erases it on
-scales $k\gtrsim10^{-3}~\mathrm{Mpc}^{-1}$ in an aeon whose matter disappears, and
+is the curvature of that radiation on uniform-density slices; in an aeon whose matter
+disappears, free streaming moves it out of the radiation's density into its flux and
+anisotropic stress, which the next bang erases only if it isotropizes the radiation, and
 conversion of clumped matter with its energy conserved amplifies it. Exact repetition with deterministic inheritance is excluded for
 every stretch, and where the classical crossover is a projection, as it is for tensor
 modes under the matching conditions and for scalar modes if the new bang is a perfect fluid,
@@ -81,10 +82,16 @@ an aeon with evaporating black holes hands on a non-perturbative bang. Inflation
 every bounce supplies the fluctuations and, for an inheritance that is perturbative, the
 erasure, predicts the plateau's $n_{s}$
 and $r$ ($0.962$ to $0.965$ and $0.003$ to $0.004$ for Starobinsky) and the absence of
-conformal-cyclic relics, and needs only that the dark energy settle to a positive
-constant; its cost is an inflaton displaced by about 5.5 reduced Planck masses at the
-start of every aeon, which nothing in the model supplies. The algebraic and analytic
-steps, 202 theorems in all, are machine-checked in Lean~4 with Mathlib, and every
+conformal-cyclic relics, and asks of the dark energy only that it settle to a positive
+constant; its cost is an inflaton displaced by at least 5.5 reduced Planck masses at the
+start of every aeon, a floor rather than a tuned value, which nothing in the model supplies:
+the radiation that crosses has no trace to push it, the trace anomaly's push cancels over the
+symmetric bounce, the loop-quantum bounce pushes not at all, the wrong way, or by an amount
+set by an unsettled quantization choice, and inflation inherited from the previous aeon does not
+get around it. The bang's heat restarts only a small-field hilltop built for it, as in new
+inflation, with a self-coupling tuned to the observed tilt and tensors far below detection. The
+algebraic and analytic
+steps, 220 theorems in all, are machine-checked in Lean~4 with Mathlib, and every
 computed number is produced by an accompanying script.
 \end{abstract}
 
@@ -164,8 +171,12 @@ it is diluted by the stretch, and the second law bounds the stretch from below
 (Theorem~\ref{thm:entropy}, Sec.~\ref{sec:entropy}). (7) None of the sources examined inside
 the model supplies the fresh fluctuations or erases what an aeon hands on; inflation after every
 bounce does both, at the price of an inflaton displacement in every aeon that the model
-does not explain (Sec.~\ref{sec:fresh}); and the crossover needs only that the dark energy
-settle to a positive constant (Sec.~\ref{sec:darkenergy}). (8) The algebraic and analytic
+does not explain (Sec.~\ref{sec:fresh}): the start is a floor, but the radiation that crosses
+cannot lift the inflaton, and neither the trace anomaly nor the loop-quantum bounce does, while
+the bang's heat restarts only a small-field hilltop built for it, as in new inflation
+(Sec.~\ref{sec:start}); and the crossover needs only that the dark energy
+settle to a positive constant (Sec.~\ref{sec:darkenergy}) and, with an inflaton, that its
+de~Sitter era stay quiet (A18). (8) The algebraic and analytic
 steps of (1) to (7) are machine-checked in Lean~4, with what is and is not formalized
 listed in Sec.~\ref{sec:lean}.
 
@@ -1314,7 +1325,8 @@ solution of the collisionless Boltzmann equation (\code{fade_transfer.py}; chang
 hierarchy truncation, tolerance and quadrature changes the photon and neutrino data by
 less than $10^{-5}$). It
 is not the matter transfer function. Free streaming over the 19~Gpc of conformal time
-between last scattering and $\Sigma$ smears the radiation: $T_{\zeta}=0.37$ at
+between last scattering and $\Sigma$ smears the radiation's density: the monopole is
+$T_{\zeta}=0.37$ at
 $k=10^{-3}~\mathrm{Mpc}^{-1}$, $0.028$ at $10^{-2}$ and $9\times10^{-4}$ at the pivot,
 against $T_{m}=0.985$, $0.68$ and $0.19$, and what survives on small scales is the
 imprint of the decaying matter potentials in the last Hubble time,
@@ -1323,11 +1335,16 @@ scales the infall of the radiation into those potentials slightly outweighs free
 streaming, $T_{\zeta}=1+(k/k_{1})^{2}$ with $k_{1}=3.3\times10^{-4}~\mathrm{Mpc}^{-1}$,
 and $T_{\zeta}$ exceeds unity, with a maximum of $1.12$ at
 $1.75\times10^{-4}~\mathrm{Mpc}^{-1}$, for every $k<2.7\times10^{-4}~\mathrm{Mpc}^{-1}$.
-These numbers are the energy-density monopole at $\Sigma$. The radiation's flux and
-anisotropic stress there are of the same order for $k\gtrsim1/(\eta_{\infty}-\eta_{*})
-\approx5\times10^{-5}~\mathrm{Mpc}^{-1}$ and are not included, so the transfer to the next
-aeon is indicative only to within factors of order one, although every term falls off with
-$k(\eta_{\infty}-\eta_{*})$ in the same way. If the matter is instead converted into
+These numbers are the energy-density monopole at $\Sigma$. Free streaming does not
+destroy the rest of the perturbation: it moves it into the radiation's dipole and higher
+multipoles, which at $\Sigma$ carry an energy flux and an anisotropic stress of the same
+order as the monopole for $k\gtrsim1/(\eta_{\infty}-\eta_{*})\approx5\times10^{-5}~\mathrm{Mpc}^{-1}$.
+Whether they reach the next aeon depends on how free-streaming radiation crosses an
+isotropic bang: the stress shifts the transmitted 3-metric unless collisions isotropize the
+radiation first, and the flux excites the next aeon's decaying mode
+(Sec.~\ref{sec:perturbations}). The monopole is the whole inherited datum only if the
+next bang isotropizes the radiation; otherwise it is one part of it, and the full datum is
+uncertain by factors of order one. If the matter is instead converted into
 radiation with its energy conserved, the converted radiation carries the matter's density
 contrast and the transfer exceeds unity several-fold (Sec.~\ref{sec:recurrence}). Either way $|T(k)|$ differs from unity
 across the observed range, which it crosses at a single wavenumber, and Planck measures the primordial spectrum, the object required to
@@ -1565,10 +1582,12 @@ same holds between the mode $k$ of aeon $n+1$ and the mode $\lambda k$ of aeon $
 For the transfer of Fig.~\ref{fig:fade} at $\lambda=1$ the fresh fraction $1-|T|^{2}$ is
 $86\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ ($\ell\approx14$) and above $99.9\%$ from
 $10^{-2}~\mathrm{Mpc}^{-1}$ on, and with the threshold stretch $\lambda=1.11$ it is $89\%$
-at $10^{-3}~\mathrm{Mpc}^{-1}$: each aeon inherits at most its very largest-scale
-pattern and redraws everything finer. An earlier version of this paper, which used the
-matter transfer function of the comoving curvature, put the inherited share at $97\%$
-at $\ell\approx14$; for the datum that crosses it is $14\%$. The lap correlation is not
+at $10^{-3}~\mathrm{Mpc}^{-1}$. If the next bang isotropizes the radiation, each aeon
+inherits at most its very largest-scale pattern and redraws everything finer; if it does
+not, the flux and stress carried across (Sec.~\ref{sec:data}) can raise the inherited share
+by factors of order one. An earlier version of this paper, which used the matter transfer
+function of the comoving curvature, put the inherited share at $97\%$ at $\ell\approx14$;
+for the monopole of the datum that crosses it is $14\%$. The lap correlation is not
 itself observable, since only one aeon is seen. Relics of the previous aeon's late
 emitters, such as the Hawking points of Ref.~\cite{An2020}, are not small additions to
 $\xi_{n}$: radiation emitted at scale factor $a_{e}$ carries $a_{e}$ times its energy
@@ -1584,8 +1603,8 @@ N(k)=P_{\mathrm{obs}}(k)-t(\lambda k)\,P_{\mathrm{obs}}(\lambda k),
 \end{equation}
 which at $\lambda=1$ is $N=[1-|T|^{2}]P_{\mathrm{obs}}$
 (\lean{Dilation.dilated_required_noise}, \lean{Recurrence.required_noise}). For the
-transfer of Fig.~\ref{fig:fade} the regeneration therefore supplies essentially all of
-the observed power, $86\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ at $\lambda=1$ ($89\%$ at
+monopole transfer of Fig.~\ref{fig:fade}, with the caveat of Sec.~\ref{sec:data}, the
+regeneration therefore supplies essentially all of the observed power, $86\%$ at $k=10^{-3}~\mathrm{Mpc}^{-1}$ at $\lambda=1$ ($89\%$ at
 $\lambda=1.11$) and more than $99.9\%$ from $10^{-2}~\mathrm{Mpc}^{-1}$ on, and has to fall away only on the largest scales, where
 the inherited power builds up; for the conversion scenarios no non-negative $N$ exists,
 since the inherited power exceeds the observed one.
@@ -1734,7 +1753,10 @@ theorem for the radiation, the reversibility that a non-invertible process such 
 Penrose's information loss \cite{PenroseCoT} would have to break. Black holes are
 counted, not destroyed: by the generalized second law their entropy reappears as at
 least as much radiation entropy, which crosses by (i) and is absorbed in $\lambda$ by
-(v). The theorem has the logical form of the cyclic model of Steinhardt and Turok
+(v). Without an eraser this has a price: the evaporation that turns black-hole entropy into
+radiation hands on a far from smooth bang (Sec.~\ref{sec:fresh}), so a chain of identical
+aeons without inflation must either accept that or remove black-hole entropy by a
+non-invertible process, the old A7 for black holes alone. The theorem has the logical form of the cyclic model of Steinhardt and Turok
 \cite{SteinhardtTurok2002}, total entropy growing every cycle and entropy density
 recurring, with a different mechanism: nothing is discarded, the old radiation is
 kept, crosses and becomes the new radiation, and $\lambda$ is fixed by the aeon's own
@@ -1825,8 +1847,9 @@ amplitudes of each mode are conjugate variables with equal vacuum variance; a ma
 through the canonical momentum $a^{2}h'$ has no classical limit at $\Sigma$, the map
 diverging as the seam width goes to zero; and a matching through the $a\to1/a$ duality
 of the mode equations \cite{Wands1999}, under which the old side's momentum obeys the
-new side's field equation, carries the de~Sitter Bunch--Davies state exactly onto the
-conformal vacuum of the radiation era, with no particles. The vacuum is then the floor,
+new side's field equation, continued through $\Sigma$ (a reflection would reverse the sign
+of the commutator), carries the de~Sitter Bunch--Davies state exactly onto the conformal
+vacuum of the radiation era, with no particles. The vacuum is then the floor,
 and it is blue: $\Delta^{2}=2k^{4}/(\pi^{2}M_{\mathrm{P}}^{2}\omega^{2})$ reaches $A_{s}$
 only at $k=2.9\times10^{23}~\mathrm{Mpc}^{-1}$. Gravitons frozen in the de~Sitter era
 are nearly scale invariant but have $\Delta^{2}=2H_{\Lambda}^{2}/(\pi^{2}M_{\mathrm{P}}^{2})
@@ -1862,22 +1885,24 @@ unexplained.
 Even a perfect regeneration would have to start from a near-Friedmann bang, and an
 aeon like ours does not hand one on (\code{fade_transfer.py}, \code{aeon_budget.py}).
 If its matter fades away without passing its energy on, the radiation that reaches
-$\Sigma$ is the old CMB and neutrinos, and free streaming erases the datum on observable
-scales (Fig.~\ref{fig:fade}); but fading discards energy, against energy conservation,
-and its stretch is set by particle thresholds alone. If its matter is converted into
+$\Sigma$ is the old CMB and neutrinos, and free streaming moves the datum out of the
+radiation's density into its flux and stress (Fig.~\ref{fig:fade}, Sec.~\ref{sec:data});
+but fading discards energy, against energy conservation, its stretch is set by particle
+thresholds alone, and it must also dispose of the aeon's black holes and their entropy,
+which brings back a non-invertible removal for black holes. If its matter is converted into
 radiation with its energy conserved, the converted radiation carries the matter's
 contrast and the inherited amplitude grows several-fold per lap
 (Sec.~\ref{sec:recurrence}). A constant decay rate gives a clean radiation term only if
 it exceeds $H_{\Lambda}$ (\lean{Dilation.slow_decay_unbounded},
-\lean{Dilation.fast_decay_tendsto}), which the cosmological bound on decaying dark
-matter, $f\Gamma<6.3\times10^{-3}$ to $1.6\times10^{-2}~\mathrm{Gyr}^{-1}$
-\cite{Poulin2016}, excludes by a factor of 4 to 9 for the whole of the dark matter. And a
+\lean{Dilation.fast_decay_tendsto}), which cosmological bounds on decaying dark matter
+exclude for the whole of the dark matter: $\Gamma=H_{\Lambda}$ would have decayed $54\%$ of
+it since recombination, while at most $3.8\%$ may have \cite{Poulin2016}. And a
 realistic aeon converts its matter in stars and black holes, whose last light dominates:
-light emitted $10^{12}$~yr after the bang has $\ln a_{e}=57$, Hawking evaporation of a
+light emitted $10^{12}$~yr after the bang has $\ln a_{e}=56$, Hawking evaporation of a
 solar-mass hole $\ln a_{e}=6.5\times10^{56}$ and of a $10^{9}M_{\odot}$ hole
 $6.5\times10^{83}$ \cite{Page1976}, and radiation emitted at $a_{e}$ in the $\Lambda$ era reaches $\Sigma$
 within a comoving distance $c/(a_{e}H_{\Lambda})$ of its source. The bridging-frame
-radiation density at $\Sigma$ is then dominated, by factors such as $e^{57}$ and beyond,
+radiation density at $\Sigma$ is then dominated, by factors such as $e^{56}$ and beyond,
 by isolated points; $\tfrac14\delta\ln\rho_{g}$ is not a perturbation, and an average
 stretch has no meaning. An aeon with black holes cannot hand on a near-Friedmann bang
 unless something after the bounce erases what it inherits.
@@ -1897,12 +1922,13 @@ The erasure is steep. Solving the linear radiation-plus-inflaton system across t
 of inflation, an inherited growing-mode curvature passes unchanged on scales outside the
 Hubble radius at onset, $k\ll k_{i}$, since there the radiation sets the clock that starts
 inflation, and is suppressed inside it: the transfer is $0.76$ at $k=k_{i}$,
-$2.3\times10^{-2}$ at $3k_{i}$, $4.5\times10^{-4}$ at $10k_{i}$ and $5.5\times10^{-7}$ at
-$30k_{i}$, the last varying by a factor $1.4$ as the slow-roll parameter at onset ranges
-from $10^{-4}$ to $10^{-3}$. For the inherited curvature to contribute less than $1\%$ of the observed power
-at the quadrupole scale with instantaneous reheating, $N_{\mathrm{tot}}\geq62.7$ suffices
-for an inherited amplitude of $10^{-4}$, and $65.6$ for a nonlinear one of order twenty, the
-last by linear extrapolation. Modes outside the onset Hubble radius pass unchanged and
+$2.3\times10^{-2}$ at $3k_{i}$ and $4.5\times10^{-4}$ at $10k_{i}$, and beyond that it
+oscillates with $k$ under an envelope of about $9\times10^{-6}$ near $30k_{i}$ and
+$7\times10^{-8}$ near $100k_{i}$. For the inherited curvature to contribute less than $1\%$
+of the observed power on every scale from the quadrupole down, with instantaneous
+reheating, $N_{\mathrm{tot}}\geq62.8$ suffices for an inherited amplitude of $10^{-4}$,
+$64.0$ for $10^{-2}$, $65.2$ for an amplitude of order one and $66.0$ for a nonlinear one
+of order twenty, the last by linear extrapolation. Modes outside the onset Hubble radius pass unchanged and
 reach the lowest multipoles through the Grishchuk--Zel'dovich effect, which adds of order
 $(k_{i}\chi_{*})^{2}$ times their amplitude $A$ to the quadrupole; keeping that below
 $10^{-5}$ needs $N_{\mathrm{tot}}\geq63.6$ for $A=10^{-4}$, $68.2$ for $A=1$ and $69.7$ for
@@ -1913,7 +1939,8 @@ $\lambda=e^{N_{\mathrm{tot}}+2.1}$ with the late matter converted and instantane
 reheating, $\lambda=1.3\times10^{29}$ at $N_{\mathrm{tot}}=65$
 (\lean{Dilation.reheated_radiation}, \lean{Dilation.total_dilation}). The bookkeeping of
 the entropy theorem still holds, the bundle's entropy growing by $\lambda^{3}=2\times10^{87}$
-per aeon and the previous aeon's share of today's entropy being $4\times10^{-88}$; but the
+per aeon and the previous aeon's share of today's entropy being $4\times10^{-88}$
+($2\times10^{-85}$ if the late matter does not convert); but the
 entropy per own cell recurs because reheating regenerates it, not because the crossing
 radiation thermalizes. Leftover dust no longer matters: any $w=-2/3$ image present before inflation is diluted
 by $e^{-N_{\mathrm{tot}}}$ relative to the plateau, and if Tod's map held to that order,
@@ -1939,12 +1966,14 @@ $0.974\pm0.003$ \cite{ACTDR6}; $r$ is a tenth of
 the BICEP/Keck bound \cite{BICEPKeck2021}. These test the chosen plateau, not circular
 time.
 
-The completion has three costs. First, the inflaton must start each aeon displaced to
+The completion has three costs. First, the inflaton must start each aeon displaced to at least
 $\phi_{B}\simeq5.5M_{\mathrm{P}}$ ($5.49$, $5.55$ and $5.63M_{\mathrm{P}}$ for
 $N_{\mathrm{tot}}=62$, $65$ and $70$), and nothing in the model puts it there: at the end
 of the previous aeon it is a heavy field at its minimum and crosses with $\phi=0$; thermal
 and vacuum fluctuations of a light field smoothed over the onset Hubble patch are
-$2\times10^{-5}M_{\mathrm{P}}$ and $10^{-6}M_{\mathrm{P}}$; and a kinetic fraction $f$ of
+$2\times10^{-5}M_{\mathrm{P}}$ and, in the conformal vacuum after the bounce,
+$10^{-6}M_{\mathrm{P}}$ (the incoming vacuum carried through the bounce gives
+$3\times10^{-3}M_{\mathrm{P}}$, Sec.~\ref{sec:start}); and a kinetic fraction $f$ of
 $\rhoc$ at the bounce displaces the field by $3.21\sqrt{f}M_{\mathrm{P}}$ for small $f$,
 rising to $17M_{\mathrm{P}}$ as $f\to1$, and $f=0.93$ would be needed, which makes the bang stiff rather than radiation dominated, a bang whose
 image under $w'=-2/3-w$ would be a phantom $w=-5/3$ component in the previous aeon. This
@@ -1971,7 +2000,10 @@ inflation is asked only to stretch and to supply the fluctuations. Inflation in 
 settings has precedents \cite{BiswasAlexander2009}; what is new here is that the stretch
 per aeon is fixed by the crossover through Eq.~\eqref{eq:alpha}.
 
-One candidate for the displacement looks promising and fails for an instructive reason.
+\subsection{What could start inflation}
+\label{sec:start}
+
+The first candidate for the displacement looks promising and fails for an instructive reason.
 If gravity contains the term $R^{2}/(6M^{2})$ that makes the Starobinsky plateau, the
 scalaron is pushed, in the Einstein frame of that theory, by the trace of the matter, and
 conformal fields contribute the trace anomaly $\rho-3p=c_{A}E$, with
@@ -1995,11 +2027,195 @@ starts at the bounce, which is a reading of A1. The anomaly's own energy density
 bounce is not small either, $0.19\rhoc$ for the Standard Model. The anomaly does not
 supply the displacement.
 
+The second candidate is the bounce itself (\code{inflation_start.py}). Written as general
+relativity with the effective fluid $\rho_{\mathrm{eff}}=\rho(1-\rho/\rhoc)$,
+$p_{\mathrm{eff}}=\rho/3-\tfrac53\rho^{2}/\rhoc$, the loop-quantum correction has the trace
+$\rho_{\mathrm{eff}}-3p_{\mathrm{eff}}=4\rho^{2}/\rhoc$, which, unlike the anomaly's, is even
+in time. Minimally coupled in the Jordan frame of $R+R^{2}/(6M^{2})$, it would move a
+scalaron at rest by $\sqrt6\,\pi M_{\mathrm{P}}=7.7M_{\mathrm{P}}$ at linear order, the push
+integral being exactly $2\pi$; but the linear solution needs a scalaron kinetic energy of
+$1.44\rhoc$ at the bounce, more than the bounce holds, and the full equations have no bounce
+at all. In this theory the matter-frame expansion is tied to the scalaron,
+$\dot H+2H^{2}=M^{2}(F-1)/2$ with $F=1+R/(3M^{2})$ (\lean{InflationStart.curvature_locking}),
+and for $M^{2}\ll\rhoc$ the scalaron absorbs the fluid's repulsion term for term:
+$F=1+\rho/(3\rhoc)$ with $a\propto(t_{0}-t)^{1/2}$ solves the equations exactly
+(\lean{InflationStart.jordan_exact_solution}). The matter collapses as pure radiation,
+passing $\rhoc$ with $\phi=0.35M_{\mathrm{P}}$ and reaching $5.55M_{\mathrm{P}}$ only at
+$276\rhoc$, while the Einstein frame turns at $3\rhoc$ with a scalaron kinetic energy of
+$1.5\rhoc$ (\lean{InflationStart.einstein_turning_point}). A direct integration at the fitted
+$M$ follows this solution to $3\times10^{-12}$ up to $300\rhoc$ with $H<0$ throughout, and a
+matter-frame turning point below $2\rhoc$ would need $\phi\leq17.9M_{\mathrm{P}}$ there
+already (\lean{InflationStart.turning_bound}). Treating the correction as a fluid is itself a
+choice, and loop quantizations of Brans--Dicke cosmology in the Jordan and Einstein frames
+give inequivalent effective theories \cite{ArtymowskiMaZhang2013}. With the holonomy
+correction in the Einstein frame \cite{AmorosDeHaroOdintsov2014} the scalaron keeps its
+classical equation and radiation, being traceless, leaves a scalaron at rest where it is: one
+at rest at $5.5M_{\mathrm{P}}$ moves by $4\times10^{-7}M_{\mathrm{P}}$ through the bounce,
+under its own potential. In the published Jordan-frame quantization
+\cite{ZhangArtymowskiMa2013} radiation drives $a^{3}\dot F$ by
+$-(2\kappa/3)\rho(1-\cos b)\leq0$, so a scalaron at rest at the bounce can only fall
+(\lean{InflationStart.published_never_rises}): $F$ reaches $0.53$ by $10^{4}t_{B}$,
+$\phi=-0.79M_{\mathrm{P}}$, away from the plateau, in line with Chen's finding that solutions
+from rest bounce at $0<F<1$ \cite{Chen2019}. A time-symmetric alternative for the term linear
+in the connection, which is not a published scheme, pushes the other way, to
+$\phi=4.2M_{\mathrm{P}}$ and $21$ e-folds, with the scalaron's kinetic energy reaching three
+times the radiation's near the bounce. The push is set by an unsettled quantization choice
+rather than by the bounce, and each version found that moves the field by several
+$M_{\mathrm{P}}$ does so by giving it a kinetic energy comparable to $\rhoc$ near the bounce.
+Unlike the kick above, that energy is made after the crossing rather than carried through it, so
+the phantom-image argument does not exclude it; what stands against these versions is that none
+is a settled loop quantization. Loop-quantum studies obtain inflation when the inflaton itself carries the
+bounce as kinetic energy \cite{AshtekarSloan2010,BongaGupt2016,AmorosDeHaroOdintsov2014},
+and radiation present before the bounce changes how much inflation follows
+\cite{BarbozaGraefRamos2020}. The bounce does not supply the displacement either.
+
+What the scalaron needs is a trace that lasts. After an Einstein-frame bounce, matter coupled
+to the Jordan metric with $\rho-3p=\tau\rho$ lifts it by ordinary gravity: for $M\to0$ the
+Jordan frame expands as $a\propto t^{1/2}$ whatever the matter, and a fluid with constant
+$w=(1-\tau)/3$ drives $F\propto a^{\tau}$ (\lean{InflationStart.trace_attractor}), so the
+field climbs $\sqrt{3/2}\,\tau/(1+\tau/2)$ per Einstein e-fold, $\sqrt{2/3}$ for dust
+(\lean{InflationStart.dust_climb_rate}), with a kinetic share $\tau^{2}/(2+\tau)^{2}\leq1/9$
+(\lean{InflationStart.climb_rate}, \lean{InflationStart.kinetic_share_le}). The push is
+spread over the whole era before inflation and the bang is never stiff. But that era lasts
+only about eight e-folds, so the trace must be large and present from the start: integrating
+through the bounce, $N_{\mathrm{tot}}=60$, $65$ and $70$ need a dust fraction of $0.247$,
+$0.269$ and $0.292$ at the bounce, or, for a whole plasma with a constant equation of state, a
+trace of at least $0.73$, $0.74$ and $0.75$ of its energy ($w\leq0.091$, $0.086$ and $0.082$).
+A ten-dimensional Kaluza--Klein radiation gas held in equilibrium, $w=1/9$, gives $42$ e-folds,
+and an all-dust bang $254$. Such a gas could not stay in equilibrium so early, however: if its
+massive modes free-stream, they behave as heavy matter soon after the bounce and lift the field
+much further, so extra dimensions whose modes the bang populates are a candidate source, and
+whether it populates them is open. The radiation that crosses at $\Sigma$ has no trace, and the
+crossover cannot hand one on: under $w'=-2/3-w$ the plasma needed for $60$ to $70$ e-folds is the
+image of a late component of the previous aeon with $w'\geq-0.758$ to $-0.748$, for which $1/a$
+vanishes as the power $1.57$ to $1.61$ of the remaining conformal time instead of linearly, so
+there is no crossover (\lean{Dilation.w_dual_involution}, \lean{Dilation.simple_zero_iff}).
+
+One source of such a trace is native to the bounce: the particles it makes. A test scalar
+that is not conformally coupled is excited by the bounce. In the adiabatic vacuum of the
+contracting branch, a minimally coupled scalar of mass $1$, $3$ or
+$\sqrt{4\pi}\,M_{\mathrm{P}}=3.5M_{\mathrm{P}}$ comes out with a conformal energy of $2.1$,
+$1.9$ and $1.8$ times the radiation's, in quanta of comoving momentum about $8$ to
+$10\,\aB M_{\mathrm{P}}$ that become non-relativistic $2.1$, $1.1$ and $1.0$ e-folds after the
+bounce; a conformally coupled one receives at most $1\%$, and fermions do little better: a
+Dirac fermion of mass $\sqrt{4\pi}\,M_{\mathrm{P}}$ gives a dust-equivalent fraction of
+$8.5\times10^{-3}$ per helicity state, so about $29$ states would be needed even if all were
+slow from the start, and the stable Planck-mass gravitinos that Meissner and Nicolai propose as
+dark matter \cite{MeissnerNicolai2019} would need about $24$ at $10^{19}$~GeV. Taken at face value, with the
+products counted inside $\rhoc$, a stable minimally coupled scalar of those masses gives
+$N_{\mathrm{tot}}=22$, $48$ and $53$, short of $60$: its quanta carry $0.68$ to $0.65$ of the
+energy, while a species that becomes non-relativistic one e-fold after the bounce needs $0.76$
+to $0.91$ for $60$ to $70$ e-folds (\code{inflation_start.py}). A heavier scalar would do better, but at $\sqrt{4\pi}\,M_{\mathrm{P}}$
+its Compton wavelength equals its Schwarzschild radius, and a black hole carries no scalar
+charge in scalar--tensor gravity \cite{Hawking1972BD,SotiriouFaraoni2012}, so it gravitates
+without pushing. The calculation is not self-consistent either: the products carry more energy
+than the background they were computed on, at momenta above the Planck scale, and so do
+gravitons and every other field that is not conformally coupled. The bounce's own particle
+production thus comes within a few e-folds of starting inflation, in a regime where the
+calculation cannot yet be trusted.
+
+Two more routes fail as well. An inflaton coupled to curvature as in Higgs inflation,
+$\tfrac12\xi h^{2}R$ in the action, whose Einstein-frame potential is the same plateau, is
+tachyonic at the bounce, where $R=4\rho^{2}/\rhoc>0$, when the loop-quantum correction acts as a
+fluid on the matter metric. There the vacuum fluctuations of its longest modes grow through the
+bounce by factors of $21$, $88$, $3.6\times10^{3}$ and $6.5\times10^{6}$ for $\xi=0.5$, $1$, $3$
+and $10$, but the same instability amplifies modes of Planck wavelength, whose energy exceeds the
+radiation's by factors of $225$ and $3.5\times10^{3}$ already at $\xi=0.5$ and $1$, so no
+controlled kick results: the one calculation that shows a kick is not self-consistent. Loop
+quantizations of such a field in the Jordan frame disagree with one another \cite{Han2022}, and
+with the correction on the Einstein metric, the frame Artymowski, Dapor and Pawlowski adopt
+\cite{ArtymowskiDaporPawlowski2013}, the field is not touched by a radiation bounce at all. And a rare fluctuation of a light inflaton is no remedy. The
+bounce lifts its vacuum fluctuation, smoothed over the patch that becomes the Hubble volume at the
+onset of inflation, to $3.1\times10^{-3}M_{\mathrm{P}}$, so a patch at the floor is an event of
+$1.8\times10^{3}$ standard deviations, of probability below $10^{-6.9\times10^{5}}$. Such a patch
+must also cross the bounce as fast as the kick above: a super-Hubble mode keeps $a^{3}\dot\phi$
+through the bounce, so the coasting law applied to both halves turns a frozen value of
+$5.46M_{\mathrm{P}}$ into a kinetic fraction of $0.72$ at the bounce, the stiff bang again, now in
+rare patches. An infinite aeon contains such patches, though even after inflating they fill a
+negligible part of it, and what that predicts depends on how patches are counted. Counted one by one, the patches that
+barely inflate dominate, and they would show strong curvature and large-angle distortions that
+our sky does not; counted by volume, eternal inflation dominates and the start drops out of the
+answer, which moves the question into the measure problem of eternal inflation rather than
+settling it.
+
+The last two routes by which circular time itself might set the start fail as well. The hot
+crossing radiation could restore the symmetry of an inflaton with a symmetry-breaking potential
+and leave domain walls whose cores inflate with no tuned start, as in topological inflation
+\cite{Vilenkin1994,Linde1994}. But a plasma pushes such a field only through its trace: for
+species whose mass comes from the field, $m=g|\phi|$, the force is $-(\rho-3p)_{\chi}/\phi$, so
+the restoring mass obeys $m_{\mathrm{eff}}^{2}\leq\rho_{\chi}/\phi^{2}\leq3H^{2}M_{\mathrm{P}}^{2}/\phi^{2}$,
+and a field near its vacuum value $v$ can follow the plasma within a Hubble time only if
+$v\lesssim\sqrt3\,M_{\mathrm{P}}$ (\lean{InflationStart.plasma_hold_bound}). For the double well, walls inflate only above
+$0.33m_{\mathrm{Pl}}=1.65M_{\mathrm{P}}$ \cite{Sakai1996}, so, but for a sliver, the walls that would
+inflate are those the plasma cannot make; and the double well is pressed by the data, reaching only $n_{s}=0.955$ under the bound $r<0.036$ \cite{BICEPKeck2021} at
+the plateau's $N_{*}=55.6$, $2.3\sigma$ below Planck \cite{Planck2018X} and $4.0\sigma$ below
+its combination with SPT, ACT and BICEP/Keck \cite{Balkenhol2025}. A hilltop flat to eighth order
+at $v=0.5M_{\mathrm{P}}$ fares no better: a thermal plasma does not return it to its top for any
+one-loop strength up to $\kappa=0.1$ (defined below), by which point the loop term has bent the
+tilt to $n_{s}=0.939$.
+
+A small vacuum value changes this, and the bang's heat can then restart inflation by itself, as
+in new inflation \cite{Linde1982,AlbrechtSteinhardt1982}, whose old need of a hot, homogeneous
+universe before inflation is just what the crossover hands every aeon. Take
+$V=V_{0}[(1-x^{8})^{2}+\kappa x^{4}(\ln(x^{2}/x_{0}^{2})-\tfrac12)+C]$ with $x=\phi/v$, where $\kappa$
+is the one-loop term of $N$ real scalars of mass $g|\phi|$, $\kappa V_{0}=Ng^{4}v^{4}/(64\pi^{2})$,
+renormalized at $x_{0}$, and $C$ sets the minimum to zero, in a bath of the Standard Model and these
+species. They give the field the thermal mass $m_{T}^{2}=Ng^{2}T^{2}/12$, and for $x_{0}=1$, at the
+onset of the plateau, $(m_{T}/H)^{4}=30\kappa N/[(1+\kappa/2)g_{*}v^{4}]<60N/(g_{*}v^{4})$
+(\lean{InflationStart.hot_pull_ratio}, \lean{InflationStart.hot_pull_lt}): the pull toward the top
+outpaces the expansion only for a small $v$. With $N=100$ the field, at rest in its valley after the
+bounce, is returned to its top and left inside its slow-roll core, giving at least $60$ e-folds, for
+$\kappa\geq4.6\times10^{-6}$, $6.8\times10^{-5}$, $4.6\times10^{-4}$ and $10^{-2}$ at $v=0.003$,
+$0.01$, $0.03$ and $0.1M_{\mathrm{P}}$, while a single species needs $\kappa\geq3.2\times10^{-3}$ at
+$v=0.01M_{\mathrm{P}}$. The price is the tilt. Renormalized at the minimum, the loop term bends it at
+the threshold to $n_{s}=0.938$ to $0.952$, far below Planck's $0.9649\pm0.0042$; only with the
+self-coupling tuned to vanish inside the inflating region, $x_{0}=0.06$ to $0.1$ at
+$v=0.01M_{\mathrm{P}}$, does it reach $n_{s}=0.961$ to $0.973$, with $r=6$ to $9\times10^{-11}$ at
+$N_{*}=50.8$ to $50.9$. The start also assumes that the coupled species are in equilibrium from the
+bounce on. If they fill in only at the gauge rate $\alpha^{2}T$, $\alpha=1/40$, it needs
+$\kappa\geq2.2\times10^{-5}$ and $2.2\times10^{-4}$ at $v=0.003$ and $0.01M_{\mathrm{P}}$, and a
+start with the tilt within Planck's $1\sigma$ survives at $v=0.003M_{\mathrm{P}}$ only for $x_{0}$
+in a band $2.3\%$ wide at $\kappa=4.3\times10^{-5}$, narrowing to $0.1\%$ at twice that, and at
+$v=0.01M_{\mathrm{P}}$ for none of thirteen couplings from $2.2\times10^{-4}$ to $8.6\times10^{-4}$. Taken at face value, the bounce's own
+particle production would serve in place of the bath with a single light species. A hilltop
+restarted by every bang is thus possible, but only for an inflaton built for it, finely so if its
+bath fills in slowly, and it would leave no primordial gravitational waves within any planned
+reach.
+
+Nor can inflation be inherited from regions of the previous aeon that are
+still inflating. In the stochastic picture those regions form a set of zero volume on its future
+infinity, interleaved at every scale with regions whose late Hubble rate is $1.2\times10^{55}$
+times smaller, so no smooth crossover exists there, and on that set the inflaton never comes to
+rest to be handed on. The model presupposes, here as throughout, a quiet de~Sitter era: if the
+inflaton could fluctuate back up its plateau there \cite{GarrigaVilenkin1998}, which is disputed
+\cite{BoddyCarrollPollack2014}, almost every world line would be recycled without end and every
+crossover surface would be broken up in the same way (A18).
+
+Whatever sets it, the plateau's start is a floor rather than a tuned value. With the field at rest at
+the bounce and the radiation era followed through, $N_{\mathrm{tot}}=60$, $62$, $65$ and $70$
+need $\phi_{B}\geq5.42$, $5.46$, $5.51$ and $5.60M_{\mathrm{P}}$ ($5.45$ to $5.63M_{\mathrm{P}}$
+in the slow-roll count from $\phi_{B}$), and every larger value gives more inflation
+(\lean{InflationStart.efolds_strictMonoOn}), about $56$ e-folds per $M_{\mathrm{P}}$ near the
+floor, up to the onset of eternal inflation, $16.5M_{\mathrm{P}}$ by the sharp criterion
+of Creminelli et al.\ \cite{Creminelli2008} ($5\times10^{5}$ e-folds there) and $17.6M_{\mathrm{P}}$
+where $\Delta^{2}_{\zeta}=1$.
+
 The completion therefore answers both open questions of the endless chain with known
-physics and one new postulate. The fresh randomness is the inflaton's vacuum fluctuation,
-new in every aeon; the entropy is reset by the stretch, which inflation makes enormous.
-What it does not do is derive the randomness from circular time: the inflaton's starting
-value in every aeon is assumed (A17).
+physics and one postulate. The fresh randomness is the inflaton's vacuum fluctuation, new in
+every aeon; the entropy needs no reset, being diluted by the stretch, which inflation makes
+enormous. What it does not do is derive the start of inflation from circular time. The radiation
+that crosses has no trace and cannot lift the inflaton; the anomaly's push cancels over the
+symmetric bounce; the bounce's own push is absent, reversed or set by a quantization choice,
+and stiff whenever it is large; and the trace that would lift the inflaton gently, a quarter or
+more of the energy in heavy matter from the bounce on, is approached by the bounce's particle
+production only in a calculation that is not self-consistent, and could come from extra dimensions
+whose modes the bang populates, which is physics beyond the model. A coupling to curvature is swamped
+by the particles it makes, a vacuum fluctuation reaches the floor only as an event of
+$1.8\times10^{3}$ standard deviations, a hot bang cannot make the defects that would inflate, and
+inflation cannot be inherited from regions still inflating at the crossover. The plateau inflaton's
+starting value is a floor that something must reach in every aeon, as in inflation without circular
+time, and here it is assumed (A17); only a small-field hilltop built for it is restarted by the
+bang's own heat.
 
 % ============================================================
 \section{What the dark energy must do}
@@ -2035,7 +2251,10 @@ spoil the conformal boundary itself \cite{Friedrich2017}, but it reappears in th
 aeon as a $w=-2/3$ component. Under Tod's classical continuation its energy density is
 negative (\lean{Dilation.dust_image_negative}); in the loop-quantum seam of
 Sec.~\ref{sec:seam}, whose classical limit is the reflection $\check a=c_{1}^{-2}/\hat a$,
-it is positive (\lean{Dilation.w_dual_term}). Its size is the same either way. Carrying
+it is positive (\lean{Dilation.w_dual_term}). For the perturbations only the continuation
+is a legitimate matching, since the reflection reverses the sign of the commutator
+(Sec.~\ref{sec:fresh}), so if one rule governs both, the negative sign is the consistent one.
+Its size is the same either way. Carrying
 the map through with $c_{1}^{4}=\Lambda/m_{\Sigma}$ and the stretch of
 Eq.~\eqref{eq:alpha}, its density today relative to $\rho_{\Lambda}$ is
 \begin{equation}
@@ -2142,7 +2361,7 @@ $\Lambda$ is the requirement of the version without inflation.
 
 \emph{Named assumptions.} A10 to A12 concern the vacuum on the literal circle and are
 not needed by the endless chain; the surviving version rests on A3, A13, A15, A16 and, in
-its inflationary completion, A17, with A1 to A9 and A14 common to both.
+its inflationary completion, A17 and A18, with A1 to A9 and A14 common to both.
 \begin{itemize}
 \item[A1.] The quantum regime $\rho\sim\rhoc$ is read in the check aeon's frame,
 while the same region is low-curvature de~Sitter in the hat frame. This is contested
@@ -2189,9 +2408,16 @@ perturbations and with those of all earlier aeons. This holds for vacuum noise; 
 structure that the previous aeon's own perturbations seeded.
 \item[A17.] In the inflationary completion: every aeon inflates after its bounce for
 $N_{\mathrm{tot}}\gtrsim65$ to $70$ e-folds on a plateau whose inflaton starts at
-$\phi_{B}\simeq5.5M_{\mathrm{P}}$, a value the model does not explain, with the inflaton in
-the Bunch--Davies state for observable modes, which is not derived for
+$\phi_{B}\gtrsim5.5M_{\mathrm{P}}$, a floor rather than a tuned value (any start up to the onset
+of eternal inflation, $16.5$ to $17.6M_{\mathrm{P}}$, serves), which the model does not explain: neither the radiation that
+crosses, nor the trace anomaly, nor the loop-quantum bounce supplies it, while the bang's heat
+restarts only a small-field hilltop built for it (Sec.~\ref{sec:start});
+with the inflaton in the Bunch--Davies state for observable modes, which is not derived for
 $k\lesssim1/\delta\tau$ (Sec.~\ref{sec:fresh}).
+\item[A18.] In the inflationary completion: the de~Sitter era of every aeon is quiet, with no
+upward fluctuation of the inflaton back onto its plateau \cite{GarrigaVilenkin1998}, whose
+existence is disputed \cite{BoddyCarrollPollack2014}; with such fluctuations almost no world line
+would reach a clean future infinity (Sec.~\ref{sec:start}).
 \end{itemize}
 
 \emph{The frame-dependence objection.} Assumption A1 is where the construction
@@ -2233,7 +2459,12 @@ effective loop quantum cosmology at the seam, which would settle whether Tod's t
 data $c_{ij}$ can be carried through a regularized bang. The scalar seam coefficient.
 A reconciliation of the Meissner--Penrose spherical-wave equation with the planar
 sector. And, for the version that survives: the origin of the inflaton's starting value
-in every aeon, which the trace anomaly does not supply over a symmetric bounce; the
+in every aeon (Sec.~\ref{sec:start}), in particular which metric the quantum-geometry
+corrections act on in scalar--tensor gravity, a self-consistent treatment of particle
+production at the bounce, whose test-field version gives products with more energy than the
+background for every field that is not conformally coupled, a nonlinear, inhomogeneous
+evolution of curvature-coupled fields through the bounce, and whether the species that would restart
+a small-field hilltop equilibrate in time; the
 inflaton's state through the bounce for modes with $k\,\delta\tau\lesssim1$; how massive particles continue through $\Sigma$; and a treatment of
 free-streaming radiation, with its energy flux and anisotropic stress, at an isotropic
 bang.
@@ -2245,13 +2476,13 @@ bang.
 The algebraic and analytic steps of the paper's arguments are formalized in
 Lean~4 \cite{Lean4} with the Mathlib library \cite{Mathlib2020} (Lean v4.35.0,
 Mathlib tag v4.35.0), in the project \code{lean/} that accompanies the paper.
-The formalization has nine modules, \code{Geometry}, \code{VacuumStress},
+The formalization has ten modules, \code{Geometry}, \code{VacuumStress},
 \code{PointSplit}, \code{StateTheorem}, \code{Seam}, \code{Perturbations}, \code{Data},
-\code{Recurrence} and \code{Dilation}. It builds without errors, contains no \code{sorry},
-and declares no axioms of its own. An axiom audit (\texttt{\#print axioms}) of all 202
+\code{Recurrence}, \code{Dilation} and \code{InflationStart}. It builds without errors, contains no \code{sorry},
+and declares no axioms of its own. An axiom audit (\texttt{\#print axioms}) of all 220
 theorems in the project, recorded in \code{AXIOM_AUDIT.txt}, shows that every one depends
 only on Lean's three standard axioms: propositional extensionality, choice and quotient
-soundness. Tables~\ref{tab:lean}, \ref{tab:leanrec} and~\ref{tab:leandil} map the results
+soundness. Tables~\ref{tab:lean}, \ref{tab:leanrec}, \ref{tab:leandil} and~\ref{tab:leaninf} map the results
 of the paper to the declarations that check them; what is not formalized is listed after
 them.
 
@@ -2363,8 +2594,40 @@ Secs.~\ref{sec:fresh} and~\ref{sec:darkenergy}: Tod's continuation term by term 
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Continuation of Table~\ref{tab:lean}: what can and cannot start inflation after a
+radiation bounce (Sec.~\ref{sec:start}), in the module \code{InflationStart}. The effective
+loop-quantum dynamics, the published effective Hamiltonian and the slow-roll count enter as
+definitions or hypotheses.}
+\label{tab:leaninf}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}}
+\toprule
+Step & Lean declarations (prefix \code{InflationStart.} omitted) \\
+\midrule
+Curvature locking in $R+R^{2}/(6M^{2})$: $\dot H+2H^{2}=M^{2}(F-1)/2$ &
+\lean{curvature_locking} \\
+The loop-quantum fluid in the Jordan frame has no bounce: $F=1+\rho/(3\rhoc)$ with $a\propto(t_{0}-t)^{1/2}$ solves the trace, $00$ and $R=0$ equations, with its derivatives certified; the Einstein frame turns at $3\rhoc$ with $F=2$; a turning point at $\rho\leq2\rhoc$ needs $(F-1)^{2}\leq8\rhoc/(3M^{2})$ &
+\lean{Fsol_hasDerivAt}, \lean{Fdot_hasDerivAt}, \lean{Hsol_hasDerivAt}, \lean{jordan_exact_solution}, \lean{einstein_turning_point}, \lean{turning_bound} \\
+The published Jordan-frame quantization pushes the wrong way: the source $-(2\kappa/3)\rho(1-\cos b)\leq0$, so $F(t)\leq F(t_{0})$ from rest &
+\lean{published_source_nonpos}, \lean{published_never_rises} \\
+The trace push: $F\propto a^{1-3w}$; climb $\sqrt{3/2}\,\tau/(1+\tau/2)$ per Einstein e-fold, $\sqrt{2/3}$ for dust; kinetic share $\tau^{2}/(2+\tau)^{2}\leq1/9$ &
+\lean{trace_attractor}, \lean{climb_rate}, \lean{dust_climb_rate}, \lean{kinetic_share_le}, \lean{kinetic_share_dust} \\
+A hot bang cannot make inflating walls: a plasma pushing through its trace, with force $-(\rho-3p)_{\chi}/\phi$ and $\rho_{\chi}\leq3H^{2}$, holds the field within a Hubble time only at $|\phi|\leq\sqrt3\,M_{\mathrm{P}}$ &
+\lean{plasma_hold_bound} \\
+A hot restart of a hilltop needs a small vacuum value: $(m_{T}/H)^{4}=30\kappa N/[(1+\kappa/2)g_{*}v^{4}]<60N/(g_{*}v^{4})$ at the onset of the plateau &
+\lean{hot_pull_ratio}, \lean{hot_pull_lt} \\
+The start is a floor: the e-fold count increases strictly with $\phi_{B}$ &
+\lean{efolds_strictMonoOn} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 Lean checks mathematics, not physics, and it checks the steps listed in
-Tables~\ref{tab:lean}, \ref{tab:leanrec} and~\ref{tab:leandil}, not the arguments around them. Not formalized are: in
+Tables~\ref{tab:lean} to~\ref{tab:leaninf}, not the arguments around them. Not formalized are: in
 Theorem~\ref{thm:state}, the identification of $\rho$ with the spectral density
 of $\phi(f)\Omega$ and the regularity of that density, independence of the lift,
 the group-averaging identity, the degeneracy of $\Delta_{T}$ and its center, the
@@ -2383,7 +2646,14 @@ dilation rescales $m$ by $\lambda^{-4}$, that the radiation crossing $\Sigma$ ke
 bridging-frame density, and that the lap acts on the dimensionless power per logarithmic
 interval; the kinetic theory and the concavity behind Theorem~\ref{thm:entropy}; the
 Einstein--Boltzmann, conversion and inflation calculations of Secs.~\ref{sec:data}
-to~\ref{sec:fresh};
+to~\ref{sec:fresh}, including the integrations of Sec.~\ref{sec:start} (the Jordan-frame run
+at the fitted $M$, the published and alternative loop quantizations, the thresholds of the trace
+push and the floor, and the particle production at the bounce) and the derivation of the published source term from its effective
+Hamiltonian, a hypothesis of \lean{InflationStart.published_never_rises}; the force law of a plasma
+on a field that gives its particles their mass, a hypothesis of \lean{InflationStart.plasma_hold_bound},
+the critical vacuum value above which walls inflate, and the stochastic and measure-theoretic
+analysis of inflation inherited from the previous aeon, and the thermal push and slow roll of the
+hot restart of a hilltop;
 the matching and regular-singular-point theory that selects the regular branch for
 $T_{h}=1$; the complete-positivity condition of Holevo and Werner and its reduction to
 the scalar inequality, a hypothesis of \lean{Recurrence.hw_projection}, and the action
@@ -2432,8 +2702,9 @@ On the cosmological side the loop-quantum bounce can be glued to the conformal
 crossover, with a corrected reciprocal hypothesis that recovers Penrose and Tod in the
 classical limit, given the contested postulate A1. Tensor perturbations cross with unit
 transfer, and the scalar datum that crosses is the curvature of the radiation on
-uniform-density slices; free streaming erases it on scales $k\gtrsim10^{-3}~\mathrm{Mpc}^{-1}$
-in an aeon whose matter disappears, and conversion of clumped matter with its energy
+uniform-density slices; in an aeon whose matter disappears, free streaming moves it out of
+the radiation's density into its flux and anisotropic stress, which the next bang erases
+only if it isotropizes the radiation, and conversion of clumped matter with its energy
 conserved amplifies it. The crossover
 hands the next aeon the radiation that reaches future infinity, so identical aeons are
 related by a comoving stretch with $\lambda^{4}=m_{\Sigma}/m_{b}$, the ratio of the
@@ -2461,11 +2732,27 @@ internal source is too faint by 62 to 113 orders of magnitude, too blue or too l
 an aeon with evaporating black holes hands on a non-perturbative bang. Inflation after
 every bounce supplies both, the erasure for an inheritance that is perturbative, with the observed amplitude fitted and the plateau's tilt and
 tensor ratio predicted, $n_{s}=0.962$ to $0.965$ and $r=0.003$ to $0.004$ for Starobinsky;
-its cost is an inflaton displaced by about $5.5M_{\mathrm{P}}$ at the start of every aeon,
-which nothing in the model supplies: the trace anomaly pushes a scalaron toward the plateau
-on the way out of the bounce but pulls it back by as much on the way in. Time is then a line of aeons
+its cost is an inflaton displaced by at least $5.5M_{\mathrm{P}}$ at the start of every
+aeon, a floor rather than a tuned value, which nothing in the model supplies. The radiation that
+crosses has no trace to push with; the trace anomaly pushes a scalaron toward the plateau on
+the way out of the bounce but pulls it back by as much on the way in; the loop-quantum bounce
+gives no push, the wrong push or a quantization-dependent one, stiff whenever it is large; and a
+gentle push needs a quarter or more of the energy in heavy matter from the bounce on, which
+the bounce's own particle production approaches only in a test-field calculation that is not
+self-consistent, and which extra dimensions populated at the bounce could supply. Nor can the
+hot bang start a symmetry-breaking inflaton through its defects, since a plasma can hold such a
+field on its hilltop only where the defects would not inflate, or inflation be inherited from
+regions still inflating when an aeon ends, since they occupy no volume of the crossover. The bang's
+heat can restart a hilltop of small vacuum value, as in new inflation, but only one built for it,
+with many species taking their mass from it and a self-coupling tuned to the observed tilt; it
+would leave $r\approx10^{-10}$, where the plateau leaves $r\approx0.003$, so a measurement of
+primordial tensors would decide between the two completions. Time is then a line of aeons
 rather than a circle, and the vacuum result above, which concerns the literal circle, is
 not needed on it: the circle survives in the sameness of the statistics from aeon to aeon.
+The endless past is formally consistent, but our patch's ancestry passes below the Planck
+length a few aeons back, and with inflation today's observable universe was only some
+forty Planck lengths across at our own bounce, so the question of what came before becomes
+a question for quantum gravity.
 The crossover requires the dark energy to settle to a positive constant; exactly constant
 $\Lambda$ is the requirement of the version without inflation, which the current
 preference for evolving dark energy is testing.
@@ -2473,7 +2760,8 @@ preference for evolving dark energy is testing.
 The algebraic and analytic steps behind these statements are machine-checked in Lean,
 the physics behind them is stated as named assumptions, and every computed number is
 reproduced by an accompanying script. The next calculations are definite: the origin of
-the inflaton's starting value in every aeon; how massive particles continue through the
+the inflaton's starting value in every aeon, for which a self-consistent treatment of particle
+production at the bounce is the most direct test; how massive particles continue through the
 crossover; free-streaming radiation at an isotropic bang; a Hadamard state for massive
 fields on an F-local algebra; the interacting and graviton cases; and an inhomogeneous
 treatment of the loop-quantum seam.
@@ -2586,6 +2874,13 @@ and conversion of matter into radiation with energy conserved.
 \item \code{inflation_after_bounce.py} (Sec.~\ref{sec:fresh}): the plateau's predictions
 and their distance from the data, the timeline and stretch, the erasure transfer, and the
 candidate sources of the inflaton's displacement.
+\item \code{inflation_start.py} (Sec.~\ref{sec:start}): the loop-quantum fluid in the Jordan
+frame of $R+R^{2}/(6M^{2})$ (exact solution checked symbolically, and a direct integration at the
+fitted $M$), the linear estimate and why it fails, the published and an alternative Jordan-frame
+loop quantization, the Einstein-frame case, the floor and ceiling of the starting value, the
+thresholds of the trace push, gravitational particle production at the bounce, the
+curvature-coupled and rare-fluctuation routes, the double-well check, the eternal thresholds, and
+the hot restart of a small-field hilltop.
 \end{itemize}
 
 \section*{AI-use statement}
@@ -2593,8 +2888,8 @@ candidate sources of the inflaton's displacement.
 The derivations, scripts, Lean proofs and text of this paper were developed with
 extensive use of an AI system (Claude, Anthropic), which also carried out internal
 review passes; these are not independent peer review. Statements described as
-machine-checked correspond to the Lean declarations of Tables~\ref{tab:lean},
-\ref{tab:leanrec} and~\ref{tab:leandil};
+machine-checked correspond to the Lean declarations of Tables~\ref{tab:lean}
+to~\ref{tab:leaninf};
 Theorem~\ref{thm:state}, Corollary~\ref{cor:flrw} and Proposition~\ref{prop:seam} are
 not formalized as stated; the mathematical steps of Theorem~\ref{thm:recurrence},
 Corollary~\ref{cor:repeat}, Proposition~\ref{prop:stretched} and parts (ii) to (v) of
@@ -2846,6 +3141,75 @@ doi:10.1016/j.physletb.2010.09.058, arXiv:0912.4093.
 \bibitem{BongaGupt2016} B.~Bonga and B.~Gupt, ``Inflation with the Starobinsky potential
 in Loop Quantum Cosmology,'' Gen.\ Relativ.\ Gravit.\ \textbf{48}, 71 (2016),
 doi:10.1007/s10714-016-2071-0, arXiv:1510.00680.
+
+\bibitem{Linde1982} A.~D.~Linde, ``A new inflationary universe scenario: a possible solution of the
+horizon, flatness, homogeneity, isotropy and primordial monopole problems,'' Phys.\ Lett.\ B
+\textbf{108}, 389 (1982), doi:10.1016/0370-2693(82)91219-9.
+
+\bibitem{AlbrechtSteinhardt1982} A.~Albrecht and P.~J.~Steinhardt, ``Cosmology for grand unified
+theories with radiatively induced symmetry breaking,'' Phys.\ Rev.\ Lett.\ \textbf{48}, 1220 (1982),
+doi:10.1103/PhysRevLett.48.1220.
+
+\bibitem{Sakai1996} N.~Sakai, H.~Shinkai, T.~Tachizawa, and K.~Maeda, ``Dynamics of topological
+defects and inflation,'' Phys.\ Rev.\ D \textbf{53}, 655 (1996), doi:10.1103/PhysRevD.53.655,
+arXiv:gr-qc/9506068.
+
+\bibitem{GarrigaVilenkin1998} J.~Garriga and A.~Vilenkin, ``Recycling universe,'' Phys.\ Rev.\ D
+\textbf{57}, 2230 (1998), doi:10.1103/PhysRevD.57.2230, arXiv:astro-ph/9707292.
+
+\bibitem{BoddyCarrollPollack2014} K.~K.~Boddy, S.~M.~Carroll, and J.~Pollack, ``De Sitter space
+without dynamical quantum fluctuations,'' arXiv:1405.0298 (2014).
+
+\bibitem{Creminelli2008} P.~Creminelli, S.~Dubovsky, A.~Nicolis, L.~Senatore, and
+M.~Zaldarriaga, ``The phase transition to eternal inflation,'' J.\ High Energy Phys.\
+\textbf{09}, 036 (2008), doi:10.1088/1126-6708/2008/09/036, arXiv:0802.1067.
+
+\bibitem{Vilenkin1994} A.~Vilenkin, ``Topological inflation,'' Phys.\ Rev.\ Lett.\
+\textbf{72}, 3137 (1994), doi:10.1103/PhysRevLett.72.3137, arXiv:hep-th/9402085.
+
+\bibitem{Linde1994} A.~Linde, ``Monopoles as big as a universe,'' Phys.\ Lett.\ B \textbf{327},
+208 (1994), doi:10.1016/0370-2693(94)90719-6, arXiv:astro-ph/9402031.
+
+\bibitem{LindeBook1990} A.~Linde, \emph{Particle Physics and Inflationary Cosmology} (Harwood,
+Chur, 1990), arXiv:hep-th/0503203.
+
+\bibitem{ArtymowskiDaporPawlowski2013} M.~Artymowski, A.~Dapor, and T.~Pawlowski, ``Inflation
+from non-minimally coupled scalar field in loop quantum cosmology,'' J.\ Cosmol.\ Astropart.\
+Phys.\ \textbf{2013}(06), 010 (2013), doi:10.1088/1475-7516/2013/06/010, arXiv:1207.4353.
+
+\bibitem{Han2022} Y.~Han, ``Quantisation ambiguities and the effective dynamics of scalar-tensor
+theories in loop quantum cosmology,'' Class.\ Quantum Grav.\ \textbf{39}, 245009 (2022),
+doi:10.1088/1361-6382/aca239, arXiv:2208.00138.
+
+\bibitem{MeissnerNicolai2019} K.~A.~Meissner and H.~Nicolai, ``Planck mass charged gravitino
+dark matter,'' Phys.\ Rev.\ D \textbf{100}, 035001 (2019), doi:10.1103/PhysRevD.100.035001,
+arXiv:1809.01441.
+
+\bibitem{Hawking1972BD} S.~W.~Hawking, ``Black holes in the Brans-Dicke theory of
+gravitation,'' Commun.\ Math.\ Phys.\ \textbf{25}, 167 (1972), doi:10.1007/BF01877518.
+
+\bibitem{SotiriouFaraoni2012} T.~P.~Sotiriou and V.~Faraoni, ``Black holes in scalar-tensor
+gravity,'' Phys.\ Rev.\ Lett.\ \textbf{108}, 081103 (2012),
+doi:10.1103/PhysRevLett.108.081103, arXiv:1109.6324.
+
+\bibitem{ArtymowskiMaZhang2013} M.~Artymowski, Y.~Ma, and X.~Zhang, ``A comparison between
+Jordan and Einstein frames of Brans-Dicke gravity a la loop quantum cosmology,'' Phys.\ Rev.\ D
+\textbf{88}, 104010 (2013), doi:10.1103/PhysRevD.88.104010, arXiv:1309.3045.
+
+\bibitem{AmorosDeHaroOdintsov2014} J.~Amor\'os, J.~de~Haro, and S.~D.~Odintsov, ``On
+$R+\alpha R^{2}$ loop quantum cosmology,'' Phys.\ Rev.\ D \textbf{89}, 104010 (2014),
+doi:10.1103/PhysRevD.89.104010, arXiv:1402.3071.
+
+\bibitem{ZhangArtymowskiMa2013} X.~Zhang, M.~Artymowski, and Y.~Ma, ``Loop quantum
+Brans-Dicke cosmology,'' Phys.\ Rev.\ D \textbf{87}, 084024 (2013),
+doi:10.1103/PhysRevD.87.084024, arXiv:1211.4183.
+
+\bibitem{Chen2019} L.~Chen, ``The effective dynamics of loop quantum $R^{2}$ cosmology,''
+Phys.\ Rev.\ D \textbf{99}, 064025 (2019), doi:10.1103/PhysRevD.99.064025, arXiv:1811.08235.
+
+\bibitem{BarbozaGraefRamos2020} L.~N.~Barboza, L.~L.~Graef, and R.~O.~Ramos, ``Warm bounce in
+loop quantum cosmology and the prediction for the duration of inflation,'' Phys.\ Rev.\ D
+\textbf{102}, 103521 (2020), doi:10.1103/PhysRevD.102.103521, arXiv:2009.13587.
 
 \bibitem{Poulin2016} V.~Poulin, P.~D.~Serpico and J.~Lesgourgues, ``A fresh look at
 linear cosmological constraints on a decaying dark matter component,'' JCAP

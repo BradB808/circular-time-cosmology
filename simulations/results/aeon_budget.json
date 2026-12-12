@@ -17,6 +17,8 @@
     "Omega_m_over_Omega_r": 3419.5820670979974,
     "one_plus_ratio": 3420.5820670979974,
     "lam_floor_conversion": 7.647597166810523,
+    "age_Gyr": 13.795174198438179,
+    "fraction_decayed_since_recombination_Gamma_eq_HL": 0.5444758631423547,
     "g_today": 3.3835377791861756,
     "gs_today": 3.9383636363636363,
     "g_bang": 106.75,
@@ -49,10 +51,12 @@
     },
     "late_light": {
       "t_1e12_yr": {
-        "ln_a_e": 57.00020537506913
+        "ln_a_e": 56.27966673910029,
+        "H_Lambda_t": 57.00020537506913
       },
       "t_1e13_yr": {
-        "ln_a_e": 570.0020537506913
+        "ln_a_e": 569.2815151147224,
+        "H_Lambda_t": 570.0020537506913
       }
     },
     "hawking": {

@@ -223,3 +223,23 @@ Regenerate with `lake env lean Audit.lean > AXIOM_AUDIT.txt`. -/
 #print axioms CircularTime.Dilation.dilated_eternal_stationary
 #print axioms CircularTime.Dilation.ancestral_entropy_tendsto_atTop
 #print axioms CircularTime.Dilation.bounce_hubble_odd
+
+-- InflationStart: 15 theorems
+#print axioms CircularTime.InflationStart.curvature_locking
+#print axioms CircularTime.InflationStart.Fsol_hasDerivAt
+#print axioms CircularTime.InflationStart.Fdot_hasDerivAt
+#print axioms CircularTime.InflationStart.Hsol_hasDerivAt
+#print axioms CircularTime.InflationStart.jordan_exact_solution
+#print axioms CircularTime.InflationStart.einstein_turning_point
+#print axioms CircularTime.InflationStart.turning_bound
+#print axioms CircularTime.InflationStart.published_source_nonpos
+#print axioms CircularTime.InflationStart.published_never_rises
+#print axioms CircularTime.InflationStart.trace_attractor
+#print axioms CircularTime.InflationStart.climb_rate
+#print axioms CircularTime.InflationStart.dust_climb_rate
+#print axioms CircularTime.InflationStart.kinetic_share_le
+#print axioms CircularTime.InflationStart.kinetic_share_dust
+#print axioms CircularTime.InflationStart.plasma_hold_bound
+#print axioms CircularTime.InflationStart.hot_pull_ratio
+#print axioms CircularTime.InflationStart.hot_pull_lt
+#print axioms CircularTime.InflationStart.efolds_strictMonoOn

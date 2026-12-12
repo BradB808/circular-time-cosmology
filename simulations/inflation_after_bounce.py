@@ -253,7 +253,32 @@ def main():
         else:
             x = brentq(lambda y: Dint(y) * A - target, 1.0, 100)
         thr["%g" % A] = dict(kq_over_ki=x, N_tot=base + np.log(x))
-    out["erasure_thresholds"] = dict(mean_log_slope_3_to_100=slope, N_tot_kq_equals_ki=base, needed=thr)
+    out["erasure_thresholds"] = dict(mean_log_slope_3_to_100=slope, N_tot_kq_equals_ki=base, needed=thr,
+                                     note="interpolated point values; superseded by erasure_envelope (D oscillates with k beyond ~10 k_i)")
+    # D oscillates with k beyond ~10 k_i: use the upper envelope over a fine grid
+    xg = np.logspace(0, np.log10(120.0), 360)
+    Dg = np.array([erasure_D(float(x))[0] for x in xg])
+    env = np.maximum.accumulate(Dg[::-1])[::-1]          # max |D| over all k >= x (conservative)
+    def x_needed(A):
+        ok = np.where(env * A < target)[0]
+        return float(xg[ok[0]]) if ok.size else None
+    thr_env = {}
+    for A in (1e-4, 1e-2, 1.0, 20.0):
+        x = x_needed(A)
+        thr_env["%g" % A] = dict(kq_over_ki=x, N_tot=(base + np.log(x)) if x else None)
+    def env_at(x0):
+        i = int(np.argmin(np.abs(xg - x0)))
+        return float(np.max(Dg[max(0, i - 8):i + 9]))
+    below = np.where(env < 1e-6)[0]
+    out["erasure_envelope"] = dict(grid_points=int(xg.size), envelope_near_30=env_at(30.0), envelope_near_100=env_at(100.0),
+                                   point_value_30=float(erasure_D(30.0)[0]),
+                                   kq_over_ki_for_env_below_1em6=float(xg[below[0]]) if below.size else None,
+                                   N_tot_for_env_below_1em6=(base + np.log(float(xg[below[0]]))) if below.size else None,
+                                   needed=thr_env)
+    print("    envelope of D: near 30 k_i %.2e (point %.2e), near 100 k_i %.2e; thresholds from envelope:"
+          % (out["erasure_envelope"]["envelope_near_30"], out["erasure_envelope"]["point_value_30"], out["erasure_envelope"]["envelope_near_100"]),
+          {k: (round(v["N_tot"], 1) if v["N_tot"] else None) for k, v in thr_env.items()},
+          "; envelope < 1e-6 from N_tot = %s" % (None if out["erasure_envelope"]["N_tot_for_env_below_1em6"] is None else round(out["erasure_envelope"]["N_tot_for_env_below_1em6"], 2)))
     chi_star = SL.background()["chi_star_Mpc"]
     gz = {}
     for A in (1e-4, 1e-2, 1.0, 20.0):
@@ -325,7 +350,12 @@ def main():
     for Nt in (62.9, 65.0, 70.0):
         o = timeline(Nt, None, mu=mu_conv)
         lam = o["lam"]
+        lam_noconv = timeline(Nt, None)["lam"]
+        lP = np.sqrt(SL.hbar * SL.G / SL.c_SI**3)
+        R_obs_B = o["a_B"] * SL.background()["eta_0_Mpc"] * SL.Mpc
         left["%g" % Nt] = dict(lam=lam, ancestral_horizon_radius_m=chi * SL.Mpc / lam, inherited_entropy_share=lam**-3,
+                               lam_no_conversion=lam_noconv, inherited_entropy_share_no_conversion=lam_noconv**-3,
+                               observable_universe_at_bounce_lP=R_obs_B / lP,
                                hawking_points_one_per_cluster=1e6 * (chi / RH)**3 / lam**3,
                                hawking_points_every_black_hole=1e22 * (chi / RH)**3 / lam**3,
                                dust_image_over_Lambda_no_conversion=-Om_m / np.sqrt(Om_L * Om_r) / timeline(Nt, None)["lam"])
