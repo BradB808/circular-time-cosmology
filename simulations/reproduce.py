@@ -17,7 +17,13 @@ compared with the committed file:
     scripts built on long numerical integrations, seam_crossing,
     seam_perturbation_numbers, fade_transfer, aeon_budget and inflation_after_bounce,
     are compared to 1e-4 instead: their last digits depend on the machine's
-    floating-point library (Linux and macOS differ at about 1e-5);
+    floating-point library (Linux and macOS differ at about 1e-5). inflation_start is
+    compared to 1e-3: its hot-start scan integrates eternal starts with millions of
+    e-folds, whose totals move by about 1e-4 when the library's rounding changes;
+  * a run whose integrator stopped at a singularity (its "status" is -1 in both files)
+    is compared by that status alone: the numbers it recorded on the way to the
+    singularity are not results, and they change at random between machines;
+  * a quantity stored as exactly 0 may come back as round-off no larger than --noise;
   * quantities that measure numerical error (residuals, deviations, drifts, round-off
     imaginary parts) may instead differ by up to an absolute amount (--noise, default
     1e-6), because round-off differs between machines and compilers;
@@ -63,7 +69,7 @@ SCRIPTS = [
     ("fade_transfer", "fade_transfer.json", False, [], 1e-4),
     ("aeon_budget", "aeon_budget.json", False, [], 1e-4),
     ("inflation_after_bounce", "inflation_after_bounce.json", False, [], 1e-4),
-    ("inflation_start", "inflation_start.json", False, [], 1e-4),
+    ("inflation_start", "inflation_start.json", False, [], 1e-3),
 ]
 
 # scripts that read another script's results/*.json; --only runs the dependency first
@@ -90,8 +96,11 @@ def flatten(obj, prefix=""):
 def compare_json(stored_path, new_path, rtol, noise):
     stored = dict(flatten(json.load(open(stored_path))))
     new = dict(flatten(json.load(open(new_path))))
-    counts = {"exact": 0, "within_rtol": 0, "noise_floor": 0, "ignored": 0}
+    counts = {"exact": 0, "within_rtol": 0, "noise_floor": 0, "ignored": 0, "failed_run": 0}
     problems = []
+    # runs that stopped at a singularity in both files: only their status is compared
+    failed = {k[:-len("status")] for k, v in stored.items()
+              if k.endswith("/status") and v == -1 and new.get(k) == -1}
     for key, a in stored.items():
         if key not in new:
             problems.append("missing key %s" % key)
@@ -99,6 +108,9 @@ def compare_json(stored_path, new_path, rtol, noise):
         b = new[key]
         if TIMING_KEY.search(key):
             counts["ignored"] += 1
+            continue
+        if not key.endswith("/status") and any(key.startswith(f) for f in failed):
+            counts["failed_run"] += 1
             continue
         num_a = isinstance(a, (int, float)) and not isinstance(a, bool)
         num_b = isinstance(b, (int, float)) and not isinstance(b, bool)
@@ -109,6 +121,8 @@ def compare_json(stored_path, new_path, rtol, noise):
                 counts["within_rtol"] += 1
             elif (NOISE_KEY.search(key.split("/")[-1]) and math.isfinite(a) and math.isfinite(b)
                   and abs(a - b) <= noise):
+                counts["noise_floor"] += 1
+            elif (a == 0 or b == 0) and math.isfinite(a) and math.isfinite(b) and abs(a - b) <= noise:
                 counts["noise_floor"] += 1
             else:
                 problems.append("%s: stored %r, new %r" % (key, a, b))
@@ -182,11 +196,17 @@ def main():
                 total = sum(counts.values())
                 notes.append("%d values: %d identical, %d within rtol, %d at noise floor, %d timings"
                              % (total + len(problems), counts["exact"], counts["within_rtol"],
-                                counts["noise_floor"], counts["ignored"]))
+                                counts["noise_floor"], counts["ignored"])
+                             + (", %d in runs stopped at a singularity" % counts["failed_run"]
+                                if counts["failed_run"] else ""))
                 if problems:
                     ok = False
                     notes.append("%d MISMATCHES (rtol %g):\n      " % (len(problems), rtol)
                                  + "\n      ".join(problems[:12]))
+                    if os.environ.get("GITHUB_ACTIONS") == "true":
+                        # an annotation is readable on the run page without signing in
+                        print("::error title=%s does not reproduce::%s" % (
+                            name, "%0A".join(p.replace("%", "%25") for p in problems[:20])), flush=True)
         failed += 0 if ok else 1
         rows.append((name, ("ok" if ok else "FAILED") + "  (%.0f s)" % dt, "; ".join(notes)))
         print("%-32s %-14s %s" % rows[-1], flush=True)

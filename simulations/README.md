@@ -17,10 +17,13 @@ python reproduce.py --only seam_crossing statistical_loop
 compares every number it writes with the stored JSON. Physical quantities must agree to 10⁻⁶ in
 relative terms, however small they are; for the scripts built on long numerical integrations
 (`seam_crossing.py`, `seam_perturbation_numbers.py`, `fade_transfer.py`, `aeon_budget.py`,
-`inflation_after_bounce.py`, `inflation_start.py`) the tolerance is 10⁻⁴, because their last
-digits depend on the machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
-Measures of numerical error may differ by up to 10⁻⁶ in absolute terms, because rounding differs
-between machines. Scripts that write no JSON are checked
+`inflation_after_bounce.py`) the tolerance is 10⁻⁴, because their last digits depend on the
+machine's floating-point library (Linux and macOS differ at about 10⁻⁵). `inflation_start.py` is
+compared to 10⁻³: its hot-start scan integrates eternal starts with millions of e-folds, whose
+totals move by about 10⁻⁴ when the library's rounding changes. A run whose integrator stopped at a
+singularity is compared by that fact alone, not by the numbers it recorded on the way there.
+Measures of numerical error, and quantities stored as exactly zero, may differ by up to 10⁻⁶ in
+absolute terms, because rounding differs between machines. Scripts that write no JSON are checked
 by their exit status and their PASS markers.
 
 To run a single script by hand: `cd simulations && python <name>.py`.

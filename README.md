@@ -221,9 +221,14 @@ overwritten. It then compares every number with the stored `simulations/results/
 - Physical quantities must agree to a relative tolerance of 10⁻⁶, however small they are.
   The scripts built on long numerical integrations (`seam_crossing.py`,
   `seam_perturbation_numbers.py`, `fade_transfer.py`, `aeon_budget.py`,
-  `inflation_after_bounce.py`, `inflation_start.py`) are compared to 10⁻⁴, because their last digits depend on the
-  machine's floating-point library (Linux and macOS differ at about 10⁻⁵).
-- Measures of numerical error, which depend on the machine's rounding, may differ by up to 10⁻⁶.
+  `inflation_after_bounce.py`) are compared to 10⁻⁴, because their last digits depend on the
+  machine's floating-point library (Linux and macOS differ at about 10⁻⁵). `inflation_start.py` is
+  compared to 10⁻³, because its scan through eternal starts with millions of e-folds moves by
+  about 10⁻⁴ when the rounding changes.
+- A run whose integrator stopped at a singularity is compared by that fact alone; the numbers it
+  recorded on the way to the singularity are not results.
+- Measures of numerical error, and quantities stored as exactly zero, may differ by up to 10⁻⁶,
+  because they depend on the machine's rounding.
 - Scripts that write no JSON are checked by their exit status and their PASS markers.
 
 It prints one line per script and exits with status 0 only if everything reproduced.
