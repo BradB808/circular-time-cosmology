@@ -273,8 +273,6 @@ See [`CITATION.cff`](CITATION.cff), or:
 
 ## AI-use statement
 
-As stated in the paper, the author worked with an AI system (Claude, Anthropic) to develop its
-derivations, scripts, Lean proofs and text; the system also carried out internal review passes. Those passes
-are not independent peer review, which is one reason this repository makes every step checkable.
-Statements described as machine-checked correspond to the Lean declarations listed in the paper's
-Tables 4 to 7. The author takes full responsibility for the content.
+As stated in the paper, I worked with an AI system (Claude, Anthropic) to develop its derivations,
+scripts, Lean proofs and text; the system also carried out internal review passes. Those passes are not
+independent peer review.
