@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
@@ -39,6 +40,11 @@ The hot bang's defects (topological inflation):
   at `|φ| ≤ √3 M_P`, below where walls inflate.
 * `hot_pull_ratio`, `hot_pull_lt` — at the onset of the plateau `(m_T²/H²)² = 30κN/((1 + κ/2) g* v⁴)
   < 60N/(g* v⁴)`: a hot restart of a hilltop (new inflation) needs a small vacuum value.
+
+The bounce in its loop-quantum angle (the variables of the self-consistent production calculation):
+* `lqc_angle_friedmann` — `ρ = ρ_c sin²θ`, `H = √(ρ_c/3) sin θ cos θ` give `H² = (ρ/3)(1 - ρ/ρ_c)`.
+* `lqc_angle_conservation` — `θ' = -(√3/(2√ρ_c))(ρ + p)` is `ρ' = -3H(ρ + p)`.
+* `lqc_angle_bounce_rate` — at `θ = π/2`: `ρ = ρ_c`, `H = 0` and `H' = (ρ + p)/2`.
 
 The start is a floor:
 * `efolds_strictMonoOn` — the slow-roll e-fold count `(3/4)(e^{aφ} - aφ)` increases strictly with the
@@ -344,6 +350,54 @@ theorem hot_pull_lt (κ N gs v : ℝ) (hκ : 0 ≤ κ) (hN : 0 < N) (hgs : 0 < g
   calc 30 * κ * N * (gs * v ^ 4) = 30 * κ * (N * gs * v ^ 4) := by ring
     _ < 30 * κ * (N * gs * v ^ 4) + 60 * (N * gs * v ^ 4) := by linarith
     _ = 60 * N * ((1 + κ / 2) * gs * v ^ 4) := by ring
+
+/-- The loop-quantum angle reproduces the effective Friedmann equation. -/
+theorem lqc_angle_friedmann (ρc θ : ℝ) (hρ : 0 < ρc) :
+    (Real.sqrt (ρc / 3) * Real.sin θ * Real.cos θ) ^ 2
+      = (ρc * Real.sin θ ^ 2 / 3) * (1 - ρc * Real.sin θ ^ 2 / ρc) := by
+  have h3 : Real.sqrt (ρc / 3) ^ 2 = ρc / 3 := Real.sq_sqrt (by positivity)
+  have hc : Real.cos θ ^ 2 = 1 - Real.sin θ ^ 2 := by rw [← Real.sin_sq_add_cos_sq θ]; ring
+  have hne : ρc ≠ 0 := hρ.ne'
+  rw [mul_pow, mul_pow, h3, hc]
+  field_simp
+
+/-- The angle equation `θ' = -(√3/(2√ρc))(ρ + p)` is energy conservation `ρ' = -3H(ρ + p)` for
+`ρ = ρc sin²θ`, `H = √(ρc/3) sin θ cos θ`. -/
+theorem lqc_angle_conservation (θ : ℝ → ℝ) (ρc0 t θd p : ℝ) (hρ : 0 < ρc0)
+    (hθ : HasDerivAt θ θd t)
+    (hθd : θd = -(Real.sqrt 3 / (2 * Real.sqrt ρc0)) * (ρc0 * Real.sin (θ t) ^ 2 + p)) :
+    HasDerivAt (fun s => ρc0 * Real.sin (θ s) ^ 2)
+      (-3 * (Real.sqrt (ρc0 / 3) * Real.sin (θ t) * Real.cos (θ t)) * (ρc0 * Real.sin (θ t) ^ 2 + p)) t := by
+  have hs : HasDerivAt (fun s => Real.sin (θ s)) (Real.cos (θ t) * θd) t := (Real.hasDerivAt_sin (θ t)).comp t hθ
+  have h2 := (hs.pow 2).const_mul ρc0
+  convert h2 using 1
+  rw [hθd]
+  have hsq3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hsqr : Real.sqrt ρc0 ^ 2 = ρc0 := Real.sq_sqrt hρ.le
+  have hpos : 0 < Real.sqrt ρc0 := Real.sqrt_pos.mpr hρ
+  have hd : Real.sqrt (ρc0 / 3) = Real.sqrt ρc0 / Real.sqrt 3 := Real.sqrt_div' ρc0 (by norm_num)
+  have h3pos : 0 < Real.sqrt 3 := by positivity
+  rw [hd]
+  field_simp
+  norm_num
+  rw [hsqr]
+  ring
+
+/-- At the bounce, `θ = π/2`: the density is `ρc`, `H = 0`, and `H' = √(ρc/3) cos 2θ · θ'` equals
+`(ρ + p)/2 > 0`. -/
+theorem lqc_angle_bounce_rate (ρc p : ℝ) (hρ : 0 < ρc) :
+    ρc * Real.sin (Real.pi / 2) ^ 2 = ρc ∧
+    Real.sqrt (ρc / 3) * Real.sin (Real.pi / 2) * Real.cos (Real.pi / 2) = 0 ∧
+    Real.sqrt (ρc / 3) * Real.cos (2 * (Real.pi / 2)) * (-(Real.sqrt 3 / (2 * Real.sqrt ρc)) * (ρc + p))
+      = (ρc + p) / 2 := by
+  refine ⟨by simp [Real.sin_pi_div_two], by simp [Real.cos_pi_div_two], ?_⟩
+  have h2 : 2 * (Real.pi / 2) = Real.pi := by ring
+  rw [h2, Real.cos_pi]
+  have hd : Real.sqrt (ρc / 3) = Real.sqrt ρc / Real.sqrt 3 := Real.sqrt_div' ρc (by norm_num)
+  have hpos : 0 < Real.sqrt ρc := Real.sqrt_pos.mpr hρ
+  have h3pos : 0 < Real.sqrt 3 := by positivity
+  rw [hd]
+  field_simp
 
 /-- **The start is a floor, not a tuned value.** The slow-roll e-fold count of the plateau,
 `N(φ) = (3/4)(e^{aφ} - aφ)` up to a constant (`a = √(2/3)`), increases strictly with the starting value,

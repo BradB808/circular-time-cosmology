@@ -731,8 +731,18 @@ def _hot_start(pw, v, kap, x0, Nchi=100, gstar=100.0, alpha_eq=None):
             break
     xf = abs(y[0]) / v
     Ntot = pr["Nof"](xf) if (fate != "trapped" and xf < pr["xend"]) else 0.0
+    # curvature-perturbation amplitude where the field freezes, Delta^2 = V/(24 pi^2 eps): a start inside the
+    # hilltop's eternal region (Delta^2 >= 1/6, the sharp threshold used for the plateau's ceiling) inflates
+    # eternally and breaks up the next crossover (Sec. 9.4), so it does not count
+    if xf > 0 and Ntot > 0:
+        ef = 0.5 * (V1(xf) / (v * Vx(xf))) ** 2
+        D2 = float(V0 * Vx(xf) / (24 * np.pi ** 2 * ef)) if ef > 0 else float("inf")
+    else:
+        D2 = None
+    start = bool(Ntot >= 60)
     return dict(ns=pr["ns"], r=pr["r"], Nstar=pr["Nstar"], V0=V0, g=g, x_final=xf, Ntot=Ntot, fate=fate,
-                start=bool(Ntot >= 60))
+                start=start, Delta2_at_start=D2,
+                start_non_eternal=bool(start and D2 is not None and D2 < 1 / 6))
 
 
 def hot_new_inflation():
@@ -747,14 +757,23 @@ def hot_new_inflation():
         for k in kaps:
             d = _hot_start(pw, v, k, x0, Nchi, gstar, alpha_eq)
             if d is not None:
-                rows.append([k, d["ns"], d["r"], d["Nstar"], d["Ntot"], d["start"]])
+                rows.append([k, d["ns"], d["r"], d["Nstar"], d["Ntot"], d["start"], d["Delta2_at_start"],
+                             d["start_non_eternal"]])
         st = [r for r in rows if r[5]]
-        return {"rows_kappa_ns_r_Nstar_Ntot_start": rows,
+        ne = [r for r in rows if r[7]]
+        return {"rows_kappa_ns_r_Nstar_Ntot_start_Delta2_nonEternal": rows,
                 "kappa_threshold": st[0][0] if st else None,
                 "ns_at_threshold": st[0][1] if st else None,
                 "r_at_threshold": st[0][2] if st else None,
                 "Nstar_at_threshold": st[0][3] if st else None,
-                "ns_range_of_starts": [min(r[1] for r in st), max(r[1] for r in st)] if st else None}
+                "Delta2_at_threshold": st[0][6] if st else None,
+                "ns_range_of_starts": [min(r[1] for r in st), max(r[1] for r in st)] if st else None,
+                "n_starts": len(st), "n_non_eternal_starts": len(ne),
+                "kappa_threshold_non_eternal": ne[0][0] if ne else None,
+                "ns_at_threshold_non_eternal": ne[0][1] if ne else None,
+                "r_at_threshold_non_eternal": ne[0][2] if ne else None,
+                "Nstar_at_threshold_non_eternal": ne[0][3] if ne else None,
+                "non_eternal_starts_kappa_ns_r_Delta2": [[r[0], r[1], r[2], r[6]] for r in ne]}
     sm = 106.75
     for v in (0.003, 0.01, 0.03, 0.1, 0.5):
         out[f"p8_v{v}_x0_1_N100"] = scan(8, v, 1.0, 100, sm + 100)
@@ -774,27 +793,225 @@ def hot_new_inflation():
                     d = _hot_start(8, v, k, float(x0), 100, sm + 100, 1 / 40)
                     if d is not None:
                         tune.append([k, float(x0), d["ns"], d["start"]])
-        # band of x0 where n_s is within Planck's 1 sigma: first crossings of 0.9691 and 0.9607 coming down from
-        # x0 = 0.2 (n_s(x0) found by root finding), then starts tested at 21 points across the band
+        # every window of x0 (on the grid, then refined at its edges) where n_s is within Planck's 1 sigma;
+        # starts and non-eternal starts tested at 21 points across each window
         win = {}
         for k in sorted(set(t[0] for t in tune)):
-            rows = sorted([t for t in tune if t[0] == k], key=lambda t: -t[1])
+            rows = sorted([t for t in tune if t[0] == k], key=lambda t: t[1])
             ns_at = lambda x0, k=k: (lambda d: d["ns"] if d else np.nan)(_hilltop_predict(8, v, k, x0))
-            ends = []
-            for target in (0.9607, 0.9691):
-                for a, b in zip(rows[:-1], rows[1:]):
-                    if (a[2] - target) * (b[2] - target) < 0:
-                        ends.append(brentq(lambda x: ns_at(x) - target, b[1], a[1], xtol=1e-10))
-                        break
-            if len(ends) == 2:
-                lo, hi = min(ends), max(ends)
+            inside = [abs(t[2] - 0.9649) <= 0.0042 for t in rows]
+            bands = []
+            i = 0
+            while i < len(rows):
+                if inside[i]:
+                    j = i
+                    while j + 1 < len(rows) and inside[j + 1]:
+                        j += 1
+                    edge = lambda x1, x2, k=k: brentq(lambda x: abs(ns_at(x) - 0.9649) - 0.0042, x1, x2, xtol=1e-12)
+                    lo = edge(rows[i - 1][1], rows[i][1]) if i > 0 else rows[i][1]
+                    hi = edge(rows[j][1], rows[j + 1][1]) if j + 1 < len(rows) else rows[j][1]
+                    bands.append((lo, hi))
+                    i = j + 1
+                else:
+                    # a window narrower than the grid step: n_s jumps across the band between two grid points
+                    if i + 1 < len(rows) and (rows[i][2] - 0.9649) * (rows[i + 1][2] - 0.9649) < 0 and not inside[i + 1]:
+                        try:
+                            xm = brentq(lambda x: ns_at(x) - 0.9649, rows[i][1], rows[i + 1][1], xtol=1e-13)
+                            lo = brentq(lambda x: abs(ns_at(x) - 0.9649) - 0.0042, rows[i][1], xm, xtol=1e-13)
+                            hi = brentq(lambda x: abs(ns_at(x) - 0.9649) - 0.0042, xm, rows[i + 1][1], xtol=1e-13)
+                            bands.append((lo, hi))
+                        except Exception:
+                            pass
+                    i += 1
+            res = []
+            for lo, hi in bands:
                 pts = np.linspace(lo, hi, 21)
-                st = [bool(_hot_start(8, v, k, float(x), 100, sm + 100, 1 / 40)["start"]) for x in pts]
-                win[str(k)] = {"x0_band": [lo, hi], "relative_width": (hi - lo) / (0.5 * (hi + lo)),
-                               "starts_in_band": int(sum(st)), "of": len(st)}
+                ds = [_hot_start(8, v, k, float(x), 100, sm + 100, 1 / 40) for x in pts]
+                ds = [d for d in ds if d is not None]
+                res.append({"x0_band": [lo, hi], "relative_width": (hi - lo) / (0.5 * (hi + lo)),
+                            "r_range": [min(d["r"] for d in ds), max(d["r"] for d in ds)] if ds else None,
+                            "starts_in_band": int(sum(d["start"] for d in ds)),
+                            "non_eternal_starts_in_band": int(sum(d["start_non_eternal"] for d in ds)),
+                            "Delta2_range_of_starts": [min(d["Delta2_at_start"] for d in ds if d["start"]),
+                                                       max(d["Delta2_at_start"] for d in ds if d["start"])]
+                            if any(d["start"] for d in ds) else None, "of": len(ds)})
+            win[str(k)] = res
         sc["tuning_rows_kappa_x0_ns_start"] = tune
-        sc["x0_band_for_planck_1sigma"] = win
+        sc["x0_bands_for_planck_1sigma"] = win
         out[f"p8_v{v}_x0_1_N100_slow_fill"] = sc
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- (15)
+def _sc_bounce(fields, K=10.0, nk=120, T=300.0, rtol=1e-8, backreact=True):
+    """The bounce's own particle production made self-consistent in semiclassical gravity. fields = [(m, g)]:
+    g minimally coupled real scalars of mass m (m = 0: one graviton polarization each). Background in the
+    loop-quantum angle: rho_tot = rho_c sin^2(th), H = (rho_c/3)^(1/2) sin(th) cos(th),
+    dth/dt = -(3^(1/2)/(2 rho_c^(1/2))) (rho_tot + p_tot) (Lean: InflationStart.lqc_angle_*), contracting for
+    th > pi/2, bounce at th = pi/2; radiation R/a^4, R = rho_c. Each field's <rho>, <p> are summed over modes up
+    to the comoving momentum K, each minus its zeroth- plus second-order adiabatic part,
+    rho_k^(2) = q^2/(4 a^3 w), q = w'/(2w) + 3H/2, w^2 = k^2/a^2 + m^2, with p_k^(2) linear in dH/dt (through
+    W^(2)), so dH/dt solves (1 - x) dH/dt = ..., x being the subtraction's coefficient (the equations are
+    singular at x = 1). Massive modes start in the second-order adiabatic vacuum at -T t_B, massless ones in
+    the conformal vacuum v = a^(1/2) e^(-ik eta)/(2k)^(1/2), exact in the radiation era. backreact=False:
+    test field on a^4 = 1 + t^2/t_B^2. Returns per field the produced conformal energy E/R (first-order
+    adiabatic number at +T t_B; massless modes counted inside the Hubble radius) and mean comoving momentum;
+    and a_B, max x, the constraint drift max|rho_tot/rho_c - sin^2 th| and the solver status."""
+    ks = np.geomspace(1e-3, K, nk)
+    wq = np.zeros(nk)
+    dk = np.diff(ks)
+    wq[:-1] += dk / 2
+    wq[1:] += dk / 2
+    meas = wq * ks ** 2 / (2 * np.pi ** 2)
+    nf, R = len(fields), RC
+    SQ, CT = np.sqrt(RC / 3), np.sqrt(3) / (2 * np.sqrt(RC))
+    t0 = -T * TB
+    a0 = (1 + T ** 2) ** 0.25
+    H0 = t0 / (2 * (TB ** 2 + t0 ** 2))
+    Hd0 = (TB ** 2 - t0 ** 2) / (2 * (TB ** 2 + t0 ** 2) ** 2)
+
+    def sub(m, a, H):
+        w = np.sqrt(ks ** 2 / a ** 2 + m ** 2)
+        wd = -(ks ** 2 / a ** 2) * H / w
+        q = wd / (2 * w) + 1.5 * H
+        rs = w / (2 * a ** 3) + q ** 2 / (4 * a ** 3 * w)
+        wdd_a = -(ks ** 2 / (a ** 2 * w)) * (-2 * H ** 2 - H * wd / w)
+        wdd_b = -(ks ** 2 / (a ** 2 * w))
+        W2a = (-2.25 * H ** 2 - 0.5 * wdd_a / w + 0.75 * wd ** 2 / w ** 2) / (2 * w)
+        W2b = (-1.5 - 0.5 * wdd_b / w) / (2 * w)
+        c = 1 / (4 * a ** 3 * w)
+        pa = ks ** 2 / (6 * a ** 5 * w) + c * (2 * w * W2a - (W2a / w) * (2 / 3) * ks ** 2 / a ** 2 + q ** 2)
+        pb = c * (2 * w * W2b - (W2b / w) * (2 / 3) * ks ** 2 / a ** 2)
+        return w, wd, rs, pa, pb, W2a, W2b
+
+    y0 = [np.log(a0), np.pi - np.arcsin(np.sqrt(min(1.0, R / a0 ** 4 / RC)))]
+    for (m, g) in fields:
+        if m > 0:
+            w, wd, _, _, _, W2a, W2b = sub(m, a0, H0)
+            W = w + W2a + W2b * Hd0
+            v0 = 1 / np.sqrt(2 * W) + 0j
+            vd0 = (-wd / (2 * w) - 1j * W) * v0
+        else:
+            v0 = np.sqrt(a0) / np.sqrt(2 * ks) + 0j
+            vd0 = (H0 / 2 - 1j * ks / a0) * v0
+        y0 += list(v0.real) + list(v0.imag) + list(vd0.real) + list(vd0.imag)
+    y0 = np.array(y0)
+    track = {"x": -1e9, "drift": 0.0, "amin": a0, "Hd_max": -1e9, "tb": np.inf, "rho_b": None, "p_b": None}
+
+    def blocks(y):
+        return [(y[2 + 4 * nk * i:2 + 4 * nk * i + nk], y[2 + 4 * nk * i + nk:2 + 4 * nk * i + 2 * nk],
+                 y[2 + 4 * nk * i + 2 * nk:2 + 4 * nk * i + 3 * nk], y[2 + 4 * nk * i + 3 * nk:2 + 4 * nk * (i + 1)])
+                for i in range(nf)]
+
+    def rhs(t, y):
+        a, th = np.exp(y[0]), y[1]
+        H = SQ * np.sin(th) * np.cos(th) if backreact else t / (2 * (TB ** 2 + t ** 2))
+        rho_x = P0 = P1 = 0.0
+        ws = []
+        for (m, g), (vr, vi, vdr, vdi) in zip(fields, blocks(y)):
+            w, wd, rs, pa, pb, _, _ = sub(m, a, H)
+            ur, ui = vdr - 1.5 * H * vr, vdi - 1.5 * H * vi
+            v2 = vr ** 2 + vi ** 2
+            rho_x += g * np.sum(meas * ((ur ** 2 + ui ** 2 + w ** 2 * v2) / (2 * a ** 3) - rs))
+            P0 += g * np.sum(meas * ((ur ** 2 + ui ** 2 - (ks ** 2 / (3 * a ** 2) + m ** 2) * v2) / (2 * a ** 3) - pa))
+            P1 += g * np.sum(meas * pb)
+            ws.append(w)
+        if backreact:
+            s = SQ * np.cos(2 * th)
+            B = R / a ** 4 * (4 / 3) + rho_x + P0
+            Hd = -s * CT * B / (1 - s * CT * P1)
+            thd = -CT * (B - P1 * Hd)
+            track["x"] = max(track["x"], s * CT * P1)
+            track["drift"] = max(track["drift"], abs((R / a ** 4 + rho_x) / RC - np.sin(th) ** 2))
+        else:
+            Hd = (TB ** 2 - t ** 2) / (2 * (TB ** 2 + t ** 2) ** 2)
+            thd = 0.0
+        track["amin"] = min(track["amin"], a)
+        track["Hd_max"] = max(track["Hd_max"], Hd)
+        if abs(t) < track["tb"]:                     # the scalar's renormalized energy and pressure nearest t = 0
+            track.update(tb=abs(t), rho_b=float(rho_x / RC), p_b=float((P0 - P1 * Hd) / RC))
+        dy = [np.array([H, thd])]
+        for w, (vr, vi, vdr, vdi) in zip(ws, blocks(y)):
+            Om2 = w ** 2 - 2.25 * H ** 2 - 1.5 * Hd
+            dy += [vdr, vdi, -Om2 * vr, -Om2 * vi]
+        return np.concatenate(dy)
+
+    sol = solve_ivp(rhs, (t0, T * TB), y0, method="DOP853", rtol=rtol, atol=1e-11)
+    y = sol.y[:, -1]
+    a, th = np.exp(y[0]), y[1]
+    H = SQ * np.sin(th) * np.cos(th) if backreact else sol.t[-1] / (2 * (TB ** 2 + sol.t[-1] ** 2))
+    res = []
+    for (m, g), (vr, vi, vdr, vdi) in zip(fields, blocks(y)):
+        w = np.sqrt(ks ** 2 / a ** 2 + m ** 2)
+        gg = (-(ks ** 2 / a ** 2) * H / w) / (2 * w)
+        n = np.maximum(0.5 * (((vdr + gg * vr) ** 2 + (vdi + gg * vi) ** 2) + w ** 2 * (vr ** 2 + vi ** 2)) / w - 0.5, 0.0)
+        row = {"m": m, "g": g}
+        if m == 0:
+            # massless quanta are well defined only inside the Hubble radius: two readouts, k/a > 3H and > H,
+            # and the convention-free a^4 <rho>_ren (renormalized energy, radiation-like at late times)
+            n1 = np.where(ks / a > abs(H), n, 0.0)
+            row["E_inside_hubble_over_R"] = float(g * np.sum(wq * ks ** 3 * n1) / (2 * np.pi ** 2) / R)
+            _, _, rs, _, _, _, _ = sub(m, a, H)
+            ur, ui = vdr - 1.5 * H * vr, vdi - 1.5 * H * vi
+            rho = g * np.sum(meas * ((ur ** 2 + ui ** 2 + w ** 2 * (vr ** 2 + vi ** 2)) / (2 * a ** 3) - rs))
+            row["E_renormalized_over_R"] = float(a ** 4 * rho / R)
+            n = np.where(ks / a > 3 * abs(H), n, 0.0)
+        N = g * np.sum(wq * ks ** 2 * n) / (2 * np.pi ** 2)
+        E = g * np.sum(wq * ks ** 3 * n) / (2 * np.pi ** 2)
+        row.update(E_over_R=float(E / R), mean_k=float(E / N) if N > 0 else None)
+        res.append(row)
+    return {"fields": res, "a_B": float(track["amin"]), "x_max": float(track["x"]),
+            "constraint_drift": float(track["drift"]), "Hd_max": float(track["Hd_max"]),
+            "rho_ren_near_bounce_over_rho_c": track["rho_b"], "p_ren_near_bounce_over_rho_c": track["p_b"],
+            "status": int(sol.status)}
+
+
+def self_consistent_production():
+    """(15) The near miss of (8) made self-consistent. For the heavy scalar alone and with the two graviton
+    polarizations (and with seven massless fields: gravitons, Higgs doublet, scalaron), against the momentum
+    cutoff K: produced energies, the heavy quanta's share f = E_chi/(E_chi + R + E_massless), the e-folds
+    N_nr until they are non-relativistic, and N_tot (n_tot_species); test-field comparisons; checks; breakdown."""
+    ms = float(np.sqrt(4 * np.pi))
+
+    def summarize(fields, K, **kw):
+        d = _sc_bounce(fields, K=K, **kw)
+        if d["status"] == 0 and d["fields"][0]["mean_k"]:
+            Ex = d["fields"][0]["E_over_R"]
+            nnr = max(0.0, float(np.log(d["fields"][0]["mean_k"] / (fields[0][0] * d["a_B"]))))
+            Eg = sum(f["E_over_R"] for f in d["fields"][1:])
+            f = Ex / (1 + Ex + Eg)
+            d.update(f=f, N_nr=nnr, N_tot=float(n_tot_species(f, nnr)) if f > 0.05 else 0.0)
+            if len(fields) > 1:
+                # the other readouts of the massless energy (more of it, so a smaller share)
+                for key in ("E_inside_hubble_over_R", "E_renormalized_over_R"):
+                    Eg2 = sum(f[key] for f in d["fields"][1:])
+                    f2 = Ex / (1 + Ex + Eg2)
+                    d[f"f_{key}"] = f2
+                    d[f"N_tot_{key}"] = float(n_tot_species(f2, nnr)) if f2 > 0.05 else 0.0
+        return d
+    out = {"test_field_m_sqrt4pi_K60": _sc_bounce([(ms, 1)], K=60.0, nk=160, backreact=False)}
+    for m in (1.0, 3.0, ms):
+        alone = {}
+        for K in (6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 24.0):
+            d = summarize([(m, 1)], K)
+            d["test_field_E_over_R"] = _sc_bounce([(m, 1)], K=K, backreact=False)["fields"][0]["E_over_R"]
+            alone[f"K={K:g}"] = d
+        out[f"m={m:.4g}_alone"] = alone
+        out[f"m={m:.4g}_with_gravitons"] = {f"K={K:g}": summarize([(m, 1), (0.0, 2)], K)
+                                            for K in (6.0, 8.0, 10.0, 12.0, 15.0)}
+    out["m=sqrt4pi_with_7_massless"] = {f"K={K:g}": summarize([(ms, 1), (0.0, 7)], K) for K in (6.0, 8.0, 10.0)}
+    out["checks"] = {"alone_K15_nk240": _sc_bounce([(ms, 1)], K=15.0, nk=240)["fields"][0]["E_over_R"],
+                     "alone_K15_rtol1e-10": _sc_bounce([(ms, 1)], K=15.0, rtol=1e-10)["fields"][0]["E_over_R"],
+                     "gravitons_K10_nk240": summarize([(ms, 1), (0.0, 2)], 10.0, nk=240).get("N_tot")}
+    out["breakdown_alone_m_sqrt4pi"] = {f"K={K:g}": _sc_bounce([(ms, 1)], K=K, nk=140) for K in (26.0, 30.0)}
+    # the logarithmic (fourth-order) part left by the second-order subtraction: the test field's renormalized
+    # energy at the bounce keeps growing with K; and the scalar is tachyonic at the bounce (H = 0,
+    # H' = 2 rho_c/3 for radiation) for k^2 < 3H'/2 - m^2 = rho_c - m^2
+    out["test_field_rho_ren_at_bounce_m_sqrt4pi"] = {
+        f"K={K:g}": _sc_bounce([(ms, 1)], K=K, nk=160 if K > 30 else 120, backreact=False)["rho_ren_near_bounce_over_rho_c"]
+        for K in (10.0, 20.0, 60.0)}
+    out["tachyonic_up_to_k_m_sqrt4pi"] = float(np.sqrt(RC - ms ** 2))
+    out["Hd_bounce_radiation_alone"] = float(2 * RC / 3)
     return out
 
 
@@ -816,6 +1033,7 @@ def main():
     out["double_well"] = double_well()
     out["flat_hilltops"] = flat_hilltops()
     out["hot_new_inflation"] = hot_new_inflation()
+    out["self_consistent_production"] = self_consistent_production()
     out["runtime_s"] = time.time() - t0
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
     with open(os.path.join(HERE, "results", "inflation_start.json"), "w") as f:

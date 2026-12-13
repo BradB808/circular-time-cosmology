@@ -224,7 +224,7 @@ Regenerate with `lake env lean Audit.lean > AXIOM_AUDIT.txt`. -/
 #print axioms CircularTime.Dilation.ancestral_entropy_tendsto_atTop
 #print axioms CircularTime.Dilation.bounce_hubble_odd
 
--- InflationStart: 15 theorems
+-- InflationStart: 21 theorems
 #print axioms CircularTime.InflationStart.curvature_locking
 #print axioms CircularTime.InflationStart.Fsol_hasDerivAt
 #print axioms CircularTime.InflationStart.Fdot_hasDerivAt
@@ -242,4 +242,7 @@ Regenerate with `lake env lean Audit.lean > AXIOM_AUDIT.txt`. -/
 #print axioms CircularTime.InflationStart.plasma_hold_bound
 #print axioms CircularTime.InflationStart.hot_pull_ratio
 #print axioms CircularTime.InflationStart.hot_pull_lt
+#print axioms CircularTime.InflationStart.lqc_angle_friedmann
+#print axioms CircularTime.InflationStart.lqc_angle_conservation
+#print axioms CircularTime.InflationStart.lqc_angle_bounce_rate
 #print axioms CircularTime.InflationStart.efolds_strictMonoOn

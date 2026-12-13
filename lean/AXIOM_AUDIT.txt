@@ -217,4 +217,7 @@
 'CircularTime.InflationStart.plasma_hold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CircularTime.InflationStart.hot_pull_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CircularTime.InflationStart.hot_pull_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularTime.InflationStart.lqc_angle_friedmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularTime.InflationStart.lqc_angle_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularTime.InflationStart.lqc_angle_bounce_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CircularTime.InflationStart.efolds_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]

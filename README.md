@@ -8,8 +8,8 @@ Bradley Brunton, 2026
 [![Simulations](https://github.com/BradB808/circular-time-cosmology/actions/workflows/simulations.yml/badge.svg)](https://github.com/BradB808/circular-time-cosmology/actions/workflows/simulations.yml)
 [![Paper](https://github.com/BradB808/circular-time-cosmology/actions/workflows/paper.yml/badge.svg)](https://github.com/BradB808/circular-time-cosmology/actions/workflows/paper.yml)
 
-- **The paper:** [`paper/circular_time.pdf`](paper/circular_time.pdf) (51 pages), with its LaTeX source.
-- **Machine-checked mathematics:** 220 theorems in Lean 4 with Mathlib, every one depending only on
+- **The paper:** [`paper/circular_time.pdf`](paper/circular_time.pdf) (34 pages), with its LaTeX source.
+- **Machine-checked mathematics:** 223 theorems in Lean 4 with Mathlib, every one depending only on
   Lean's three standard axioms ([`lean/`](lean/)).
 - **Reproducible numbers:** every computed number in the paper comes from one of 21 Python scripts,
   and one command re-runs them all and compares the output with the stored results ([`simulations/`](simulations/)).
@@ -52,7 +52,7 @@ The construction uses three established ingredients:
    that only inherits would have no ripples at all.
 4. **What survives is "recurrence without repetition."** Picture an endless spiral staircase whose
    flights all look alike, with no bottom step and no top step: an endless chain of universes. The
-   paper proves that if this chain has no beginning, every universe has the same statistics, the
+   paper shows that if this chain has no beginning, every universe has the same statistics, the
    same laws and the same overall pattern of ripples, but never the same details. The data require
    fresh randomness in every hand-over, and where the hand-over throws information away, quantum
    mechanics requires it too. What crosses is the pattern in the light. If the old universe's matter
@@ -79,9 +79,13 @@ The construction uses three established ingredients:
    trace anomaly) pushes it on the way out but pulls it back by as much on the way in. The quantum
    bounce itself gives no push, the wrong push, or one fixed by an unsettled choice in how it is
    quantized, and every large push sets the field racing at the start. What would
-   work is heavy matter carrying about a quarter of the energy from the very start; the particles the
-   bounce itself creates come close, but only in a calculation that is not yet trustworthy, and extra
-   dimensions filled at the bang might supply it, which is physics beyond the model. Two last
+   work is heavy matter carrying about a quarter of the energy from the very start. The particles the
+   bounce itself creates looked close at first glance, so we did the full calculation, with the
+   created particles feeding back on the bounce. On its own a heavy particle seemed to start
+   inflation, but that gain came from how the calculation treats modes above the Planck scale, and the
+   bounce also creates gravitational waves, which take most of the energy and leave at most 31 of the
+   60 e-folds needed. Extra dimensions filled at the bang might supply it, which is physics
+   beyond the model. Two last
    routes were checked and closed: the heat of the bang cannot set up the walls whose cores would
    inflate (a hot gas can only hold the field on its hilltop where such walls would not inflate),
    and inflation cannot be inherited from regions still inflating when the old universe ends
@@ -90,7 +94,7 @@ The construction uses three established ingredients:
    onto its hilltop and inflation restarts by itself, because the hand-over supplies exactly the hot,
    smooth universe new inflation always needed. But only an inflaton built for it works: about a
    hundred kinds of particle must get their mass from it, and its self-coupling must be tuned to give
-   the observed tilt. It would leave primordial gravitational waves near r ≈ 10⁻¹⁰, far too weak ever
+   the observed tilt. It would leave primordial gravitational waves at r ≈ 10⁻¹⁰ or less, far too weak ever
    to detect, while the plateau version predicts r ≈ 0.003, which coming experiments can reach, so a
    measurement of those waves would decide between the two.
 8. **Dark energy.** The hand-over asks of dark energy only that it settle to a positive constant in
@@ -108,9 +112,9 @@ The construction uses three established ingredients:
 | 4 | **Exclusion.** Exact repetition with deterministic inheritance is excluded for every stretch: at λ = 1 because \|T(k)\| ≠ 1 where the CMB has power; for λ > 1 because deterministic inheritance then carries no perturbations at all when the transfer dies away on small scales, and forces a steeply falling spectrum when it grows. The transfer of the crossing datum is computed with an Einstein–Boltzmann code: free streaming erases it (0.37 at k = 10⁻³ Mpc⁻¹, 0.028 at 10⁻²), and it exceeds 1 for k < 2.7 × 10⁻⁴ Mpc⁻¹. | Sec. 6 |
 | 5 | **Theorem 2 and Proposition 2, recurrence without repetition.** Where the crossover is a projection (tensor modes under the matching conditions; scalar modes if the new bang is a perfect fluid), complete positivity forces added noise N(k) > 0; the data require it in any case. Every bounded endless chain of identical aeons, with or without stretch, has one stationary spectrum, P\* = Σⱼ Πᵢ t(λⁱk) N(λʲk), reached from any history; with N = 0 it carries no perturbations. | Sec. 7 |
 | 6 | **Theorem 3, entropy by dilation.** Radiation entropy and conformal energy cross unchanged; thermal entropy per own cell recurs; a fixed bundle's entropy grows by λ³ per aeon and tends to 0 toward the past; λ³ ≥ S_Σ/S_b. No entropy is removed (replaces the earlier assumption A7). | Sec. 8 |
-| 7 | **Fresh fluctuations.** No internal source works (conformal vacuum 1.9 × 10⁻¹⁰⁸ at the pivot, de Sitter gravitons 4.8 × 10⁻¹²², shot noise white or too lumpy). Inflation after every bounce supplies the fluctuations and erases a perturbative inheritance; Starobinsky plateau: n_s = 0.962–0.965, r = 0.003–0.004; cost: inflaton displaced by ≥ 5.42–5.60 M_P (N_tot = 60–70) each aeon, a floor up to the eternal threshold 16.5–17.6 M_P, unexplained. The trace-anomaly push (35.2 c_A M_P over half the bounce) cancels over the full symmetric bounce. The loop-quantum fluid minimally coupled in the Jordan frame of R + R²/6M² has no bounce (exact M → 0 solution F = 1 + ρ/3ρ_c); with the holonomy correction in the Einstein frame the push is zero; the published Jordan-frame quantization pushes the wrong way (F → 0.53); an alternative polymerization gives 4.2 M_P (21 e-folds) with the field's kinetic energy near ρ_c. Matter with a trace lifts the scalaron gently (F ∝ a_J^(1−3w), kinetic share ≤ 1/9) but needs a dust fraction ≥ 0.25–0.29 at the bounce (or a plasma trace ≥ 0.73–0.75); the bounce's own production of a stable minimally coupled Planck-mass scalar gives N_tot = 53 at face value, in a test-field calculation that is not self-consistent. A hot-bang (topological) start fails because a plasma holds a symmetry-breaking inflaton on its hilltop only for v ≲ √3 M_P, below where defects inflate (1.65 M_P); inflation is not heritable through the crossover (the still-inflating set has zero volume and a Hubble rate 1.2 × 10⁵⁵ times higher than its surroundings). A small-field hilltop (new inflation) is restarted by the bang's heat for many coupled species (N = 100: κ ≥ 6.8 × 10⁻⁵ at v = 0.01 M_P), with n_s = 0.938–0.952 untuned or 0.961–0.973 with a tuned self-coupling, and r ≈ 10⁻¹⁰. | Sec. 9 |
+| 7 | **Fresh fluctuations.** No internal source works (conformal vacuum 1.9 × 10⁻¹⁰⁸ at the pivot, de Sitter gravitons 4.8 × 10⁻¹²², shot noise white or too lumpy). Inflation after every bounce supplies the fluctuations and erases a perturbative inheritance; Starobinsky plateau: n_s = 0.962–0.965, r = 0.003–0.004; cost: inflaton displaced by ≥ 5.42–5.60 M_P (N_tot = 60–70) each aeon, a floor up to the eternal threshold 16.5–17.6 M_P, unexplained. The trace-anomaly push (35.2 c_A M_P over half the bounce) cancels over the full symmetric bounce. The loop-quantum fluid minimally coupled in the Jordan frame of R + R²/6M² has no bounce (exact M → 0 solution F = 1 + ρ/3ρ_c); with the holonomy correction in the Einstein frame the push is zero; the published Jordan-frame quantization pushes the wrong way (F → 0.53); an alternative polymerization gives 4.2 M_P (21 e-folds) with the field's kinetic energy near ρ_c. Matter with a trace lifts the scalaron gently (F ∝ a_J^(1−3w), kinetic share ≤ 1/9) but needs a dust fraction ≥ 0.25–0.29 at the bounce (or a plasma trace ≥ 0.73–0.75); the bounce's own production of a stable minimally coupled Planck-mass scalar gives N_tot = 53 at face value, in a test-field calculation that is not self-consistent. A hot-bang (topological) start fails because a plasma holds a symmetry-breaking inflaton on its hilltop only for v ≲ √3 M_P, below where defects inflate (1.65 M_P); inflation is not heritable through the crossover (the still-inflating set has zero volume and a Hubble rate 1.2 × 10⁵⁵ times higher than its surroundings). A small-field hilltop (new inflation) is restarted by the bang's heat for many coupled species (N = 100: κ ≥ 6.8 × 10⁻⁵ at v = 0.01 M_P), with n_s = 0.938–0.952 untuned or 0.961–0.973 with a tuned self-coupling, and r ≲ 10⁻¹⁰. | Sec. 9 |
 | 8 | **Dark energy.** The crossover needs H → H∞ > 0; a simple zero of 1/a needs w → −1. Leftover dust reappears as a w = −2/3 component, 39.7 ρ_Λ in size for all of today's matter at λ = 1 (negative under Tod's continuation, positive in the loop-quantum seam's reflection; excluded either way). | Sec. 10 |
-| 9 | **Machine-checked steps.** 220 theorems in ten Lean modules; Tables 4–7 map each step of the paper to its declaration. | Sec. 13 |
+| 9 | **Machine-checked steps.** 223 theorems in ten Lean modules; Tables 4–7 map each step of the paper to its declaration. | Sec. 13 |
 
 ## What is not established
 
@@ -122,8 +126,9 @@ Secs. 7 to 12 of the paper.
   5.5 reduced Planck masses in every aeon (A17). Nothing in the model reaches that starting value: the
   radiation that crosses has no trace to push it, the trace-anomaly push cancels over the symmetric
   bounce, and the loop-quantum bounce's push depends on an unsettled quantization choice (Sec. 9.4).
-  The bounce's own particle production, which comes closest, is computed only for test fields and is
-  not self-consistent. A small-field hilltop inflaton is restarted by the bang's own heat (new
+  The bounce's own particle production, which looked closest, falls short once computed
+  self-consistently: the gravitational waves it also makes leave at most 31 e-folds (and the
+  semiclassical equations break down for modes above about 12 to 26 Planck masses). A small-field hilltop inflaton is restarted by the bang's own heat (new
   inflation), but only if it is built for it: many species coupled to it and a self-coupling tuned to
   the observed tilt, a tuning that grows finer if those species come into equilibrium only slowly
   (to a 2.3% band at v = 0.003 M_P, and no working case at v = 0.01 M_P; Sec. 9.4). The inflationary version also assumes a quiet dark-energy era, with no
@@ -153,7 +158,7 @@ Secs. 7 to 12 of the paper.
 
 ```
 paper/         circular_time.tex, circular_time.pdf, figures/, abstract.txt
-lean/          Lean 4 + Mathlib formalization: 10 modules, 220 theorems, check.sh, AXIOM_AUDIT.txt
+lean/          Lean 4 + Mathlib formalization: 10 modules, 223 theorems, check.sh, AXIOM_AUDIT.txt
 simulations/   21 Python scripts, stored results/ (JSON) and figures/, reproduce.py
 .github/       automatic checks run on every push (proofs, simulations, paper)
 ```
@@ -191,7 +196,7 @@ every theorem is in the axiom audit, and checks that every theorem depends only 
 check. The expected last line is:
 
 ```
-OK: 220 theorems build and depend only on propext, Classical.choice and Quot.sound.
+OK: 223 theorems build and depend only on propext, Classical.choice and Quot.sound.
 ```
 
 Lean checks mathematics, not physics. Physical inputs such as Huygens' principle, measured data and
