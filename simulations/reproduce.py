@@ -24,6 +24,7 @@ compared with the committed file:
     is compared by that status alone: the numbers it recorded on the way to the
     singularity are not results, and they change at random between machines;
   * a quantity stored as exactly 0 may come back as round-off no larger than --noise;
+  * a table label that is a computed number is matched to 10 significant digits;
   * quantities that measure numerical error (residuals, deviations, drifts, round-off
     imaginary parts) may instead differ by up to an absolute amount (--noise, default
     1e-6), because round-off differs between machines and compilers;
@@ -82,10 +83,22 @@ NOISE_KEY = re.compile(
 TIMING_KEY = re.compile(r"(runtime|time_s|seconds|elapsed|wall)", re.I)
 
 
+def _label(k):
+    """A dict key that is a computed number (a parameter value used as a table label) is
+    shortened to 10 significant digits: its last digits differ between machines."""
+    s = str(k)
+    if any(c in s for c in ".eE"):
+        try:
+            return format(float(s), ".10g")
+        except ValueError:
+            pass
+    return s
+
+
 def flatten(obj, prefix=""):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            yield from flatten(v, prefix + "/" + str(k))
+            yield from flatten(v, prefix + "/" + _label(k))
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             yield from flatten(v, prefix + "[%d]" % i)

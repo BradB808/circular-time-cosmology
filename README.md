@@ -228,7 +228,8 @@ overwritten. It then compares every number with the stored `simulations/results/
 - A run whose integrator stopped at a singularity is compared by that fact alone; the numbers it
   recorded on the way to the singularity are not results.
 - Measures of numerical error, and quantities stored as exactly zero, may differ by up to 10⁻⁶,
-  because they depend on the machine's rounding.
+  because they depend on the machine's rounding. Table labels that are computed numbers are matched
+  to 10 significant digits.
 - Scripts that write no JSON are checked by their exit status and their PASS markers.
 
 It prints one line per script and exits with status 0 only if everything reproduced.

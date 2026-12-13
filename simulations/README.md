@@ -23,7 +23,8 @@ compared to 10⁻³: its hot-start scan integrates eternal starts with millions 
 totals move by about 10⁻⁴ when the library's rounding changes. A run whose integrator stopped at a
 singularity is compared by that fact alone, not by the numbers it recorded on the way there.
 Measures of numerical error, and quantities stored as exactly zero, may differ by up to 10⁻⁶ in
-absolute terms, because rounding differs between machines. Scripts that write no JSON are checked
+absolute terms, because rounding differs between machines. Table labels that are computed numbers
+are matched to 10 significant digits. Scripts that write no JSON are checked
 by their exit status and their PASS markers.
 
 To run a single script by hand: `cd simulations && python <name>.py`.
